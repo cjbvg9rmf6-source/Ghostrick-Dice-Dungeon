@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('node:assert/strict');
+const html=fs.readFileSync('dist/index.html','utf8');
+const logo=fs.readFileSync('assets/gdd-logo.svg','utf8').trim();
+assert.ok(html.includes('<title>GDD｜ゴーストリック・ダイス・ダンジョン</title>'));
+assert.ok(html.includes(logo));
+assert.ok(html.includes('GHOSTRICK DICE DUNGEON'));
+assert.ok(html.includes('GDD · PROTOTYPE 23'));
+assert.ok(!html.includes('DICE CATACOMBS')&&!html.includes('ダイス・カタコンベ'));
+assert.ok(html.includes("dice-collection-v18")&&html.includes("dice-deck-v12"));
+assert.ok(logo.includes('viewBox="0 0 720 310"')&&logo.includes('id="gddLogoTitle"'));
+console.log('GDD branding, accessible responsive vector logo, persistent storage keys confirmed');

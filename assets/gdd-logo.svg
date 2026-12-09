@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="gddLogoTitle" viewBox="0 0 720 310" fill="none">
+<title id="gddLogoTitle">GDD — Ghostrick Dice Dungeon</title>
+<defs>
+  <linearGradient id="gddGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0c1"/><stop offset=".35" stop-color="#eac779"/><stop offset=".65" stop-color="#a56d40"/><stop offset="1" stop-color="#f6d68f"/></linearGradient>
+  <linearGradient id="gddFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff5de"/><stop offset=".43" stop-color="#ecc4ff"/><stop offset=".47" stop-color="#b775e4"/><stop offset="1" stop-color="#6e459c"/></linearGradient>
+  <linearGradient id="gddDark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#50336f"/><stop offset="1" stop-color="#18142c"/></linearGradient>
+  <linearGradient id="gddDieTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5a4f4"/><stop offset="1" stop-color="#6b3b94"/></linearGradient>
+  <path id="gddG" d="M81 127H225L246 148V174H202V159H117V221H202V202H168V176H246V235L225 256H81L58 233V150Z"/>
+  <path id="gddD" fill-rule="evenodd" d="M270 127H402L432 157V225L402 256H270V127ZM314 160V223H386L388 218V164L383 160Z"/>
+  <path id="gddD2" fill-rule="evenodd" d="M457 127H589L619 157V225L589 256H457V127ZM501 160V223H573L575 218V164L570 160Z"/>
+</defs>
+<!-- Pointed dungeon gate: cut-stone border and a branching maze. -->
+<path d="M82 128 138 82H255L291 46 360 7 429 46 465 82H582L638 128 671 193 645 256 603 280H117L75 256 49 193Z" fill="#120f23" stroke="#342446" stroke-width="8" stroke-linejoin="round"/>
+<path d="M83 128 139 88H257L296 50 360 14 424 50 463 88H581L637 128 660 193 638 251 600 273H120L82 251 60 193Z" fill="url(#gddDark)" stroke="url(#gddGold)" stroke-width="2.5" stroke-linejoin="round"/>
+<g stroke="#ad89d2" stroke-width="3" opacity=".56" stroke-linejoin="round">
+<path d="M94 129H125V106H166V121H210V100H255M626 129H595V106H554V121H510V100H465"/>
+<path d="M149 100V88M193 100V88M527 100V88M571 100V88"/>
+<path d="M74 193H92V154H117M646 193H628V154H603" opacity=".8"/>
+</g>
+<!-- Isometric purple die with an original spectral face and crest. -->
+<path d="M360 25 419 55 419 105 360 137 301 105 301 55Z" fill="#100a1b" stroke="#0f0c20" stroke-width="9" stroke-linejoin="round"/>
+<path d="M360 25 419 55 360 85 301 55Z" fill="url(#gddDieTop)" stroke="url(#gddGold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M301 55 360 85V137L301 105Z" fill="#65448a" stroke="url(#gddGold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M360 85 419 55V105L360 137Z" fill="#38264e" stroke="url(#gddGold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M360 35 366 48 382 50 370 57 372 68 360 62 348 68 350 57 338 50 354 48Z" fill="#f8deb0" stroke="#422a60" stroke-width="1.6"/>
+<g fill="#f5e2ff"><ellipse cx="315" cy="73" rx="4" ry="5" transform="rotate(-25 315 73)"/><ellipse cx="345" cy="111" rx="4" ry="5" transform="rotate(-25 345 111)"/><ellipse cx="330" cy="92" rx="4" ry="5" transform="rotate(-25 330 92)"/></g>
+<path d="M371 108V94C371 85 379 77 388 75 397 73 405 79 405 87V95L398 94 390 103 382 101Z" fill="#e9d7ff"/>
+<path d="M382 89v-3M394 85v-3" stroke="#36214a" stroke-width="4.5" stroke-linecap="round"/>
+<!-- Luminous flanking diamonds and mist. -->
+<g fill="#b9a4e4" opacity=".9"><path d="M268 65 273 78 286 83 273 88 268 101 263 88 250 83 263 78Z"/><path d="M452 65 457 78 470 83 457 88 452 101 447 88 434 83 447 78Z"/></g>
+<!-- Custom vector letterforms: stone-cut corners, gold bevel, violet enamel. -->
+<g transform="translate(20 -6)">
+<g transform="translate(0 8)" fill="#0b0c1a" stroke="#0b0c1a" stroke-width="15" stroke-linejoin="round"><use href="#gddG" xlink:href="#gddG"/><use href="#gddD" xlink:href="#gddD"/><use href="#gddD2" xlink:href="#gddD2"/></g>
+<g fill="#4a2a70" stroke="#4a2a70" stroke-width="9" stroke-linejoin="round" transform="translate(0 5)"><use href="#gddG" xlink:href="#gddG"/><use href="#gddD" xlink:href="#gddD"/><use href="#gddD2" xlink:href="#gddD2"/></g>
+<g fill="url(#gddFace)" stroke="#e9c982" stroke-width="4" stroke-linejoin="round"><use href="#gddG" xlink:href="#gddG"/><use href="#gddD" xlink:href="#gddD"/><use href="#gddD2" xlink:href="#gddD2"/></g>
+<g fill="none" stroke="#fff2d3" stroke-width="2.1" opacity=".8" stroke-linecap="round"><path d="M83 134H222L237 149M277 134H400L423 157M464 134H587L610 157"/></g>
+</g>
+<!-- Thin gold title rule, with a central dungeon diamond. -->
+<path d="M106 288H326L360 301 394 288H614" stroke="url(#gddGold)" stroke-width="2"/>
+<path d="M360 287 367 294 360 301 353 294Z" fill="#f1d490"/>
+<g fill="#9d7bc4"><path d="M89 286 95 288 89 290 83 288Z"/><path d="M631 286 637 288 631 290 625 288Z"/></g>
+</svg>

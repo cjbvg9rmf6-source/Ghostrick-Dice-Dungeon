@@ -1,0 +1,194 @@
+{
+  "n": 10,
+  "seedBase": 20261214,
+  "modes": {
+    "baseline": {
+      "firstWins": 95,
+      "secondWins": 45,
+      "draws": 0,
+      "firstSummon": [
+        130,
+        10,
+        0
+      ],
+      "firstConnect": [
+        97,
+        43,
+        0
+      ],
+      "firstHit": [
+        97,
+        43,
+        0
+      ],
+      "hitThenWon": [
+        94,
+        42
+      ],
+      "openingSummons": [
+        128,
+        128
+      ],
+      "openingMoves": [
+        153,
+        153
+      ],
+      "firstHitRound": [
+        761,
+        321
+      ],
+      "lethalReply": 16,
+      "bySeat": [
+        {
+          "firstWins": 51,
+          "secondWins": 19
+        },
+        {
+          "firstWins": 44,
+          "secondWins": 26
+        }
+      ]
+    },
+    "single": {
+      "firstWins": 90,
+      "secondWins": 50,
+      "draws": 0,
+      "firstSummon": [
+        102,
+        38,
+        0
+      ],
+      "firstConnect": [
+        87,
+        53,
+        0
+      ],
+      "firstHit": [
+        90,
+        50,
+        0
+      ],
+      "hitThenWon": [
+        89,
+        49
+      ],
+      "openingSummons": [
+        98,
+        128
+      ],
+      "openingMoves": [
+        80,
+        153
+      ],
+      "firstHitRound": [
+        720,
+        387
+      ],
+      "lethalReply": 0,
+      "bySeat": [
+        {
+          "firstWins": 48,
+          "secondWins": 22
+        },
+        {
+          "firstWins": 42,
+          "secondWins": 28
+        }
+      ]
+    },
+    "no-action": {
+      "firstWins": 95,
+      "secondWins": 45,
+      "draws": 0,
+      "firstSummon": [
+        130,
+        10,
+        0
+      ],
+      "firstConnect": [
+        97,
+        43,
+        0
+      ],
+      "firstHit": [
+        97,
+        43,
+        0
+      ],
+      "hitThenWon": [
+        94,
+        42
+      ],
+      "openingSummons": [
+        128,
+        128
+      ],
+      "openingMoves": [
+        153,
+        153
+      ],
+      "firstHitRound": [
+        761,
+        321
+      ],
+      "lethalReply": 0,
+      "bySeat": [
+        {
+          "firstWins": 51,
+          "secondWins": 19
+        },
+        {
+          "firstWins": 44,
+          "secondWins": 26
+        }
+      ]
+    },
+    "alternating": {
+      "firstWins": 87,
+      "secondWins": 53,
+      "draws": 0,
+      "firstSummon": [
+        128,
+        12,
+        0
+      ],
+      "firstConnect": [
+        95,
+        45,
+        0
+      ],
+      "firstHit": [
+        87,
+        53,
+        0
+      ],
+      "hitThenWon": [
+        85,
+        51
+      ],
+      "openingSummons": [
+        128,
+        128
+      ],
+      "openingMoves": [
+        153,
+        153
+      ],
+      "firstHitRound": [
+        669,
+        422
+      ],
+      "lethalReply": 0,
+      "bySeat": [
+        {
+          "firstWins": 43,
+          "secondWins": 27
+        },
+        {
+          "firstWins": 44,
+          "secondWins": 26
+        }
+      ]
+    }
+  }
+}

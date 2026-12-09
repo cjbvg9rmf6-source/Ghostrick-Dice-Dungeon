@@ -1,0 +1,75 @@
+{
+  "n": 12,
+  "seed": 20261215,
+  "opening": true,
+  "modes": {
+    "mirror": {
+      "first": 77,
+      "second": 91,
+      "draw": 0,
+      "newWins": 85,
+      "oldWins": 83,
+      "newFirstWins": 39,
+      "newSecondWins": 46,
+      "firstHit": [
+        76,
+        92,
+        0
+      ],
+      "firstHitWinner": 149,
+      "kills": [
+        400,
+        399
+      ],
+      "guardMoves": [
+        608,
+        564
+      ],
+      "rounds": 2994,
+      "deck": [
+        {
+          "name": "バランス型",
+          "wins": 11,
+          "loss": 13,
+          "draw": 0
+        },
+        {
+          "name": "速攻型",
+          "wins": 17,
+          "loss": 7,
+          "draw": 0
+        },
+        {
+          "name": "重戦闘型",
+          "wins": 13,
+          "loss": 11,
+          "draw": 0
+        },
+        {
+          "name": "防衛型",
+          "wins": 8,
+          "loss": 16,
+          "draw": 0
+        },
+        {
+          "name": "魔法型",
+          "wins": 12,
+          "loss": 12,
+          "draw": 0
+        },
+        {
+          "name": "罠・妨害型",
+          "wins": 14,
+          "loss": 10,
+          "draw": 0
+        },
+        {
+          "name": "アイテム型",
+          "wins": 10,
+          "loss": 14,
+          "draw": 0
+        }
+      ]
+    }
+  }
+}

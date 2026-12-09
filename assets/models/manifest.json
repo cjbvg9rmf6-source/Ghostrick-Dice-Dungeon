@@ -1,0 +1,127 @@
+[
+  {
+    "id": 0,
+    "source": "lantern0",
+    "provisional": false
+  },
+  {
+    "id": 1,
+    "source": "specter0",
+    "provisional": false
+  },
+  {
+    "id": 2,
+    "source": "GhostrickRunner frost_groundFrames[0]",
+    "provisional": false
+  },
+  {
+    "id": 3,
+    "source": "marie0",
+    "provisional": false
+  },
+  {
+    "id": 4,
+    "source": "snow0",
+    "provisional": false
+  },
+  {
+    "id": 5,
+    "source": "witch_run0",
+    "provisional": false
+  },
+  {
+    "id": 6,
+    "source": "catgirl0",
+    "provisional": false
+  },
+  {
+    "id": 7,
+    "source": "doll0",
+    "provisional": false
+  },
+  {
+    "id": 8,
+    "source": "youko0",
+    "provisional": false
+  },
+  {
+    "id": 9,
+    "source": "jiangshi0",
+    "provisional": false
+  },
+  {
+    "id": 10,
+    "source": "mummy0",
+    "provisional": false
+  },
+  {
+    "id": 11,
+    "source": "ghoul0",
+    "provisional": false
+  },
+  {
+    "id": 12,
+    "source": "stein0",
+    "provisional": false
+  },
+  {
+    "id": 13,
+    "source": "alucard0",
+    "provisional": false
+  },
+  {
+    "id": 14,
+    "source": "fallen0",
+    "provisional": false
+  },
+  {
+    "id": 15,
+    "source": "skeleton0",
+    "provisional": false
+  },
+  {
+    "id": 16,
+    "source": "werewolf0",
+    "provisional": false
+  },
+  {
+    "id": 17,
+    "source": "yeti0",
+    "provisional": false
+  },
+  {
+    "id": 18,
+    "source": "dullahan0",
+    "provisional": false
+  },
+  {
+    "id": 19,
+    "source": "succubus0",
+    "provisional": false
+  },
+  {
+    "id": 21,
+    "source": "fairy0",
+    "provisional": false
+  },
+  {
+    "id": 22,
+    "source": "lich0",
+    "provisional": false
+  },
+  {
+    "id": 23,
+    "source": "siren0",
+    "provisional": false
+  },
+  {
+    "id": 24,
+    "source": "masteralucard0",
+    "provisional": false
+  },
+  {
+    "id": 25,
+    "source": "spunky0",
+    "provisional": false
+  }
+]

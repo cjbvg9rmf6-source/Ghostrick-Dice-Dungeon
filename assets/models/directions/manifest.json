@@ -1,0 +1,327 @@
+[
+  {
+    "modelId": 0,
+    "poses": {
+      "front": "assets/models/directions/00/front.webp",
+      "right": "assets/models/directions/00/right.webp",
+      "left": "assets/models/directions/00/left.webp",
+      "back": "assets/models/directions/00/back.webp",
+      "front-attack": "assets/models/directions/00/front-attack.webp",
+      "right-attack": "assets/models/directions/00/right-attack.webp",
+      "left-attack": "assets/models/directions/00/left-attack.webp",
+      "back-attack": "assets/models/directions/00/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 1,
+    "poses": {
+      "front": "assets/models/directions/01/front.webp",
+      "right": "assets/models/directions/01/right.webp",
+      "left": "assets/models/directions/01/left.webp",
+      "back": "assets/models/directions/01/back.webp",
+      "front-attack": "assets/models/directions/01/front-attack.webp",
+      "right-attack": "assets/models/directions/01/right-attack.webp",
+      "left-attack": "assets/models/directions/01/left-attack.webp",
+      "back-attack": "assets/models/directions/01/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 2,
+    "poses": {
+      "front": "assets/models/directions/02/front.webp",
+      "right": "assets/models/directions/02/right.webp",
+      "left": "assets/models/directions/02/left.webp",
+      "back": "assets/models/directions/02/back.webp",
+      "front-attack": "assets/models/directions/02/front-attack.webp",
+      "right-attack": "assets/models/directions/02/right-attack.webp",
+      "left-attack": "assets/models/directions/02/left-attack.webp",
+      "back-attack": "assets/models/directions/02/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 3,
+    "poses": {
+      "front": "assets/models/directions/03/front.webp",
+      "right": "assets/models/directions/03/right.webp",
+      "left": "assets/models/directions/03/left.webp",
+      "back": "assets/models/directions/03/back.webp",
+      "front-attack": "assets/models/directions/03/front-attack.webp",
+      "right-attack": "assets/models/directions/03/right-attack.webp",
+      "left-attack": "assets/models/directions/03/left-attack.webp",
+      "back-attack": "assets/models/directions/03/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 4,
+    "poses": {
+      "front": "assets/models/directions/04/front.webp",
+      "right": "assets/models/directions/04/right.webp",
+      "left": "assets/models/directions/04/left.webp",
+      "back": "assets/models/directions/04/back.webp",
+      "front-attack": "assets/models/directions/04/front-attack.webp",
+      "right-attack": "assets/models/directions/04/right-attack.webp",
+      "left-attack": "assets/models/directions/04/left-attack.webp",
+      "back-attack": "assets/models/directions/04/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 5,
+    "poses": {
+      "front": "assets/models/directions/05/front.webp",
+      "right": "assets/models/directions/05/right.webp",
+      "left": "assets/models/directions/05/left.webp",
+      "back": "assets/models/directions/05/back.webp",
+      "front-attack": "assets/models/directions/05/front-attack.webp",
+      "right-attack": "assets/models/directions/05/right-attack.webp",
+      "left-attack": "assets/models/directions/05/left-attack.webp",
+      "back-attack": "assets/models/directions/05/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 6,
+    "poses": {
+      "front": "assets/models/directions/06/front.webp",
+      "right": "assets/models/directions/06/right.webp",
+      "left": "assets/models/directions/06/left.webp",
+      "back": "assets/models/directions/06/back.webp",
+      "front-attack": "assets/models/directions/06/front-attack.webp",
+      "right-attack": "assets/models/directions/06/right-attack.webp",
+      "left-attack": "assets/models/directions/06/left-attack.webp",
+      "back-attack": "assets/models/directions/06/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 7,
+    "poses": {
+      "front": "assets/models/directions/07/front.webp",
+      "right": "assets/models/directions/07/right.webp",
+      "left": "assets/models/directions/07/left.webp",
+      "back": "assets/models/directions/07/back.webp",
+      "front-attack": "assets/models/directions/07/front-attack.webp",
+      "right-attack": "assets/models/directions/07/right-attack.webp",
+      "left-attack": "assets/models/directions/07/left-attack.webp",
+      "back-attack": "assets/models/directions/07/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 8,
+    "poses": {
+      "front": "assets/models/directions/08/front.webp",
+      "right": "assets/models/directions/08/right.webp",
+      "left": "assets/models/directions/08/left.webp",
+      "back": "assets/models/directions/08/back.webp",
+      "front-attack": "assets/models/directions/08/front-attack.webp",
+      "right-attack": "assets/models/directions/08/right-attack.webp",
+      "left-attack": "assets/models/directions/08/left-attack.webp",
+      "back-attack": "assets/models/directions/08/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 9,
+    "poses": {
+      "front": "assets/models/directions/09/front.webp",
+      "right": "assets/models/directions/09/right.webp",
+      "left": "assets/models/directions/09/left.webp",
+      "back": "assets/models/directions/09/back.webp",
+      "front-attack": "assets/models/directions/09/front-attack.webp",
+      "right-attack": "assets/models/directions/09/right-attack.webp",
+      "left-attack": "assets/models/directions/09/left-attack.webp",
+      "back-attack": "assets/models/directions/09/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 10,
+    "poses": {
+      "front": "assets/models/directions/10/front.webp",
+      "right": "assets/models/directions/10/right.webp",
+      "left": "assets/models/directions/10/left.webp",
+      "back": "assets/models/directions/10/back.webp",
+      "front-attack": "assets/models/directions/10/front-attack.webp",
+      "right-attack": "assets/models/directions/10/right-attack.webp",
+      "left-attack": "assets/models/directions/10/left-attack.webp",
+      "back-attack": "assets/models/directions/10/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 11,
+    "poses": {
+      "front": "assets/models/directions/11/front.webp",
+      "right": "assets/models/directions/11/right.webp",
+      "left": "assets/models/directions/11/left.webp",
+      "back": "assets/models/directions/11/back.webp",
+      "front-attack": "assets/models/directions/11/front-attack.webp",
+      "right-attack": "assets/models/directions/11/right-attack.webp",
+      "left-attack": "assets/models/directions/11/left-attack.webp",
+      "back-attack": "assets/models/directions/11/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 12,
+    "poses": {
+      "front": "assets/models/directions/12/front.webp",
+      "right": "assets/models/directions/12/right.webp",
+      "left": "assets/models/directions/12/left.webp",
+      "back": "assets/models/directions/12/back.webp",
+      "front-attack": "assets/models/directions/12/front-attack.webp",
+      "right-attack": "assets/models/directions/12/right-attack.webp",
+      "left-attack": "assets/models/directions/12/left-attack.webp",
+      "back-attack": "assets/models/directions/12/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 13,
+    "poses": {
+      "front": "assets/models/directions/13/front.webp",
+      "right": "assets/models/directions/13/right.webp",
+      "left": "assets/models/directions/13/left.webp",
+      "back": "assets/models/directions/13/back.webp",
+      "front-attack": "assets/models/directions/13/front-attack.webp",
+      "right-attack": "assets/models/directions/13/right-attack.webp",
+      "left-attack": "assets/models/directions/13/left-attack.webp",
+      "back-attack": "assets/models/directions/13/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 14,
+    "poses": {
+      "front": "assets/models/directions/14/front.webp",
+      "right": "assets/models/directions/14/right.webp",
+      "left": "assets/models/directions/14/left.webp",
+      "back": "assets/models/directions/14/back.webp",
+      "front-attack": "assets/models/directions/14/front-attack.webp",
+      "right-attack": "assets/models/directions/14/right-attack.webp",
+      "left-attack": "assets/models/directions/14/left-attack.webp",
+      "back-attack": "assets/models/directions/14/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 15,
+    "poses": {
+      "front": "assets/models/directions/15/front.webp",
+      "right": "assets/models/directions/15/right.webp",
+      "left": "assets/models/directions/15/left.webp",
+      "back": "assets/models/directions/15/back.webp",
+      "front-attack": "assets/models/directions/15/front-attack.webp",
+      "right-attack": "assets/models/directions/15/right-attack.webp",
+      "left-attack": "assets/models/directions/15/left-attack.webp",
+      "back-attack": "assets/models/directions/15/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 16,
+    "poses": {
+      "front": "assets/models/directions/16/front.webp",
+      "right": "assets/models/directions/16/right.webp",
+      "left": "assets/models/directions/16/left.webp",
+      "back": "assets/models/directions/16/back.webp",
+      "front-attack": "assets/models/directions/16/front-attack.webp",
+      "right-attack": "assets/models/directions/16/right-attack.webp",
+      "left-attack": "assets/models/directions/16/left-attack.webp",
+      "back-attack": "assets/models/directions/16/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 17,
+    "poses": {
+      "front": "assets/models/directions/17/front.webp",
+      "right": "assets/models/directions/17/right.webp",
+      "left": "assets/models/directions/17/left.webp",
+      "back": "assets/models/directions/17/back.webp",
+      "front-attack": "assets/models/directions/17/front-attack.webp",
+      "right-attack": "assets/models/directions/17/right-attack.webp",
+      "left-attack": "assets/models/directions/17/left-attack.webp",
+      "back-attack": "assets/models/directions/17/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 18,
+    "poses": {
+      "front": "assets/models/directions/18/front.webp",
+      "right": "assets/models/directions/18/right.webp",
+      "left": "assets/models/directions/18/left.webp",
+      "back": "assets/models/directions/18/back.webp",
+      "front-attack": "assets/models/directions/18/front-attack.webp",
+      "right-attack": "assets/models/directions/18/right-attack.webp",
+      "left-attack": "assets/models/directions/18/left-attack.webp",
+      "back-attack": "assets/models/directions/18/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 19,
+    "poses": {
+      "front": "assets/models/directions/19/front.webp",
+      "right": "assets/models/directions/19/right.webp",
+      "left": "assets/models/directions/19/left.webp",
+      "back": "assets/models/directions/19/back.webp",
+      "front-attack": "assets/models/directions/19/front-attack.webp",
+      "right-attack": "assets/models/directions/19/right-attack.webp",
+      "left-attack": "assets/models/directions/19/left-attack.webp",
+      "back-attack": "assets/models/directions/19/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 21,
+    "poses": {
+      "front": "assets/models/directions/21/front.webp",
+      "right": "assets/models/directions/21/right.webp",
+      "left": "assets/models/directions/21/left.webp",
+      "back": "assets/models/directions/21/back.webp",
+      "front-attack": "assets/models/directions/21/front-attack.webp",
+      "right-attack": "assets/models/directions/21/right-attack.webp",
+      "left-attack": "assets/models/directions/21/left-attack.webp",
+      "back-attack": "assets/models/directions/21/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 22,
+    "poses": {
+      "front": "assets/models/directions/22/front.webp",
+      "right": "assets/models/directions/22/right.webp",
+      "left": "assets/models/directions/22/left.webp",
+      "back": "assets/models/directions/22/back.webp",
+      "front-attack": "assets/models/directions/22/front-attack.webp",
+      "right-attack": "assets/models/directions/22/right-attack.webp",
+      "left-attack": "assets/models/directions/22/left-attack.webp",
+      "back-attack": "assets/models/directions/22/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 23,
+    "poses": {
+      "front": "assets/models/directions/23/front.webp",
+      "right": "assets/models/directions/23/right.webp",
+      "left": "assets/models/directions/23/left.webp",
+      "back": "assets/models/directions/23/back.webp",
+      "front-attack": "assets/models/directions/23/front-attack.webp",
+      "right-attack": "assets/models/directions/23/right-attack.webp",
+      "left-attack": "assets/models/directions/23/left-attack.webp",
+      "back-attack": "assets/models/directions/23/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 24,
+    "poses": {
+      "front": "assets/models/directions/24/front.webp",
+      "right": "assets/models/directions/24/right.webp",
+      "left": "assets/models/directions/24/left.webp",
+      "back": "assets/models/directions/24/back.webp",
+      "front-attack": "assets/models/directions/24/front-attack.webp",
+      "right-attack": "assets/models/directions/24/right-attack.webp",
+      "left-attack": "assets/models/directions/24/left-attack.webp",
+      "back-attack": "assets/models/directions/24/back-attack.webp"
+    }
+  },
+  {
+    "modelId": 25,
+    "poses": {
+      "front": "assets/models/directions/25/front.webp",
+      "right": "assets/models/directions/25/right.webp",
+      "left": "assets/models/directions/25/left.webp",
+      "back": "assets/models/directions/25/back.webp",
+      "front-attack": "assets/models/directions/25/front-attack.webp",
+      "right-attack": "assets/models/directions/25/right-attack.webp",
+      "left-attack": "assets/models/directions/25/left-attack.webp",
+      "back-attack": "assets/models/directions/25/back-attack.webp"
+    }
+  }
+]

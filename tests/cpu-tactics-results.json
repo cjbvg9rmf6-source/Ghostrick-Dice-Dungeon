@@ -1,0 +1,210 @@
+{
+  "n": 12,
+  "seed": 20261215,
+  "modes": {
+    "mixed": {
+      "first": 102,
+      "second": 66,
+      "draw": 0,
+      "newWins": 96,
+      "oldWins": 72,
+      "newFirstWins": 57,
+      "newSecondWins": 39,
+      "firstHit": [
+        104,
+        64,
+        0
+      ],
+      "firstHitWinner": 154,
+      "kills": [
+        322,
+        277
+      ],
+      "guardMoves": [
+        592,
+        0
+      ],
+      "rounds": 2183,
+      "deck": [
+        {
+          "name": "\u30d0\u30e9\u30f3\u30b9\u578b",
+          "wins": 20,
+          "loss": 4,
+          "draw": 0
+        },
+        {
+          "name": "\u901f\u653b\u578b",
+          "wins": 16,
+          "loss": 8,
+          "draw": 0
+        },
+        {
+          "name": "\u91cd\u6226\u95d8\u578b",
+          "wins": 10,
+          "loss": 14,
+          "draw": 0
+        },
+        {
+          "name": "\u9632\u885b\u578b",
+          "wins": 14,
+          "loss": 10,
+          "draw": 0
+        },
+        {
+          "name": "\u9b54\u6cd5\u578b",
+          "wins": 14,
+          "loss": 10,
+          "draw": 0
+        },
+        {
+          "name": "\u7f60\u30fb\u59a8\u5bb3\u578b",
+          "wins": 11,
+          "loss": 13,
+          "draw": 0
+        },
+        {
+          "name": "\u30a2\u30a4\u30c6\u30e0\u578b",
+          "wins": 11,
+          "loss": 13,
+          "draw": 0
+        }
+      ]
+    },
+    "mirror": {
+      "first": 102,
+      "second": 63,
+      "draw": 3,
+      "newWins": 86,
+      "oldWins": 79,
+      "newFirstWins": 52,
+      "newSecondWins": 34,
+      "firstHit": [
+        106,
+        61,
+        1
+      ],
+      "firstHitWinner": 147,
+      "kills": [
+        410,
+        370
+      ],
+      "guardMoves": [
+        552,
+        525
+      ],
+      "rounds": 3002,
+      "deck": [
+        {
+          "name": "\u30d0\u30e9\u30f3\u30b9\u578b",
+          "wins": 11,
+          "loss": 13,
+          "draw": 0
+        },
+        {
+          "name": "\u901f\u653b\u578b",
+          "wins": 9,
+          "loss": 14,
+          "draw": 1
+        },
+        {
+          "name": "\u91cd\u6226\u95d8\u578b",
+          "wins": 12,
+          "loss": 12,
+          "draw": 0
+        },
+        {
+          "name": "\u9632\u885b\u578b",
+          "wins": 11,
+          "loss": 12,
+          "draw": 1
+        },
+        {
+          "name": "\u9b54\u6cd5\u578b",
+          "wins": 18,
+          "loss": 6,
+          "draw": 0
+        },
+        {
+          "name": "\u7f60\u30fb\u59a8\u5bb3\u578b",
+          "wins": 9,
+          "loss": 14,
+          "draw": 1
+        },
+        {
+          "name": "\u30a2\u30a4\u30c6\u30e0\u578b",
+          "wins": 16,
+          "loss": 8,
+          "draw": 0
+        }
+      ]
+    },
+    "legacy": {
+      "first": 112,
+      "second": 56,
+      "draw": 0,
+      "newWins": 84,
+      "oldWins": 84,
+      "newFirstWins": 56,
+      "newSecondWins": 28,
+      "firstHit": [
+        111,
+        57,
+        0
+      ],
+      "firstHitWinner": 167,
+      "kills": [
+        194,
+        240
+      ],
+      "guardMoves": [
+        0,
+        0
+      ],
+      "rounds": 1671,
+      "deck": [
+        {
+          "name": "\u30d0\u30e9\u30f3\u30b9\u578b",
+          "wins": 9,
+          "loss": 15,
+          "draw": 0
+        },
+        {
+          "name": "\u901f\u653b\u578b",
+          "wins": 11,
+          "loss": 13,
+          "draw": 0
+        },
+        {
+          "name": "\u91cd\u6226\u95d8\u578b",
+          "wins": 16,
+          "loss": 8,
+          "draw": 0
+        },
+        {
+          "name": "\u9632\u885b\u578b",
+          "wins": 10,
+          "loss": 14,
+          "draw": 0
+        },
+        {
+          "name": "\u9b54\u6cd5\u578b",
+          "wins": 11,
+          "loss": 13,
+          "draw": 0
+        },
+        {
+          "name": "\u7f60\u30fb\u59a8\u5bb3\u578b",
+          "wins": 14,
+          "loss": 10,
+          "draw": 0
+        },
+        {
+          "name": "\u30a2\u30a4\u30c6\u30e0\u578b",
+          "wins": 13,
+          "loss": 11,
+          "draw": 0
+        }
+      ]
+    }
+  }
+}
