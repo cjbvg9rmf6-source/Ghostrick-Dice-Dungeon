@@ -416,3 +416,7 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 ダブルダイス（先攻初回のみ1回、以降は同じダイスで2回・召喚は1回まで）|Double Dice (first player rolls once on their first turn; then twice with the same dice, max one summon)|双掷骰（先手首回合仅一次，之后同组骰子掷两次，最多召唤一次）
 ただし先攻の最初のターンだけは1回。|The first player rolls only once on their opening turn.|先手首回合仅掷一次。
 （先攻初回）| (first player opening turn)|（先手首回合）
+オート OFF|Auto OFF|自动关
+オート ON|Auto ON|自动开
+あなた側をオート操作中|Auto-playing your side|正在自动操作己方
+オートをOFFにすると手動操作に戻れます。|Turn Auto off to resume manual control.|关闭自动即可恢复手动操作。
