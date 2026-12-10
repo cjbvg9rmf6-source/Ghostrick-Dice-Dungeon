@@ -373,7 +373,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <div id="modeScreen" class="menu-card" hidden><div class="menu-nav"><button id="modeBack">戻る</button><span>STEP 1 / 3</span></div><div class="menu-kicker">GAME MODE</div><h2>対戦方式を選択</h2><button id="offline" class="menu-choice"><b>オフライン</b><small>CPUと対戦。好きな難易度で練習しよう。</small></button><button id="online" class="menu-choice"><b>オンライン</b><small>ルームコードで合流し、別端末と対戦。</small></button><button id="spectate" class="menu-choice"><b>フルオート対戦（観戦）</b><small>CPU同士の対戦。ダイスロールから決着まで自動進行。</small></button></div>
 <div id="watchSetup" class="menu-card" hidden><div class="menu-nav"><button id="watchBack">戻る</button><span>CPU vs CPU</span></div><div class="menu-kicker">SPECTATOR MODE</div><h2>フルオート対戦</h2><p>双方のデッキと強さを選んで、戦いを観戦しよう。</p><div class="watch-team"><div><h3>CPU A · 青</h3><label for="watchDeck0">デッキ</label><select id="watchDeck0"></select><label for="watchLevel0">難易度</label><select id="watchLevel0"><option value="easy">初級</option><option value="normal" selected>中級</option><option value="hard">上級</option></select></div><div><h3>CPU B · 赤</h3><label for="watchDeck1">デッキ</label><select id="watchDeck1"></select><label for="watchLevel1">難易度</label><select id="watchLevel1"><option value="easy">初級</option><option value="normal" selected>中級</option><option value="hard">上級</option></select></div></div><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="watchDouble" checked> ダブルダイス（先攻初回のみ1回、以降は同じダイスで2回・召喚は1回まで）</label><label><input type="checkbox" id="watchTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label></fieldset><button id="watchStart" class="primary menu-primary">観戦を開始</button><p class="muted">100ラウンドで決着しない場合は引き分け。観戦中は一時停止・早送りが可能。</p></div>
 <div id="collectionScreen" hidden><div class="menu-nav"><button id="collectionBack">戻る</button><span>COLLECTION</span></div><div class="deck-head"><h2>ダイスコレクション</h2><p id="collectionSummary"></p><p>対戦が決着すると、ランダムに1個獲得。黒・レアブラックは希少なダイス。</p><div id="dropRates"></div></div><div id="collectionGrid" class="deck-grid"></div></div><div id="deckScreen" hidden><div class="menu-nav"><button id="deckBack">戻る</button><span>STEP 2 / 3 · DECK</span></div><div class="deck-head"><div class="menu-kicker">GHOSTRICK DICE</div><h2>ダイスデッキ編成</h2><p>所持ダイスから15個を選択。レアブラックはデッキに2個まで。構築済みデッキは対戦開始時に1個がランダムで黒に変化します。黒＝特殊能力、レアブラック＝特殊能力＋アイテムマス、アイテム専用＝通路とアイテムのみ。</p></div><div id="presets" class="preset-row"></div><div class="deck-stock"><strong id="deckCount"></strong><small id="rareDeckCount"></small><button id="deckClear">全解除</button></div><div id="deckGrid" class="deck-grid"></div><div class="deck-footer"><p id="deckHint"></p><button id="deckNext" class="primary">デッキ決定</button></div></div>
-<div id="difficultyScreen" class="menu-card" hidden><div class="menu-nav"><button id="difficultyBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">CPU LEVEL</div><h2>CPUの強さ</h2><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="offlineDouble" checked> ダブルダイス（先攻初回のみ1回、以降は同じダイスで2回・召喚は1回まで）</label><label><input type="checkbox" id="offlineTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label></fieldset><button class="menu-choice" data-level="easy"><b>初級</b><small>ゆっくり攻める。召喚と進行の練習向け。</small></button><button class="menu-choice" data-level="normal"><b>中級</b><small>進軍と防衛を判断し、敵の侵入を阻止する。</small></button><button class="menu-choice" data-level="hard"><b>上級</b><small>より遠くの脅威を察知し、先回りしてコアを守る。</small></button><p>難易度によるLP・ダイス出目の補正はありません。</p></div>
+<div id="difficultyScreen" class="menu-card" hidden><div class="menu-nav"><button id="difficultyBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">CPU LEVEL</div><h2>CPUの強さ</h2><div class="watch-team"><div><label for="cpuDeck">相手のデッキタイプ</label><select id="cpuDeck"></select></div></div><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="offlineDouble" checked> ダブルダイス（先攻初回のみ1回、以降は同じダイスで2回・召喚は1回まで）</label><label><input type="checkbox" id="offlineTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label></fieldset><button class="menu-choice" data-level="easy"><b>初級</b><small>ゆっくり攻める。召喚と進行の練習向け。</small></button><button class="menu-choice" data-level="normal"><b>中級</b><small>進軍と防衛を判断し、敵の侵入を阻止する。</small></button><button class="menu-choice" data-level="hard"><b>上級</b><small>より遠くの脅威を察知し、先回りしてコアを守る。</small></button><p>難易度によるLP・ダイス出目の補正はありません。</p></div>
 <div id="roomScreen" class="menu-card" hidden><div class="menu-nav"><button id="roomBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">ONLINE ROOM</div><h2>オンライン対戦</h2><div id="roomEntry"><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="roomDouble" checked> ダブルダイス（先攻初回のみ1回、以降は同じダイスで2回・召喚は1回まで）</label><label><input type="checkbox" id="roomTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label></fieldset><p class="muted">ルーム参加時は作成者の設定が適用されます。</p><button id="createRoom" class="primary menu-primary">ルームを作成</button><p>または相手のルームコードを入力</p><input id="joinCode" class="room-input" maxlength="8" placeholder="コード" autocomplete="off" aria-label="ルームコード"><button id="joinRoom" class="menu-primary">ルームに参加</button></div><div id="roomWaiting" hidden><p>相手が参加するまでお待ちください。</p><div id="roomCode" class="room-code"></div><button id="copyRoom" class="secondary">コードをコピー</button></div><p id="roomStatus" class="setup-error" role="status"></p><p class="muted">同じゲームにアクセスできる相手とのフレンド対戦。</p></div>
 </div></section><header id="gameHeader"><div><div class="eyebrow">GDD · PROTOTYPE 23</div><h1>ゴーストリック・ダイス・ダンジョン</h1></div><div class="toolbar"><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
 <main class="layout" id="gameScreen">
@@ -484,6 +484,15 @@ function owned(id){return isActiveDie(id)&&(collection.counts[id]||0)>0}
 function saveCollection(){try{localStorage.setItem(collectionKey,JSON.stringify(collection))}catch{}}
 function rollReward(rng=Math.random){let x=rng()*100,t=dropTiers[dropTiers.length-1];for(const tier of dropTiers){if(x<tier.weight){t=tier;break}x-=tier.weight}return t.ids[Math.min(t.ids.length-1,Math.floor(rng()*t.ids.length))]}
 function materializeDeck(ids,isPreset,rng=Math.random){const copy=ids.filter(isActiveDie);if(!isPreset)return copy;const candidates=copy.map((id,i)=>({id,i})).filter(({id})=>id<26&&isActiveDie(36+id)&&!copy.includes(36+id));if(candidates.length){const {id,i}=candidates[Math.floor(rng()*candidates.length)];copy[i]=36+id}return copy}
+const presetOptions=()=>'<option value="random">ランダム</option>'+presets.map((p,i)=>'<option value="'+i+'">'+p.name+'</option>').join('');
+function pickPreset(selection,rng=Math.random){
+ return selection==='random'?Math.floor(rng()*presets.length):(/^[0-9]+$/.test(selection??'')&&presets[Number(selection)]?Number(selection):0);
+}
+function configureCpuDeck(){
+ const control=$('cpuDeck'),old=control.value;
+ control.innerHTML=presetOptions();
+ control.value=old==='random'||(old!==undefined&&old!==''&&String(pickPreset(old))===old)?old:'random';
+}
 function isPresetDeck(){return activePreset>=0&&presets[activePreset]?.ids.join()===deck.join()}
 const RARE_DECK_LIMIT=2;
 const rareCount=ids=>ids.filter(id=>roster[id]?.kind==='rare').length;
@@ -1050,8 +1059,8 @@ function selectMode(mode){gameMode=mode;screen('deckScreen');renderDeck()}
 $('titleCollection').onclick=()=>{renderCollection();screen('collectionScreen')};$('collectionBack').onclick=()=>screen('titleScreen');$('titleStart').onclick=()=>screen('modeScreen');$('titleHelp').onclick=()=>$('rules').hidden=false;$('modeBack').onclick=()=>screen('titleScreen');$('offline').onclick=()=>selectMode('offline');$('online').onclick=()=>selectMode('online');$('deckBack').onclick=()=>screen('modeScreen');$('difficultyBack').onclick=()=>{screen('deckScreen');renderDeck()};$('roomBack').onclick=()=>{stopOnline();screen('deckScreen');renderDeck()};
 $('presets').onclick=e=>{const b=e.target.closest('[data-preset]');if(!b)return;activePreset=+b.dataset.preset;deck=[...presets[activePreset].ids];renderDeck()};
 $('deckGrid').onclick=e=>{const b=e.target.closest('[data-deck]');if(!b)return;const id=+b.dataset.deck;if(!owned(id)&&!deck.includes(id))return;if(deck.includes(id))deck=deck.filter(x=>x!==id);else if(roster[id].kind==='rare'&&rareCount(deck)>=RARE_DECK_LIMIT){$('deckHint').textContent='レアブラックはデッキに2個まで。';return}else if(deck.length<15)deck.push(id);else{$('deckHint').textContent='15個選択済み。外すダイスをタップ。';return}activePreset=-1;renderDeck()};
-$('deckClear').onclick=()=>{deck=[];activePreset=-1;renderDeck()};$('deckNext').onclick=()=>{if(!deckReady())return;try{localStorage.setItem('dice-deck-v12',JSON.stringify(deck))}catch{}if(gameMode==='offline')screen('difficultyScreen');else{screen('roomScreen');$('roomEntry').hidden=false;$('roomWaiting').hidden=true;$('roomStatus').textContent=''}};
-$('difficultyScreen').onclick=e=>{const b=e.target.closest('[data-level]');if(!b)return;difficulty=b.dataset.level;matchRules=readRules('offline');reset();S.players[0]=player(materializeDeck(deck,isPresetDeck()));S.players[1]=player(materializeDeck(S.players[1].pool,true));S.dice=S.players[0].pool.slice(0,3);rewardEligible=true;showGame()};
+$('deckClear').onclick=()=>{deck=[];activePreset=-1;renderDeck()};$('deckNext').onclick=()=>{if(!deckReady())return;try{localStorage.setItem('dice-deck-v12',JSON.stringify(deck))}catch{}if(gameMode==='offline'){configureCpuDeck();screen('difficultyScreen')}else{screen('roomScreen');$('roomEntry').hidden=false;$('roomWaiting').hidden=true;$('roomStatus').textContent=''}};
+$('difficultyScreen').onclick=e=>{const b=e.target.closest('[data-level]');if(!b)return;difficulty=b.dataset.level;matchRules=readRules('offline');reset();S.players[0]=player(materializeDeck(deck,isPresetDeck()));const chosen=presets[pickPreset($('cpuDeck').value??'random')];S.players[1]=player(materializeDeck(chosen.ids,true));addLog('相手のデッキタイプ：'+chosen.name);S.dice=S.players[0].pool.slice(0,3);rewardEligible=true;showGame()};
 let pollTimer=null,onlineBusy=false,onlineEpoch=0,pendingTurn=null;
 function stopOnline(){clearDefense();onlineEpoch++;clearTimeout(pollTimer);onlineSession=null;onlineBusy=false;pendingTurn=null}
 async function roomApi(action,payload){const r=await fetch('/api/room/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await r.json();if(!r.ok)throw Error(data.error||'通信に失敗しました');return data}
@@ -1085,13 +1094,21 @@ async function submitOnline(){if(!onlineSession||onlineBusy)return;const stamp=o
 $('createRoom').onclick=()=>enterRoom('create');$('joinRoom').onclick=()=>enterRoom('join');$('copyRoom').onclick=async()=>{try{await navigator.clipboard.writeText(onlineSession.code);$('roomStatus').textContent='コピーしました'}catch{$('roomStatus').textContent='表示されたコードを相手にお伝えください'}};
 
 function configureWatch(){
- const options=presets.map((p,i)=>'<option value="'+i+'">'+p.name+'</option>').join('')+'<option value="custom">現在の編成</option>';
- $('watchDeck0').innerHTML=options;$('watchDeck1').innerHTML=options;$('watchDeck0').value='0';$('watchDeck1').value='2';$('watchLevel0').value='normal';$('watchLevel1').value='normal';screen('watchSetup')
+ const options=presetOptions()+'<option value="custom">現在の編成</option>';
+ $('watchDeck0').innerHTML=options;$('watchDeck1').innerHTML=options;$('watchDeck0').value='random';$('watchDeck1').value='random';$('watchLevel0').value='normal';$('watchLevel1').value='normal';screen('watchSetup')
 }
+let watchDeckChoices=null;
 function startWatch(){
- const selection=[0,1].map(p=>$('watchDeck'+p).value),levels=[0,1].map(p=>$('watchLevel'+p).value);
- watchPresetFlags=selection.map(v=>v!=='custom'||!deckReady()||isPresetDeck());watchDecks=selection.map(v=>[...(v==='custom'&&deckReady()?deck:presets[Number(v)]?.ids??presets[0].ids)]);
- matchRules=readRules('watch');watchLevels=levels.map(v=>['easy','normal','hard'].includes(v)?v:'normal');launchWatch()
+ watchDeckChoices=[0,1].map(p=>$('watchDeck'+p).value);
+ const levels=[0,1].map(p=>$('watchLevel'+p).value);
+ matchRules=readRules('watch');watchLevels=levels.map(v=>['easy','normal','hard'].includes(v)?v:'normal');replayWatch()
+}
+function replayWatch(){
+ if(watchDeckChoices){
+  watchPresetFlags=watchDeckChoices.map(v=>v!=='custom'||!deckReady()||isPresetDeck());
+  watchDecks=watchDeckChoices.map(v=>[...(v==='custom'&&deckReady()?deck:presets[pickPreset(v)].ids)]);
+ }
+ launchWatch()
 }
 function stopWatch(){watchEpoch++;clearTimeout(watchTimer);watchTimer=null;watchPending=null;watching=false;watchPaused=false;watchMark=null;watchDraw=false}
 function launchWatch(){
@@ -1144,7 +1161,7 @@ function renderWatch(){
 $('spectate').onclick=configureWatch;$('watchBack').onclick=()=>screen('modeScreen');$('watchStart').onclick=startWatch;
 $('watchPause').onclick=()=>{if(!watching||S.phase==='over')return;watchPaused=!watchPaused;if(watchPaused){clearTimeout(watchTimer);watchTimer=null}else if(watchPending)watchSchedule(watchPending,80);render()};
 $('watchSpeed').onclick=()=>{if(!watching||S.phase==='over')return;watchFast=!watchFast;if(watchPending&&!watchPaused)watchSchedule(watchPending,120);render()};
-$('watchAgain').onclick=launchWatch;
+$('watchAgain').onclick=replayWatch;
 reset();if(typeof window!=='undefined'){try{const saved=JSON.parse(localStorage.getItem('dice-deck-v12'));if(Array.isArray(saved)&&saved.length===15&&new Set(saved).size===15){let restored=saved.filter(isActiveDie);if(saved.some(id=>removedDice.has(id))&&restored.every(owned)){for(const id of [25,...presets[0].ids,...activeRoster.map(d=>d.id)]){if(restored.length===15)break;if(owned(id)&&!restored.includes(id))restored.push(id)}}if(restored.length===15&&(restored.every(owned)||presets.some(p=>p.ids.join()===restored.join()))){deck=restored;activePreset=presets.findIndex(p=>p.ids.join()===deck.join());if(saved.some(id=>removedDice.has(id)))localStorage.setItem('dice-deck-v12',JSON.stringify(deck))}}}catch{}screen('titleScreen')}
 
 </script><!-- GDD localization bundle: generated from locales/ --><style>html[lang="en"] .dice-dialog .die.selected::after{content:"Selected"}html[lang="zh-CN"] .dice-dialog .die.selected::after{content:"已选"}#gdd-locale{display:flex;justify-content:flex-end;width:min(760px,calc(100% - 18px));margin:0 auto 8px}#gdd-locale select{max-width:100%;border:1px solid #716592;border-radius:8px;background:#211830;color:#fff0ce;padding:6px 10px;min-height:34px;font-size:.9rem}html[lang="en"] .unit-nameplate{line-height:1.05}html[lang="en"] .board-head .status{font-size:clamp(9px,1.7vw,13px)}@media(max-height:580px){#gdd-locale{margin-bottom:3px}}</style><script>(() => {
@@ -1163,6 +1180,7 @@ reset();if(typeof window!=='undefined'){try{const saved=JSON.parse(localStorage.
    'HOW TO PLAY':['How to Play','玩法说明'],'GAME MODE':['Game Mode','游戏模式'],
    'COLLECTION':['Collection','收藏'],'CPU LEVEL':['CPU Difficulty','电脑难度'],
    'ONLINE ROOM':['Online Room','在线房间'],'SPECTATOR MODE':['Spectator Mode','观战模式'],
+   '相手のデッキタイプ':['Opponent deck type','对手骰组类型'],'ランダム':['Random','随机'],
    'DICE ROLL':['Dice Roll','掷骰'],'DEFENSE DECISION':['Defense Decision','防御选择'],
    'STEP 2 / 3 · DECK':['STEP 2 / 3 · DECK','第 2 / 3 步 · 卡组'],
    'GHOSTRICK DICE':['Ghostrick Dice','鬼计骰子'],
@@ -1173,6 +1191,7 @@ reset();if(typeof window!=='undefined'){try{const saved=JSON.parse(localStorage.
    'STEP 1 / 3':['STEP 1 / 3','第 1 / 3 步'],'STEP 2 / 3':['STEP 2 / 3','第 2 / 3 步'],'STEP 3 / 3':['STEP 3 / 3','第 3 / 3 步']
   };
   const dynamic = [
+   [/^相手のデッキタイプ：(.+)$/,n=>'Opponent deck: '+translate(n,'en'),n=>'对手骰组：'+translate(n,'zh-CN')],
    [/^所持 (\d+) 個$/,n=>`Owned: ${n}`,n=>`持有 ${n} 枚`],
    [/^TURN (\d+) · (.+)$/, (n,k)=>`Turn ${n} · ${translate(k,'en')}`, (n,k)=>`第 ${n} 回合 · ${translate(k,'zh-CN')}`],
    [/^選択中の(\d+)個を振る。変更する場合はダイスをタップ。$/,n=>`Roll the ${n} selected dice. Tap a die to change it.`,n=>`投掷选中的${n}枚骰子。点击骰子可更换。`],

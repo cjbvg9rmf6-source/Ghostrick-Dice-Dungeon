@@ -5,7 +5,7 @@ const html=fs.readFileSync('dist/index.html','utf8');vm.runInContext(html.match(
 const run=code=>vm.runInContext(code,ctx);
 const step=()=>{const [id,fn]=tasks.entries().next().value??[];if(!fn)return false;tasks.delete(id);fn();return true};
 run(`
-var rng=42;Math.random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};$('titleStart').onclick();$('spectate').onclick();assert.equal($('watchSetup').hidden,false);assert.equal($('watchDeck0').value,'0');assert.equal($('watchDeck1').value,'2');
+var rng=42;Math.random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};$('titleStart').onclick();$('spectate').onclick();assert.equal($('watchSetup').hidden,false);assert.equal($('watchDeck0').value,'random');assert.equal($('watchDeck1').value,'random');$('watchDeck0').value='0';$('watchDeck1').value='2';
 $('watchLevel0').value='hard';$('watchLevel1').value='easy';$('watchStart').onclick();
 assert.equal(watching,true);assert.equal(S.phase,'cpu');assert.equal(S.players[0].pool.map(id=>roster[id].baseId??id).join(),presets[0].ids.join());assert.equal(S.players[1].pool.map(id=>roster[id].baseId??id).join(),presets[2].ids.join());assert.equal($('watchPanel').hidden,false);assert.equal($('rollPanel').hidden,true);assert.equal($('watchStock').hidden,false);assert.equal($('playerName').textContent,'CPU A');
 $('watchPause').onclick();assert.equal(watchPaused,true);assert.equal($('watchPause').textContent,'再開');assert.equal(S.round,1);
