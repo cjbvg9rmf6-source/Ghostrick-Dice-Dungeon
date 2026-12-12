@@ -17,8 +17,7 @@
    'DICE ROLL':['Dice Roll','掷骰'],'DEFENSE DECISION':['Defense Decision','防御选择'],
    'STEP 2 / 3 · DECK':['STEP 2 / 3 · DECK','第 2 / 3 步 · 卡组'],
    'GHOSTRICK DICE':['Ghostrick Dice','鬼计骰子'],
-   'PROTOTYPE 23 · DICE TACTICS':['PROTOTYPE 23 · DICE TACTICS','试作版 23 · 骰子战术'],
-   'GDD · PROTOTYPE 23':['GDD · PROTOTYPE 23','GDD · 试作版 23'],
+   'DICE TACTICS':['Dice tactics','骰子战术'],
    'CPU A · 青':['CPU A · Blue','电脑 A · 蓝方'],'CPU B · 赤':['CPU B · Red','电脑 B · 红方'],
    'PLAYER':['PLAYER' ,'玩家'],'OPPONENT':['OPPONENT','对手'],'GHOSTRICK DICE DUNGEON':['GHOSTRICK DICE DUNGEON','GHOSTRICK DICE DUNGEON'],
    'STEP 1 / 3':['STEP 1 / 3','第 1 / 3 步'],'STEP 2 / 3':['STEP 2 / 3','第 2 / 3 步'],'STEP 3 / 3':['STEP 3 / 3','第 3 / 3 步']
