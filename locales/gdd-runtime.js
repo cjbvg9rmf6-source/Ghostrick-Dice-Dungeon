@@ -61,7 +61,7 @@
   const translatedAttributes=['title','aria-label','placeholder','alt'];
   function setText(node){
    const parent=node.parentElement;
-   if(!parent||parent.closest('#gdd-locale, script, style, textarea,[contenteditable]'))return;
+   if(!parent||parent.closest('.gdd-overlay, #gdd-locale, script, style, textarea,[contenteditable]'))return;
    let v=origin.get(node);
    if(!v&&lang==='ja')return;
    if(!v||node.nodeValue!==v.display){v={value:node.nodeValue,display:node.nodeValue};origin.set(node,v)}
@@ -70,7 +70,7 @@
    if(node.nodeValue!==next){v.display=next;node.nodeValue=next}
   }
   function setAttributes(el){
-   if(el.closest('#gdd-locale, script, style,[contenteditable]'))return;
+   if(el.closest('.gdd-overlay, #gdd-locale, script, style,[contenteditable]'))return;
    let states=attributes.get(el);
    if(!states&&lang==='ja')return;
    if(!states){states={};attributes.set(el,states)}
