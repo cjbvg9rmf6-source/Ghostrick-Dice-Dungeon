@@ -58,6 +58,7 @@
    const opt=document.createElement('option'); opt.value=code; opt.textContent=label;select.append(opt);
   }
   select.value=lang;tag.append(select);document.getElementById('setup').prepend(tag);
+  window.GDDTranslateRewardName=name=>translate(name);
   const translatedAttributes=['title','aria-label','placeholder','alt'];
   function setText(node){
    const parent=node.parentElement;
