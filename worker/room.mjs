@@ -1,7 +1,7 @@
 import {withDieCopies} from '../rules/dice-copies.mjs';
 import {createSkillEngine} from '../rules/skill-engine.mjs';
 import {skillCatalog} from '../rules/skill-catalog.mjs';
-const skillVersion=x=>x===70||x===71||x===72||x===73||x===74?x:null;
+const skillVersion=x=>x===70||x===71||x===72||x===73||x===74||x===75?x:null;
 const skillState=s=>skillVersion(s?.skillRules)!==null;
 function onlineSkillEngine(s,roster){
  s.masters=[240,6];
@@ -73,7 +73,8 @@ function copyOnlineSkillState(next,old){
 }
 
 const N=247;
-const rulesOf=r=>({doubleDice:r?.doubleDice!==false,tripleCrest:r?.tripleCrest!==false});
+const deploymentCap=(r,v)=>v>=75&&[11,12].includes(r?.deploymentCap)?r.deploymentCap:10;
+const rulesOf=(r,v)=>({doubleDice:r?.doubleDice!==false,tripleCrest:r?.tripleCrest!==false,...(deploymentCap(r,v)!==10?{deploymentCap:deploymentCap(r,v)}:{})});
 const legacyRules={doubleDice:false,tripleCrest:false};
 const validDeck=(d,roster,version)=>Array.isArray(d)&&d.length===15&&new Set(d).size===15&&d.every(x=>Number.isInteger(x)&&x>=0&&!!roster[x]&&roster[x].kind!=='retired'&&(version>=74||roster[x].rewardBaseId===undefined))&&d.filter(x=>roster[x]?.kind==='rare').length<=2;
 const makePlayer=pool=>({hp:3,pool,crest:{move:0,attack:0,def:0,magic:0,trap:0},summons:0,autoDef:true});
@@ -83,18 +84,19 @@ const json=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Contr
 const err=(message,status=400)=>json({error:message},status);
 const num=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 function cleanState(s,roster,seat,old,mid=false){
- if(!s||!Array.isArray(s.board)||s.board.length!==N||!s.board.every(v=>[-1,0,1].includes(v))||!Array.isArray(s.players)||s.players.length!==2||!Array.isArray(s.units)||s.units.length>20||!num(s.seq,0,20)||!num(s.round,1,100000)||!(s.winner===null||s.winner===seat)||s.turn!==(mid?seat:s.winner===null?1-seat:seat)||(mid&&s.winner!==null))return null;
+ const limit=deploymentCap(old.rules,old.skillRules),totalLimit=2*limit;
+ if(!s||!Array.isArray(s.board)||s.board.length!==N||!s.board.every(v=>[-1,0,1].includes(v))||!Array.isArray(s.players)||s.players.length!==2||!Array.isArray(s.units)||s.units.length>totalLimit||!num(s.seq,0,totalLimit)||!num(s.round,1,100000)||!(s.winner===null||s.winner===seat)||s.turn!==(mid?seat:s.winner===null?1-seat:seat)||(mid&&s.winner!==null))return null;
  // Restrict submitted content to numeric game fields and trusted roster metadata. No client HTML.
  const players=[];
- for(let i=0;i<2;i++){const p=s.players[i];if(!p||!num(p.hp,0,3)||!num(p.summons,0,10)||!Array.isArray(p.pool)||p.pool.length!==15-p.summons||new Set(p.pool).size!==p.pool.length||!p.pool.every(id=>old.players[i].pool.includes(id)&&roster[id]?.kind!=='retired')||typeof p.autoDef!=='boolean')return null;const crest={};for(const k of ['move','attack','def','magic','trap']){if(!num(p.crest?.[k],0,300000))return null;crest[k]=p.crest[k]}players.push({hp:p.hp,pool:p.pool,crest,summons:p.summons,autoDef:p.autoDef})}
+ for(let i=0;i<2;i++){const p=s.players[i];if(!p||!num(p.hp,0,3)||!num(p.summons,0,limit)||!Array.isArray(p.pool)||p.pool.length!==15-p.summons||new Set(p.pool).size!==p.pool.length||!p.pool.every(id=>old.players[i].pool.includes(id)&&roster[id]?.kind!=='retired')||typeof p.autoDef!=='boolean')return null;const crest={};for(const k of ['move','attack','def','magic','trap']){if(!num(p.crest?.[k],0,300000))return null;crest[k]=p.crest[k]}players.push({hp:p.hp,pool:p.pool,crest,summons:p.summons,autoDef:p.autoDef})}
  const rules=old.rules??legacyRules;
  const turnStartSummons=old.turnStartSummons??old.players[seat].summons;
  if(players[seat].summons-turnStartSummons>1||players[seat].summons<old.players[seat].summons||players[1-seat].summons!==old.players[1-seat].summons)return null;
- if(s.rules&&(s.rules.doubleDice!==rules.doubleDice||s.rules.tripleCrest!==rules.tripleCrest))return null;
+ if(s.rules&&(s.rules.doubleDice!==rules.doubleDice||s.rules.tripleCrest!==rules.tripleCrest||(s.rules.deploymentCap??10)!==limit))return null;
  const items=s.items??Array(N).fill(null);if(!Array.isArray(items)||items.length!==N||!items.every((id,i)=>id===null||(Number.isInteger(id)&&roster[id]?.kind==='item'&&s.board[i]>=0&&i!==6&&i!==240)))return null;
  const units=[],uids=new Set(),positions=new Set();
  for(const u of s.units){const d=roster[u?.id];if(!d||d.kind==='retired'||d.kind==='item'||!num(u.uid,1,s.seq)||uids.has(u.uid)||!num(u.p,0,1)||!num(u.pos,0,N-1)||positions.has(u.pos)||s.board[u.pos]===-1||!(skillState(old)?Number.isFinite(u.hp)&&u.hp>0&&u.hp<=d.hp&&Number.isInteger(u.hp*2):num(u.hp,1,d.hp)))return null;uids.add(u.uid);positions.add(u.pos);if(u.atk!==undefined&&(!num(u.atk,d.atk,d.atk+400)||(u.atk-d.atk)%20!==0))return null;units.push({...d,atk:u.atk??d.atk,uid:u.uid,p:u.p,pos:u.pos,hp:u.hp,max:d.hp,facing:['front','right','left','back'].includes(u.facing)?u.facing:u.p===0?'back':'front'})}
- const grave=[];if(!Array.isArray(s.grave??[])||(s.grave??[]).length>20)return null;
+ const grave=[];if(!Array.isArray(s.grave??[])||(s.grave??[]).length>totalLimit)return null;
  for(const u of s.grave??[]){const d=roster[u?.id];if(!d||['retired','item'].includes(d.kind)||!num(u.uid,1,s.seq)||uids.has(u.uid)||!num(u.p,0,1))return null;uids.add(u.uid);grave.push({id:u.id,uid:u.uid,p:u.p})}
  // Optional, cosmetic-only replay data. Drop malformed events rather than rejecting a legal turn.
  const fx=[];const dirs=['front','right','left','back'];const adjacent=(a,b)=>Math.abs(a%13-b%13)+Math.abs(Math.floor(a/13)-Math.floor(b/13))===1;
@@ -113,7 +115,7 @@ function cleanState(s,roster,seat,old,mid=false){
  }
  // Track normal attacks per UID across same-turn defense checkpoints.
  const prior=old.attacked??[],submitted=s.attacked??prior;
- if(!Array.isArray(submitted)||submitted.length>10||new Set(submitted).size!==submitted.length||!submitted.every(uid=>[...units,...grave].some(u=>u.uid===uid&&u.p===seat))||!prior.every(uid=>submitted.includes(uid)))return null;
+ if(!Array.isArray(submitted)||submitted.length>limit||new Set(submitted).size!==submitted.length||!submitted.every(uid=>[...units,...grave].some(u=>u.uid===uid&&u.p===seat))||!prior.every(uid=>submitted.includes(uid)))return null;
  const hits=fx.filter(e=>e.kind==='hit').map(e=>e.uid);
  if(new Set(hits).size!==hits.length||hits.some(uid=>prior.includes(uid)))return null;
  const attacked=[...new Set([...submitted,...hits.filter(uid=>units.some(u=>u.uid===uid&&u.p===seat))])];
@@ -131,7 +133,7 @@ export async function handleRoom(request,env,roster){
  try{
  if(action==='create'){
   if(!validDeck(input.deck,roster,skillVersion(input.skillRules)))return err('デッキは15個、レアブラックは2個まで選択してください');
-  const id=code(),host=token();await db.prepare('INSERT INTO game_rooms (code,host_token,host_deck,updated_at) VALUES (?,?,?,?)').bind(id,host,JSON.stringify({deck:input.deck,rules:rulesOf(input.rules),...(skillVersion(input.skillRules)?{skillRules:input.skillRules}:{})}),Date.now()).run();
+  const id=code(),host=token();await db.prepare('INSERT INTO game_rooms (code,host_token,host_deck,updated_at) VALUES (?,?,?,?)').bind(id,host,JSON.stringify({deck:input.deck,rules:rulesOf(input.rules,skillVersion(input.skillRules)),...(skillVersion(input.skillRules)?{skillRules:input.skillRules}:{})}),Date.now()).run();
   return json({code:id,token:host,seat:0,rev:0,state:null});
  }
  const id=input.code;if(typeof id!=='string'||!(/^[A-F0-9]{8}$/).test(id))return err('8桁のルームコードを入力してください');
@@ -140,7 +142,7 @@ export async function handleRoom(request,env,roster){
  if(action==='join'){
   if(!validDeck(input.deck,roster,skillVersion(input.skillRules)))return err('デッキは15個、レアブラックは2個まで選択してください');
   if(room.guest_token)return err('ルームは既に満員です',409);
-  const hostData=JSON.parse(room.host_deck),hostDeck=Array.isArray(hostData)?hostData:hostData.deck,rules=Array.isArray(hostData)?legacyRules:rulesOf(hostData.rules);
+  const hostData=JSON.parse(room.host_deck),hostDeck=Array.isArray(hostData)?hostData:hostData.deck,rules=Array.isArray(hostData)?legacyRules:rulesOf(hostData.rules,skillVersion(hostData.skillRules));
   if(!validDeck(hostDeck,roster,skillVersion(hostData.skillRules)))return err('旧デッキを使用したルームです。新しく作成してください',409);
   if(skillVersion(hostData.skillRules)!==skillVersion(input.skillRules))return err('対戦ルールの版が異なります。同じ版でルームを作り直してください。',409);
   const guest=token(),state={rules,...(skillVersion(input.skillRules)?{skillRules:input.skillRules}:{}),board:Array(N).fill(-1),items:Array(N).fill(null),grave:[],players:[makePlayer(hostDeck),makePlayer(input.deck)],units:[],attacked:[],skillUsed:[],turn:0,round:1,seq:0,winner:null};
