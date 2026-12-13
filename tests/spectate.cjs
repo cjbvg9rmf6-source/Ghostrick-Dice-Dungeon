@@ -7,12 +7,12 @@ const step=()=>{const [id,fn]=tasks.entries().next().value??[];if(!fn)return fal
 run(`
 var rng=42;Math.random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};$('titleStart').onclick();$('spectate').onclick();assert.equal($('watchSetup').hidden,false);assert.equal($('watchDeck0').value,'random');assert.equal($('watchDeck1').value,'random');$('watchDeck0').value='0';$('watchDeck1').value='2';
 $('watchLevel0').value='hard';$('watchLevel1').value='easy';$('watchStart').onclick();
-assert.equal(watching,true);assert.equal(S.phase,'cpu');assert.equal(S.players[0].pool.map(id=>roster[id].baseId??id).join(),presets[0].ids.join());assert.equal(S.players[1].pool.map(id=>roster[id].baseId??id).join(),presets[2].ids.join());assert.equal($('watchPanel').hidden,false);assert.equal($('rollPanel').hidden,true);assert.equal($('watchStock').hidden,false);assert.equal($('playerName').textContent,'CPU A');
+assert.equal(watching,true);assert.equal(S.phase,'cpu');assert.equal(S.players[0].pool.map(id=>roster[id].baseId??id).join(),presets[0].ids.join());assert.equal(S.players[1].pool.map(id=>roster[id].baseId??id).join(),presets[2].ids.map(id=>roster[id].baseId??id).join());assert.equal($('watchPanel').hidden,false);assert.equal($('rollPanel').hidden,true);assert.equal($('watchStock').hidden,false);assert.equal($('playerName').textContent,'CPU A');
 $('watchPause').onclick();assert.equal(watchPaused,true);assert.equal($('watchPause').textContent,'再開');assert.equal(S.round,1);
 `);
 assert.equal(tasks.size,0);run("$('watchPause').onclick()");assert.equal(tasks.size,1);
 for(let i=0;i<15;i++)assert.ok(step());
-run("assert.equal(watchPaused,false);$('watchSpeed').onclick();assert.equal(watchFast,true);assert.equal($('watchSpeed').textContent,'速度：早送り');");
+run("assert.equal(watchPaused,false);$('watchSpeed').onclick();assert.equal(matchSpeed,2);assert.equal($('watchSpeed').textContent,'速度：2倍');");
 let spins=0;while(tasks.size&&spins++<10000)step();
 run("assert.equal(S.phase,'over');assert.ok(S.winner!==null||watchDraw);assert.ok(S.players.every(p=>p.summons>0));assert.ok(S.log.some(t=>t.includes('CPU A'))&&S.log.some(t=>t.includes('CPU B')));assert.equal($('watchAgain').hidden,false)");
 let results=[];
