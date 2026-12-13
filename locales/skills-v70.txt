@@ -1,0 +1,31 @@
+36|Dazzling Lantern|幻惑灯火|On the opponent's next turn, the target enemy pays 1 extra crest to move or use a skill.|对手下回合，选定敌方怪兽移动或发动技能额外消耗1个纹章。
+37|Ambush from the Dark|暗中奇袭|If an enemy is adjacent and has at least 1 Move crest available: opposing Move −2, your Move +1.|有相邻敌人且对手至少有1个移动纹章时，对手移动−2，己方移动＋1。
+38|Snow Rampart|雪之城墙|This monster gains 10 DEF for 2 turns.|自身防御力＋10，持续2回合。
+39|Mirror Passage|镜界通道|Allies may move over Marie's tile.|友方可以越过玛丽所在格移动。
+40|Frozen Curse|冰之束缚|When defeated, you may stop the attacker from moving or using skills until it leaves the board.|自身被击倒时，可使击倒者无法移动或发动技能，直至其离场。
+41|Binding Circle|束缚魔法阵|Choose one enemy. It cannot move for 2 turns.|选择1只敌方怪兽，使其2回合内无法移动。
+42|Black Cat's Claw|黑猫之爪|This monster gains 5 ATK permanently.|自身攻击力永久＋5。
+43|Puppet Strings|人偶操线|An adjacent enemy loses 5 ATK; this monster gains 5 DEF. Both changes are permanent.|相邻敌方攻击力−5，自身防御力＋5，均为永久。
+44|Foxfire Illusion|狐火幻惑|Copy a previously summoned monster's skill this turn. Pay its normal activation cost.|本回合复制本局已召唤怪兽的技能，发动时照常支付费用。
+45|Call for Allies|呼唤同伴|Until the next turn, other allies can move 2 tiles per Move crest.|直到下回合，其他友方每消耗1个移动纹章可移动2格。
+46|Welcome Dance|欢迎之舞|Gain 10 ATK per adjacent monster.|每有1只相邻怪兽，自身攻击力＋10。
+47|Ghoul's Blow|食尸鬼一击|One ally permanently gains 5 ATK per allied monster on the board.|选定友方永久增加攻击力，数值等于场上友方怪兽数×5。
+48|Clumsy Strength|冒失的大力士|Deal 10 damage in the 9×9 area centered on this monster.|对以自身为中心的9×9格范围造成10点伤害。
+49|Vampiric Regeneration|吸血再生|Restore HP equal to half the damage this monster deals to an enemy.|恢复等于自身对敌方造成伤害一半的生命值。
+50|Charming Scheme|魅惑奸计|Place a random item on the tile directly ahead.|在正前方格放置随机道具。
+51|Reaper's Scythe|死神之镰|Choose a crest type. The opponent loses 2 of it.|选择一种纹章，对手失去该种纹章2个。
+52|Moonshaking Howl|震月咆哮|Spend any number of Trap crests. Deal twice that much damage to enemies in the surrounding 9×9 area.|消耗任意数量的陷阱纹章，对周围9×9格内敌人造成数量×2点伤害。
+53|Snowfield Trail|雪原之道|Choose an ally. Reduce its damage taken by 30 until the next turn.|选择1只友方怪兽，直到下回合，它受到的伤害减少30点。
+54|Charge|突击|This turn, this monster can move 3 tiles per Move crest.|本回合，自身每消耗1个移动纹章可移动3格。
+55|Dream Demon's Temptation|梦魔诱惑|Deal 20 damage to one adjacent monster.|对1只相邻怪兽造成20点伤害。
+57|Fairy's Mischief|妖精恶作剧|Heal this monster or an adjacent ally by 10, or deal 10 damage to an adjacent enemy.|自身或相邻友方恢复10点生命值，或对相邻敌方造成10点伤害。
+58|March of the Dead|亡者行军|Gain 2 Move crests.|己方获得2个移动纹章。
+59|Siren Song|诱惑歌声|On the opponent's next turn, all their crest costs are doubled.|对手下回合的所有纹章费用翻倍。
+60|Skill Lock|封锁技能|On the opponent's next turn, they cannot activate skills.|对手下回合无法发动技能。
+61|Will-o'-the-Wisp Fireworks|鬼火烟花|Deal 5 damage to one adjacent enemy.|对1只相邻敌人造成5点伤害。
+62|Super Charge|超突击|Move straight up to 5 tiles. On stopping at an enemy monster, deal 20 damage to it.|直线移动最多5格，因撞到敌方怪兽而停下时，对其造成20点伤害。
+63|Dream Demon's Enchantment|梦魔蛊惑|Deal 20 damage per allied monster to one adjacent monster.|对1只相邻怪兽造成友方怪兽数×20点伤害。
+64|Nine-Tailed Illusion|九尾幻惑|Copy a previously summoned monster's skill this turn. No base activation cost; variable crest costs still apply.|本回合复制本局已召唤怪兽的技能。免基础发动费用，但仍支付与数量成比例的纹章。
+65|Vampiric Revival|吸血苏生|Restore HP equal to the damage this monster deals to an enemy.|恢复等于自身对敌方造成伤害的生命值。
+66|Charming Stratagem|魅惑谋略|Place an item of your choice on the tile directly ahead.|在正前方格放置选定道具。
+67|Skill Lock|封锁技能|On the opponent's next turn, they cannot activate skills.|对手下回合无法发动技能。

@@ -5,12 +5,16 @@ assert.equal(presets.length,7);for(let i=0;i<7;i++){activePreset=i;deck=[...pres
 assert.equal(owned(62),false);assert.ok($('deckGrid').innerHTML.includes('デッキ貸出'));activePreset=-1;assert.equal(deckReady(),false);assert.equal(owned(62),false);
 activePreset=4;deck=[...presets[4].ids];renderDeck();$('deckGrid').onclick({target:{closest:()=>({dataset:{deck:'41'}})}});assert.ok(!deck.includes(41));assert.equal(deckReady(),false);
 for(const id of Object.keys(unitSkills).map(Number)){
- reset();const a=idx(6,9),b=idx(6,8),k=unitSkills[id];S.board[a]=0;S.board[b]=1;S.turn=0;S.phase='action';
- const u={...roster[id],uid:1,p:0,pos:a,max:roster[id].hp,hp:5},enemy={...roster[0],uid:2,p:1,pos:b,max:20};S.units=[u,enemy];S.players[0].crest[k.type]=2;S.players[1].crest.move=3;S.players[1].crest.attack=3;S.players[1].crest.def=3;S.selected=1;render();assert.equal($('unitSkill').hidden,false);assert.equal($('unitSkill').disabled,false);
- const before=S.players[0].crest[k.key]??0,enemyBefore=S.players[1].crest[k.key]??0;
- $('unitSkill').onclick();assert.equal(S.players[0].crest[k.type],1);assert.equal(canUseSkill(u),false);assert.equal(useUnitSkill(u),false);
- if(k.action==='heal')assert.equal(u.hp,15);else if(k.action==='drain'){assert.equal(S.players[1].crest[k.key],enemyBefore-k.n);assert.equal(S.players[0].crest[k.bonus],1)}else assert.equal(S.players[0].crest[k.key],before+k.n);
- beginTurn();assert.ok(canUseSkill(u));assert.ok(useUnitSkill(u))
+ reset();S.board.fill(0);S.turn=0;S.phase='action';
+ const a=idx(6,9),b=idx(7,9),k=unitSkills[id];
+ const u={...roster[id],uid:1,p:0,pos:a,max:roster[id].hp,hp:5,facing:'left'},enemy={...roster[0],uid:2,p:1,pos:b,max:30,hp:30};S.units=[u,enemy];S.grave=[{id:42,uid:3,p:1}];
+ for(const p of S.players)for(const c of Object.keys(p.crest))p.crest[c]=10;
+ S.selected=1;render();
+ if(k.trigger!=='action'){assert.equal($('unitSkill').hidden,true);continue}
+ assert.equal($('unitSkill').hidden,false);assert.equal($('unitSkill').disabled,false);
+ const before=S.players[0].crest[k.type];$('unitSkill').onclick();
+ if(!$('skillChoiceBox').hidden){$('skillChoiceList').value='0';$('skillTrapAmount').value='1';$('skillChoiceConfirm').onclick()}
+ assert.equal(S.skillUsed.includes(u.uid),true,'skill not consumed '+id);assert.ok(S.players[0].crest[k.type]<=before-k.cost);assert.equal(canUseSkill(u),false);assert.equal(useUnitSkill(u),false);
 }
-console.log('All seven presets playable, loans temporary, eleven character skills, costs and once-per-turn limits validated');
+console.log('All seven presets playable, temporary loans, manual/defeat/passive UI separated, once-per-turn and costs checked for all active skill buttons.');
 `,ctx);

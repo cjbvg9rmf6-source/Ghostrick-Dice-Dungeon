@@ -7,7 +7,7 @@ vm.runInContext(`
 assert.equal(typeof special,'undefined');assert.equal(typeof cpuPrepare,'undefined');
 assert.ok(activeRoster.every(d=>d.ability!=='guard'));
 for(const id of [40,46,50,54,60,62,67]){
- reset();S.players[0].pool=[id];assert.ok(summon(0,id,bestPlace(0)));assert.equal(S.players[0].crest.def,1);assert.equal(S.units[0].guard,undefined);
+ reset();S.players[0].pool=[id];assert.ok(summon(0,id,bestPlace(0)));assert.equal(S.players[0].crest[({50:'magic',54:'move',62:'move'})[id]??'def'],1);assert.equal(S.units[0].guard,undefined);
 }
 reset();S.phase='action';S.turn=0;
 const a=idx(5,8),b=idx(6,8);
@@ -19,5 +19,5 @@ beginTurn();assert.ok(attack(u,b));assert.equal(e.hp,20); // Legacy guard ignore
 reset();S.players[1].crest.magic=2;S.players[1].crest.trap=2;S.phase='cpu';S.turn=1;difficulty='hard';S.board[b]=1;
 const injured={...roster[10],uid:1,p:1,pos:b,hp:10,max:roster[10].hp};S.units=[injured];
 cpuActions();assert.equal(injured.hp,10);assert.equal(S.players[1].crest.magic,2);assert.equal(S.players[1].crest.trap,2);
-console.log('No universal healing/guard, normal defense retained, old guard inert, CPU preserves magic/trap, former guard dice award defense.');
+console.log('No universal healing/guard, normal defense retained, old guard inert, CPU preserves magic/trap, former guard dice only award their designated summon crests.');
 `,ctx);

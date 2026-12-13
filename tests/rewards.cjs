@@ -5,7 +5,7 @@ vm.runInContext(`
 assert.equal(dropTiers.length,12);
 assert.ok(Math.abs(dropTiers.reduce((s,t)=>s+t.weight,0)-100)<1e-9);
 let edge=0;for(const [i,t] of dropTiers.entries()){assert.ok(t.ids.length);if(i>0)assert.ok(dropTiers[i-1].weight>t.weight);let j=0;const id=rollReward(()=>j++===0?(edge+t.weight/2)/100:0);assert.equal(roster[id].kind,t.kind);assert.equal(roster[id].lv,t.lv);edge+=t.weight;}
-assert.equal(roster.filter(d=>d.kind==='rare').map(d=>d.name+':'+d.lv).join(','),'デュラハン:1,サキュバス:2,妖狐:2,アルカード:3,駄天使:3,マスターアルカード:4');
+assert.equal(roster.filter(d=>d.kind==='rare').map(d=>d.name+':'+d.lv).join(','),'デュラハン:1,サキュバス:2,妖狐:2,アルカード:3,駄天使:4,マスターアルカード:4');
 for(const p of presets){for(const x of [0,.4,.999]){const m=materializeDeck(p.ids,true,()=>x);assert.equal(m.length,15);assert.equal(new Set(m).size,15);assert.equal(m.filter(id=>roster[id].kind==='black').length,1+p.ids.filter(id=>roster[id].kind==='black').length);assert.ok(m.every((id,i)=>id===p.ids[i]||roster[id].baseId===p.ids[i]));assert.equal(materializeDeck(p.ids,false).join(),p.ids.join());}}
 assert.equal(collection.counts.filter(n=>n>0).length,35);
 assert.equal(owned(67),false);renderDeck();assert.ok($('deckGrid').innerHTML.includes('未取得'));

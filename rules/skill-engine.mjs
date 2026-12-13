@@ -1,0 +1,152 @@
+import {skillCatalog} from './skill-catalog.mjs';
+
+// Side numbers are local to the supplied board. ply is absolute (host/first side = even).
+// Only integer stat/status values are stored so board state can make a round trip.
+export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,notify=()=>{}}){
+ const W=width,H=height;
+ const sk=u=>skillCatalog[u?.id]?.skill;
+ const units=()=>state.units;
+ const alive=u=>!!u&&units().includes(u)&&u.hp>0;
+ const status=(u,k)=>!!u && (u.skillStatusSince?.[k]??0)<=ply && (u.skillStatus?.[k]??-1)>=ply;
+ const playerStatus=(p,k)=>status(state.players[p],k);
+ const flag=(u,k,expiry,from=ply)=>{const was=status(u,k);(u.skillStatus??={})[k]=Math.max(u.skillStatus[k]??-1,expiry);if(!was)(u.skillStatusSince??={})[k]=from;};
+ const flagSide=(p,k,expiry,from)=>flag(state.players[p],k,expiry,from);
+ const adjacent=(a,b)=>Math.abs(a%W-b%W)+Math.abs(Math.floor(a/W)-Math.floor(b/W))===1;
+ const around=(a,b)=>Math.abs(a%W-b%W)<=4&&Math.abs(Math.floor(a/W)-Math.floor(b/W))<=4;
+ const at=i=>units().find(v=>v.pos===i);
+ const tileOK=i=>Number.isInteger(i)&&i>=0&&i<W*H&&state.board[i]>=0&&!at(i)&&!state.masters?.includes(i);
+ const adjacentEnemies=u=>units().filter(v=>v.p!==u.p&&adjacent(u.pos,v.pos)&&v.hp>0);
+ const allies=u=>units().filter(v=>v.p===u.p&&v.hp>0);
+ const target=uid=>units().find(v=>v.uid===uid&&v.hp>0);
+ const pool=u=>state.players[u.p].crest;
+ const enemyPool=u=>state.players[1-u.p].crest;
+ const kinds=['move','attack','def','magic','trap'];
+ const silenced=u=>!!u.skillFrozen||playerStatus(u.p,'silence');
+ const stopped=u=>!!u.skillFrozen||status(u,'root');
+ const gain=(p,k,n)=>p[k]=Math.max(0,(p[k]??0)+n);
+ const scale=u=>playerStatus(u.p,'double')?2:1;
+ const turnOnly=n=>ply+n;
+ const faceDirection=u=>({right:[1,0],left:[-1,0],front:[0,1],back:[0,-1]}[u.facing]??[0,u.p===0?-1:1]);
+ function straight(u,n,dir=faceDirection(u)){
+  const x=u.pos%W+dir[0]*n,y=Math.floor(u.pos/W)+dir[1]*n;
+  return x>=0&&x<W&&y>=0&&y<H?y*W+x:-1;
+ }
+ const capHp=u=>u.max??u.hp;
+ const heal=(u,n)=>{const prev=u.hp;u.hp=Math.min(capHp(u),u.hp+n);return u.hp-prev};
+ const effectiveAttack=u=>Math.max(0,u.atk+(u.skillAtk??0)+((sk(u)?.op==='dance'||copied(u)?.op==='dance')&&!u.skillFrozen?units().filter(v=>v!==u&&v.hp>0&&adjacent(u.pos,v.pos)).length*10:0));
+ const effectiveDefense=u=>Math.max(0,u.def+(u.skillDef??0)+(status(u,'frost')?10:0));
+ const adjustedDamage=(u,n)=>Math.max(0,n-(status(u,'yeti')?30:0));
+ const moveBundle=u=>status(u,'rush')?3:state.players[u.p].skillHorde?.source!==u.uid&&playerStatus(u.p,'horde')?2:1;
+ const moveCost=(u,steps,tileMultiplier=1)=>stopped(u)?Infinity:(Math.ceil(steps/moveBundle(u))*tileMultiplier+(status(u,'surcharge')?1:0))*scale(u);
+ function remove(u){
+  state.grave??=[];
+  if(!state.grave.some(v=>v.uid===u.uid))state.grave.push({id:u.id,uid:u.uid,p:u.p});
+  state.units=units().filter(v=>v!==u);if(state.selected===u.uid)state.selected=null;
+ }
+ function dealt(u,n){if(!alive(u)||silenced(u)||n<=0)return;const ops=[sk(u)?.op,copied(u)?.op];if(ops.includes('leechFull'))heal(u,n);else if(ops.includes('leechHalf'))heal(u,n/2)}
+ function hurt(actor,v,n){
+  if(!alive(v)||n<=0)return 0;
+  const dmg=adjustedDamage(v,n);
+  v.hp-=dmg;if(actor?.p!==v.p)dealt(actor,dmg);
+  if(v.hp<=0){
+   const own=sk(v)?.op==='freeze',copy=copied(v)?.op==='freeze',price=cost(v,skillCatalog[40].skill,!own&&copy);
+   const wants=(own||copy)&&alive(actor)&&actor.p!==v.p&&!silenced(v)&&pool(v).magic>=price;
+   if(wants){(state.skillDefeatQueue??=[]).push({defeated:v.uid,side:v.p,source:actor.uid,cost:price});}
+   remove(v);
+  }
+  return dmg;
+ }
+ function answerDefeat(use,side){
+  const q=state.skillDefeatQueue??[],offer=q[0];if(!offer||offer.side!==side)return false;
+  q.shift();
+  const a=target(offer.source),p=state.players[side].crest;
+  if(use&&a&&p.magic>=offer.cost){p.magic-=offer.cost;a.skillFrozen=true;notify('氷の呪縛 発動');}
+  return true;
+ }
+ function copied(u){
+  const m=u.skillCopy;if(!m||m.until!==ply)return null;
+  const k=skillCatalog[m.id]?.skill;return k&&!['copy','copyFree'].includes(k.op)?k:null;
+ }
+ const cost=(u,k,isCopied)=>((isCopied&&u.skillCopy.free?0:k.cost)+(status(u,'surcharge')?1:0))*scale(u);
+ function nextFront(u){return straight(u,1)}
+ function moveChoices(u){
+  const all=[];
+  for(const dir of [[1,0],[-1,0],[0,1],[0,-1]]){
+   let path=[u.pos];
+   for(let i=1;i<=5;i++){
+    const j=straight(u,i,dir);if(j<0||state.masters?.includes(j)||state.board[j]<0)break;
+    const other=at(j);if(other){if(other.p!==u.p&&other.hp>0)all.push({pos:path.at(-1),hit:other.uid,path:[...path]});break}
+    path.push(j);all.push({pos:j,hit:null,path:[...path]});
+   }
+  }
+  return all;
+ }
+ function list(u,k){
+  const es=adjacentEnemies(u);
+  switch(k.op){
+   case 'surcharge':case 'root':return units().filter(v=>v.p!==u.p&&v.hp>0).map(v=>({uid:v.uid}));
+   case 'ambush':return es.length&&enemyPool(u).move>0?[{}]:[];
+   case 'thread':return es.map(v=>({uid:v.uid}));
+   case 'copy':case 'copyFree':return [...new Set([...units(),...(state.grave??[])].map(v=>v.id))].filter(id=>{
+    const m=skillCatalog[id]?.skill;return !!m&&!['copy','copyFree'].includes(m.op);
+   }).map(id=>({id}));
+   case 'ghoul':case 'yeti':return allies(u).map(v=>({uid:v.uid}));
+   case 'damage5':return es.map(v=>({uid:v.uid}));
+   case 'damage20':case 'damageArmy':return units().filter(v=>v.hp>0&&adjacent(u.pos,v.pos)).map(v=>({uid:v.uid}));
+   case 'fairy':return [...allies(u).filter(v=>v.hp<capHp(v)&&(v===u||adjacent(u.pos,v.pos))).map(v=>({uid:v.uid,kind:'heal'})),...es.map(v=>({uid:v.uid,kind:'damage'}))];
+   case 'sickle':return kinds.filter(k=>enemyPool(u)[k]>0).map(crest=>({crest}));
+   case 'roar':{const limit=Math.floor(pool(u).trap/scale(u));return limit>0&&units().some(v=>v.p!==u.p&&around(u.pos,v.pos))?[{min:1,max:limit}]:[];}
+   case 'randomItem':case 'chosenItem':{const i=nextFront(u);return tileOK(i)&&!(state.items?.[i]!=null)?(k.op==='randomItem'?[{}]:itemIds.map(id=>({id}))):[];}
+   case 'charge':return moveChoices(u);
+   default:return [{}];
+  }
+ }
+ function choices(u,isCopied=false){
+  const k=isCopied?copied(u):sk(u);
+  if(!k||k.trigger!=='action'||!alive(u)||state.turn!==u.p||state.winner!=null||state.skillDefeatQueue?.length||silenced(u)||pool(u)[k.type]<cost(u,k,isCopied))return [];
+  if(k.op==='charge'&&stopped(u))return [];
+  if(isCopied?u.skillCopy.used:(state.skillUsed??[]).includes(u.uid))return [];
+  return list(u,k);
+ }
+ function perform(u,choice={},isCopied=false){
+  const k=isCopied?copied(u):sk(u), opts=choices(u,isCopied);
+  if(!opts.length)return false;
+  let selected=opts.find(q=>k.op==='roar'?Number.isInteger(choice.count)&&choice.count>=q.min&&choice.count<=q.max:Object.entries(q).every(([name,value])=>name==='path'||choice[name]===value));
+  if(!selected)return false;
+  const p=pool(u),e=target(selected.uid);
+  p[k.type]-=cost(u,k,isCopied);
+  if(isCopied)u.skillCopy.used=true;else (state.skillUsed??=[]).push(u.uid);
+  switch(k.op){
+   case 'surcharge':flag(e,'surcharge',turnOnly(1),turnOnly(1));break;
+   case 'ambush':gain(enemyPool(u),'move',-2);gain(p,'move',1);break;
+   case 'frost':flag(u,'frost',turnOnly(2));break;
+   case 'mirror':u.skillMirror=true;break;
+   case 'root':flag(e,'root',turnOnly(3));break;
+   case 'claw':u.skillAtk=(u.skillAtk??0)+5;break;
+   case 'thread':e.skillAtk=(e.skillAtk??0)-5;u.skillDef=(u.skillDef??0)+5;break;
+   case 'copy':case 'copyFree':u.skillCopy={until:ply,id:selected.id,free:k.op==='copyFree',used:false};break;
+   case 'horde':flagSide(u.p,'horde',turnOnly(2));state.players[u.p].skillHorde={source:u.uid};break;
+   case 'ghoul':e.skillAtk=(e.skillAtk??0)+allies(u).length*5;break;
+   case 'area':for(const v of [...units()])if(v!==u&&around(u.pos,v.pos))hurt(u,v,10);break;
+   case 'randomItem':case 'chosenItem':state.items??=Array(W*H).fill(null);state.items[nextFront(u)]=selected.id??pickRandomItem?.(random)??itemIds[Math.floor(random()*itemIds.length)];break;
+   case 'sickle':gain(enemyPool(u),selected.crest,-2);break;
+   case 'roar':p.trap-=choice.count*scale(u);for(const v of [...units()])if(v.p!==u.p&&around(u.pos,v.pos))hurt(u,v,choice.count*2);break;
+   case 'yeti':flag(e,'yeti',turnOnly(2));break;
+   case 'rush':flag(u,'rush',ply);break;
+   case 'damage5':hurt(u,e,5);break;
+   case 'damage20':hurt(u,e,20);break;
+   case 'damageArmy':hurt(u,e,allies(u).length*20);break;
+   case 'fairy':if(selected.kind==='heal')heal(e,10);else hurt(u,e,10);break;
+   case 'gain':gain(p,'move',2);break;
+   case 'double':flagSide(1-u.p,'double',turnOnly(1),turnOnly(1));break;
+   case 'silence':flagSide(1-u.p,'silence',turnOnly(1),turnOnly(1));break;
+   case 'charge':u.pos=selected.pos;if(selected.path.length>1){const diff=selected.path[1]-selected.path[0];u.facing=diff===1?'right':diff===-1?'left':diff===W?'front':'back'}if(selected.hit!==null)hurt(u,target(selected.hit),20);break;
+  }
+  notify(k.name??'効果発動不可');
+  return true;
+ }
+ function regeneration(side){
+  for(const u of units())if(alive(u)&&!silenced(u)&&(sk(u)?.ongoing?.op==='regen'||copied(u)?.ongoing?.op==='regen')&&u.skillRegenPly!==ply){u.skillRegenPly=ply;heal(u,sk(u).ongoing.n);}
+ }
+ return {choices,perform,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,silenced,stopped,scale,hurt,dealt,remove,copied};
+}

@@ -1,0 +1,25 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.argv[2]??'dist/index.html','utf8');
+const els={},ctx=vm.createContext({document:{getElementById:id=>els[id]??={classList:{toggle(){}}}},console,assert,setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
+vm.runInContext(`
+ $('difficultyScreen').onclick({target:{closest:()=>({dataset:{level:'normal'}})}});
+ assert.equal(offlineCpuMatch,true);assert.equal(S.phase,'roll');assert.equal(playerAutoAvailable(),true);
+ const make=(id,uid,p,pos,hp=roster[id].hp)=>({...roster[id],p,uid,pos,hp,max:roster[id].hp,facing:'right'});
+ S.board.fill(0);S.phase='action';S.turn=0;
+ S.players[0].crest={move:5,attack:6,def:4,magic:4,trap:4};S.players[1].crest={move:1,attack:0,def:0,magic:4,trap:0};
+ const p=idx(5,8),nearby=idx(6,8),landing=idx(7,8);
+ const cat=make(42,1,0,p), enemy=make(40,2,1,nearby,1);S.units=[cat,enemy];S.selected=1;
+ render();assert.equal($('unitSkill').textContent,'黒猫の爪（攻撃1）');assert.equal($('unitSkill').disabled,false);
+ $('unitSkill').onclick();assert.equal(statAtk(cat),25);assert.equal(S.players[0].crest.attack,5);assert.equal($('unitSkill').disabled,true);
+ assert(attack(cat,nearby));assert.equal(cat.skillFrozen,true);assert.equal(S.players[1].crest.magic,2);assert.equal(S.units.length,1);assert.equal(reachable(cat).size,0);
+ const marie=make(39,3,0,nearby),lantern=make(36,4,0,p);S.units=[marie,lantern];S.selected=3;render();
+ $('unitSkill').onclick();assert.equal(marie.skillMirror,true);
+ assert.equal(reachable(lantern).get(landing),2);assert(moveTo(lantern,landing));
+ const a=make(55,5,0,p),b=make(43,6,1,nearby),c=make(5,7,0,idx(4,8));S.units=[a,b,c];S.selected=a.uid;render();
+ $('unitSkill').onclick();assert.equal($('skillChoiceBox').hidden,false);
+ assert($('skillChoiceList').innerHTML.includes('人形'));$('skillChoiceList').value='0';$('skillChoiceConfirm').onclick();assert.equal(S.units.includes(b),true);assert.equal(b.hp,10);
+ assert.equal($('skillChoiceBox').hidden,true);
+ console.log('PASS actual CPU menu/action handlers, permanent ATK, loss reaction, mirror traversal, and target selection');
+`,ctx);

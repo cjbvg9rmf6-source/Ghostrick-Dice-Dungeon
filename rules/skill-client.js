@@ -1,0 +1,134 @@
+// Browser adapter for the staged GDD skill rules. Keep room wiring separate until proven.
+const absoluteSkillPly=()=>Math.max(0,(S.round-1)*2+(onlineSession?.seat===1?1-S.turn:S.turn));
+const skillEngine=()=>{S.masters=masters;return createSkillEngine({state:S,ply:absoluteSkillPly(),width:W,height:H,itemIds:activeRoster.filter(d=>d.kind==='item').map(d=>d.id),pickRandomItem:rollRareItem,notify:name=>addLog(name+' 発動！')})};
+const canUseSkill=(u,isCopied=false)=>!!u&&skillEngine().choices(u,isCopied).length>0;
+function rankSkillChoice(u,k,opts){
+ const engine=skillEngine();
+ if(k.op==='roar')return {count:Math.min(opts[0].max,Math.max(1,Math.ceil(Math.max(0,...S.units.filter(v=>v.p!==u.p&&Math.abs(v.pos%W-u.pos%W)<=4&&Math.abs(Math.floor(v.pos/W)-Math.floor(u.pos/W))<=4).map(v=>v.hp))/2)))};
+ const target=o=>S.units.find(v=>v.uid===o.uid);
+ const score=o=>{
+  const t=target(o);
+  if(k.op==='sickle')return o.crest==='attack'?6:o.crest==='move'?5:4;
+  if(k.op==='charge')return (o.hit!==null?25:0)+dist(u.pos,masters[1-u.p])-dist(o.pos,masters[1-u.p]);
+  if(k.op==='chosenItem')return o.id===26?5:o.id===27?4:1;
+  if(k.op==='copy'||k.op==='copyFree')return ({damageArmy:8,silence:7,double:6,damage20:5,thread:4,gain:3})[unitSkills[o.id]?.op]??0;
+  if(!t)return 0;
+  if(o.kind==='heal')return Math.min(10,t.max-t.hp);
+  if(o.kind==='damage'||k.op.startsWith('damage'))return t.p===u.p?-100:t.hp<=10?20:12;
+  if(k.op==='root'||k.op==='surcharge')return engine.effectiveAttack(t)+Math.max(0,12-dist(t.pos,masters[u.p]));
+  if(k.op==='ghoul'||k.op==='yeti')return t.hp+engine.effectiveAttack(t)-dist(t.pos,masters[1-u.p]);
+  return 0;
+ };
+ const best=[...opts].sort((a,b)=>score(b)-score(a))[0];
+ if(k.op.startsWith('damage')&&target(best)?.p===u.p)return null;
+ if(k.op==='area'){
+  const inZone=v=>v!==u&&Math.abs(v.pos%W-u.pos%W)<=4&&Math.abs(Math.floor(v.pos/W)-Math.floor(u.pos/W))<=4;
+  const nearby=S.units.filter(inZone);
+  if(nearby.filter(v=>v.p!==u.p).length<=nearby.filter(v=>v.p===u.p).length)return null;
+ }
+ if(k.op==='charge'&&score(best)<=0)return null;
+ return best;
+}
+function useUnitSkill(u,choice,isCopied=false){
+ if(!u||!S.units.includes(u)||S.turn!==u.p)return false;
+ const engine=skillEngine(), k=isCopied?engine.copied(u):unitSkills[u.id], opts=engine.choices(u,isCopied);
+ if(!opts.length)return false;
+ const picked=choice??rankSkillChoice(u,k,opts);
+ return !!picked&&engine.perform(u,picked,isCopied);
+}
+function useCpuUnitSkill(u){return useUnitSkill(u,undefined,true)||useUnitSkill(u)}
+const currentStats=u=>{const e=skillEngine();return [e.effectiveAttack(u),e.effectiveDefense(u)]};
+const statAtk=u=>skillEngine().effectiveAttack(u),statDef=u=>skillEngine().effectiveDefense(u);
+const actionCircle=(u,kind)=>skillEngine().scale(u);
+function settleSkillDefeats(){
+ if(onlineSession)return;
+ while(S.skillDefeatQueue?.length){
+  const offer=S.skillDefeatQueue[0],isCpu=watching||offer.side===1||playerAuto;
+  // Automated play chooses consistently. Manual play always gets a choice.
+  const yes=isCpu||confirm('雪女が倒されました。魔法クレスト'+offer.cost+'個で「氷の呪縛」を発動しますか？');
+  skillEngine().answerDefeat(yes,offer.side);
+ }
+}
+function skillOptionLabel(o){
+ const t=S.units.find(v=>v.uid===o.uid);
+ if(t){const pos=xy(t.pos);return (o.kind==='heal'?'回復：':o.kind==='damage'?'ダメージ：':'')+t.name+'（'+(pos[0]+1)+','+(pos[1]+1)+'）'}
+ if(o.id!==undefined){const d=roster[o.id];return d.name+(d.kind==='item'?'':'：'+displaySkillName(unitSkills[o.id]))}
+ if(o.crest)return names[o.crest];
+ if(o.pos!==undefined){const q=xy(o.pos);return q.map(i=>i+1).join(', ') +(o.hit!==null?'・敵に命中':'')}
+ return '発動する';
+}
+let pendingSkillChoice=null;
+function showSkillOptions(u,isCopied=false){
+ const engine=skillEngine(),opts=engine.choices(u,isCopied),k=isCopied?engine.copied(u):unitSkills[u.id];
+ if(!opts.length)return;
+ if(opts.length===1&&JSON.stringify(opts[0])==='{}'){humanSkillCommit(u,opts[0],isCopied);return}
+ pendingSkillChoice={uid:u.uid,isCopied,opts,roar:k.op==='roar'};
+ const select=$('skillChoiceList');
+ select.innerHTML=k.op==='roar'?'':opts.map((o,i)=>'<option value="'+i+'">'+skillOptionLabel(o)+'</option>').join('');
+ select.hidden=k.op==='roar';
+ const number=$('skillTrapAmount');number.hidden=k.op!=='roar';
+ if(!number.hidden){number.min=opts[0].min;number.max=opts[0].max;number.value=number.min}
+ $('skillChoiceBox').hidden=false;
+}
+function closeSkillOptions(){pendingSkillChoice=null;$('skillChoiceBox').hidden=true}
+$('skillChoiceCancel').onclick=closeSkillOptions;
+$('skillChoiceConfirm').onclick=()=>{
+ const chosen=pendingSkillChoice;if(!chosen)return;
+ const u=S.units.find(v=>v.uid===chosen.uid);
+ const opt=chosen.roar?{count:Number($('skillTrapAmount').value)}:chosen.opts[Number($('skillChoiceList').value)];
+ if(opt)humanSkillCommit(u,opt,chosen.isCopied)
+};
+$('unitCopiedSkill').onclick=()=>{const u=S.units.find(v=>v.uid===S.selected&&v.p===0);if(u&&S.phase==='action'&&!defenseBlocked()&&!fxBusy())showSkillOptions(u,true)};
+function renderSkillButtons(sel,a){
+ const k=sel?.p===0?unitSkills[sel.id]:null;
+ const copied=sel?.p===0?skillEngine().copied(sel):null;
+ const btn=$('unitSkill'),cpy=$('unitCopiedSkill');
+ btn.hidden=!a||k?.trigger!=='action';btn.disabled=onlineSkillSending||btn.hidden||!canUseSkill(sel)||defenseBlocked()||fxBusy();
+ btn.textContent=k?.trigger==='action'?displaySkillName(k)+'（'+names[k.type]+k.cost+'）':'固有効果';
+ cpy.hidden=!a||copied?.trigger!=='action';cpy.disabled=onlineSkillSending||cpy.hidden||!canUseSkill(sel,true)||defenseBlocked()||fxBusy();
+ cpy.textContent=copied?'コピー：'+displaySkillName(copied):'コピー効果';
+ if(!a||pendingSkillChoice?.uid!==sel?.uid)closeSkillOptions();
+}
+const effectText=d=>{
+ const k=unitSkills[d.id];if(!k)return d.effect;
+ const cost=k.type?names[k.type]+k.cost:'';
+ const phase=k.trigger==='passive'?'永続':k.trigger==='defeat'?'撃破された時':'行動中';
+ return [d.effect,phase+'：'+displaySkillName(k)+(cost?'［'+cost+'］':'')+'（'+k.desc+'）',k.ongoing?'永続：'+k.ongoing.desc:'',d.kind==='rare'?'特殊マス：ランダムアイテム':''].filter(Boolean).join(' ／ ');
+};
+// Server owns new online effects; client submits target choice, not effect deltas.
+let onlineSkillSending=false,onlineSkillWait=false;
+const myDefeatChoice=()=>onlineSession&&S.skillDefeatQueue?.[0]?.side===0;
+function renderSkillReaction(){
+ const yes=$('skillReactionYes'),no=$('skillReactionNo'),box=$('skillReactionBox'),offer=myDefeatChoice()?S.skillDefeatQueue[0]:null;
+ box.hidden=!offer;yes.disabled=no.disabled=onlineSkillSending;
+ if(offer)$('skillReactionText').textContent='雪女が倒されました。魔法クレスト'+offer.cost+'個で「氷の呪縛」を発動しますか？';
+}
+async function onlineSkillRequest(u,choice,isCopied){
+ if(!onlineSession||onlineBusy||onlineSkillSending||S.turn!==0)return false;
+ onlineSkillSending=true;onlineBusy=true;
+ const stamp=onlineEpoch,session=onlineSession,canonical={...choice};
+ if(choice.pos!==undefined&&session.seat===1)canonical.pos=N-1-choice.pos;
+ delete canonical.path;
+ try{
+  const reply=await roomApi('skill',{code:session.code,token:session.token,rev:session.rev,state:roomSnapshot(true),unit:u.uid,choice:canonical,copied:isCopied});
+  if(stamp!==onlineEpoch)return false;
+  onlineSkillWait=true;receiveRoom(reply);closeSkillOptions();return true;
+ }catch(e){if(stamp===onlineEpoch)$('hint').textContent=e.message;return false}
+ finally{if(stamp===onlineEpoch){onlineSkillSending=false;onlineBusy=false;renderSkillReaction();renderSkillButtons(S.units.find(v=>v.uid===S.selected),S.phase==='action'&&S.turn===0);}}
+}
+async function onlineSkillReaction(use){
+ if(!myDefeatChoice()||onlineSkillSending||onlineBusy)return;
+ onlineSkillSending=true;onlineBusy=true;renderSkillReaction();
+ const stamp=onlineEpoch,session=onlineSession;
+ try{
+  const reply=await roomApi('skill-reaction',{code:session.code,token:session.token,rev:session.rev,use});
+  if(stamp===onlineEpoch)receiveRoom(reply)
+ }catch(e){if(stamp===onlineEpoch)$('skillReactionText').textContent=e.message}
+ finally{if(stamp===onlineEpoch){onlineSkillSending=false;onlineBusy=false;renderSkillReaction()}}
+}
+$('skillReactionYes').onclick=()=>onlineSkillReaction(true);
+$('skillReactionNo').onclick=()=>onlineSkillReaction(false);
+function humanSkillCommit(u,opt,copied){
+ if(onlineSession){void onlineSkillRequest(u,opt,copied);return}
+ if(useUnitSkill(u,opt,copied)){closeSkillOptions();settleSkillDefeats();render()}
+}
