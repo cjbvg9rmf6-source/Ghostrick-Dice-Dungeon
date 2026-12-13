@@ -420,3 +420,7 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 オート ON|Auto ON|自动开
 あなた側をオート操作中|Auto-playing your side|正在自动操作己方
 オートをOFFにすると手動操作に戻れます。|Turn Auto off to resume manual control.|关闭自动即可恢复手动操作。
+入手方法・確率|How to get dice & odds|获取方式与概率
+キャラ一覧へ|Character List|返回角色列表
+キャラを選んでダイスを見る|Choose a character to view their dice|选择角色查看骰子
+アイテムダイス|Item Dice|道具骰子

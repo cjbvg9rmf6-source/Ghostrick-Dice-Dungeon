@@ -18,5 +18,5 @@ assert.equal(fire('keydown',{metaKey:true,key:'+'}),true);
 assert.equal(fire('keydown',{ctrlKey:true,key:'Tab'}),false);
 assert.match(html,/:where\(html,body,body \*\)\{touch-action:manipulation;touch-action:pan-x pan-y\}/);
 assert.match(html,/<meta name="viewport"[^>]*user-scalable=no/);
-assert.match(html,/data-release-version="v80">v80/);
+assert.match(html,/data-release-version="v81">v81/);
 console.log('Zoom guard unit checks passed');

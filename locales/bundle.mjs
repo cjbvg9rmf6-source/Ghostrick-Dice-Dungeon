@@ -3,7 +3,7 @@ const f='dist/index.html';
 let html=readFileSync(f,'utf8');
 const marker='<!-- GDD localization bundle: generated from locales/ -->';
 html=html.replace(new RegExp(marker+'[\\s\\S]*?<!-- GDD localization end -->'),'');
-const pairs=Object.fromEntries(readFileSync('locales/gdd-pairs.txt','utf8').trim().split('\n').map(line=>{const a=line.split('|');if(a.length!==3)throw Error(line);return [a[0],[a[1],a[2]]]}));
+const pairs=Object.fromEntries(readFileSync('locales/gdd-pairs.txt','utf8').trim().split('\n').filter(line=>line.trim()).map(line=>{const a=line.split('|');if(a.length!==3)throw Error(line);return [a[0],[a[1],a[2]]]}));
 const official=JSON.parse(readFileSync('locales/konami-names.json','utf8'));
 for(const [name,[en,cn]] of Object.entries(official)){const short=name.replace(/^ゴーストリック[・の]/,'');if(pairs[short])pairs[short]=[en,cn]}
 const runtime=readFileSync('locales/gdd-runtime.js','utf8').replace('__GDD_PAIRS__',()=>JSON.stringify(pairs));
