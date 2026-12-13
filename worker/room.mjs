@@ -1,6 +1,6 @@
 import {createSkillEngine} from '../rules/skill-engine.mjs';
 import {skillCatalog} from '../rules/skill-catalog.mjs';
-const skillVersion=x=>x===70||x===71?x:null;
+const skillVersion=x=>x===70||x===71||x===72?x:null;
 const skillState=s=>skillVersion(s?.skillRules)!==null;
 function onlineSkillEngine(s,roster){
  s.masters=[240,6];
@@ -59,7 +59,7 @@ function onlineHit(next,roster,u,e,use){
 function copyOnlineSkillState(next,old){
  if(!skillState(old))return next;
  next.skillRules=old.skillRules;
- if(old.skillRules===71&&Array.isArray(old.skillItemOwners))next.skillItemOwners=old.skillItemOwners.map((owner,i)=>next.items[i]!=null&&next.items[i]===old.items[i]?owner:null);
+ if(old.skillRules>=71&&Array.isArray(old.skillItemOwners))next.skillItemOwners=old.skillItemOwners.map((owner,i)=>next.items[i]!=null&&next.items[i]===old.items[i]?owner:null);
  const fields=['skillAtk','skillDef','skillFrozen','skillStatus','skillStatusSince','skillMirror','skillCopy','skillRegenPly'];
  for(const unit of next.units){
   const previous=old.units.find(v=>v.uid===unit.uid&&v.id===unit.id&&v.p===unit.p);

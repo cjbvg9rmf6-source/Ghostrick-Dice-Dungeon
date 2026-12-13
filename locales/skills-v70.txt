@@ -24,7 +24,7 @@
 60|Skill Lock|封锁技能|On the opponent's next turn, they cannot activate skills.|对手下回合无法发动技能。
 61|Will-o'-the-Wisp Fireworks|鬼火烟花|Deal 5 damage to one adjacent enemy.|对1只相邻敌人造成5点伤害。
 62|Super Charge|超突击|Move straight up to 5 tiles. On stopping at an enemy monster, deal 20 damage to it.|直线移动最多5格，因撞到敌方怪兽而停下时，对其造成20点伤害。
-63|Dream Demon's Enchantment|梦魔蛊惑|Deal 20 damage per allied monster to one adjacent monster.|对1只相邻怪兽造成友方怪兽数×20点伤害。
+63|Dream Demon's Enchantment|梦魔蛊惑|Deal 20 damage per allied monster to one adjacent monster (max 50).|对1只相邻怪兽造成友方怪兽数×20点伤害（最多50点）。
 64|Nine-Tailed Illusion|九尾幻惑|Copy a previously summoned monster's skill this turn. No base activation cost; variable crest costs still apply.|本回合复制本局已召唤怪兽的技能。免基础发动费用，但仍支付与数量成比例的纹章。
 65|Vampiric Revival|吸血苏生|Restore HP equal to the damage this monster deals to an enemy.|恢复等于自身对敌方造成伤害的生命值。
 66|Charming Stratagem|魅惑谋略|Place a chosen item ahead. Cannot place another while your last skill item is present.|在正前方放置选定道具。上次技能放置的道具存在时无法再次放置。

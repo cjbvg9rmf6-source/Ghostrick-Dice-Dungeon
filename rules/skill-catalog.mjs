@@ -30,7 +30,7 @@ const entries={
  60:['def',active(null,'def',2,'silence','次のターン、相手は効果を発動できない')],
  61:['magic',active('鬼火の花火','magic',1,'damage5','隣接する敵1体に5ダメージ')],
  62:['move',active('超突撃','move',2,'charge','正面へ5マスまで直進。敵モンスターに当たって止まると20ダメージ')],
- 63:['magic',active('夢魔の蠱惑','magic',3,'damageArmy','隣接するモンスター1体に味方の数×20ダメージ')],
+ 63:['magic',active('夢魔の蠱惑','magic',3,'damageArmy','隣接するモンスター1体に味方の数×20ダメージ（最大50）')],
  64:['magic',active('九尾の幻惑','magic',2,'copyFree','召喚済みのスキルを今のターン得る。通常の発動コスト不要。消費数に比例する分は消費する')],
  65:['attack',passive('吸血蘇生','leechFull','自身が相手に与えたダメージと同じ分だけHP回復')],
  66:['magic',active('魅惑の謀略','magic',2,'chosenItem','自身の正面に選んだアイテムを配置。前に置いたスキルのアイテムが残っている間は再設置不可'),4],

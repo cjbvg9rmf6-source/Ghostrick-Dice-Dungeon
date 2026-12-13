@@ -160,7 +160,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'rush':if(isLegacy)flag(u,'rush',ply);else rushTo(u,selected);break;
    case 'damage5':hurt(u,e,5);break;
    case 'damage20':hurt(u,e,20);break;
-   case 'damageArmy':hurt(u,e,allies(u).length*20);break;
+   case 'damageArmy':{const damage=allies(u).length*20;hurt(u,e,state.skillRules===70||state.skillRules===71?damage:Math.min(damage,50));break;}
    case 'fairy':if(selected.kind==='heal')heal(e,10);else hurt(u,e,10);break;
    case 'gain':gain(p,'move',2);break;
    case 'double':flagSide(1-u.p,'double',turnOnly(1),turnOnly(1));break;
