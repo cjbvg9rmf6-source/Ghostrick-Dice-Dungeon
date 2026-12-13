@@ -1,0 +1,27 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const els={};const context=vm.createContext({document:{getElementById:id=>els[id]??={classList:{toggle(){}}}},assert,console,setTimeout:()=>1,clearTimeout(){},confirm:()=>true});
+vm.runInContext(fs.readFileSync('dist/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1],context);
+vm.runInContext(`
+collection.counts[1]=5;
+const alt=rewardChoicesById.get(1).find(id=>id!==1);
+collection.counts[alt]=2;
+const black=activeRoster.find(d=>d.name===roster[1].name&&d.kind==='black');
+collection.counts[black.id]=1;
+deck=[...presets[0].ids];activePreset=0;renderDeck();
+const card=()=>$('deckGrid').innerHTML.match(/<article[^>]*data-deck-group-card="1">.*?<\\/article>/)?.[0];
+assert.match(card(),/所持 5/);
+assert.match(card(),/<output aria-label="編成数">1<\\/output>/);
+assert.ok(!$('deckGrid').innerHTML.includes('data-deck-group-card="'+dieCopyId(1,1)+'"'));
+assert.equal(deckEditorGroups().filter(g=>g.d.name===roster[1].name&&g.qty>0).length,3);
+assert.equal(editDeckGroup(1,1),false);
+deck=[];activePreset=-1;
+for(let i=0;i<5;i++)assert.ok(editDeckGroup(1,1));
+assert.equal(editDeckGroup(1,1),false);
+assert.equal(deck.length,5);assert.equal(new Set(deck).size,5);
+assert.ok(deck.every(id=>owned(id)&&diceFaces(id).join()===diceFaces(1).join()));
+assert.ok(editDeckGroup(1,-1));assert.equal(deck.length,4);
+assert.ok(editDeckGroup(alt,1));assert.ok(deck.includes(alt));
+assert.ok(editDeckGroup(black.id,1));assert.ok(deck.includes(black.id));
+assert.ok(editDeckGroup(1,1));assert.equal(deck.filter(id=>deckGroupKey(roster[id])===deckGroupKey(roster[1])).length,5);
+`,context);
+console.log('One card for five identical dice, different faces and rarity stay separate; add/remove uses unique owned IDs.');
