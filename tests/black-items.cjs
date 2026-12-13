@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const els={},ctx=vm.createContext({document:{getElementById:id=>els[id]??={classList:{toggle(){}}}},console,assert,setTimeout:()=>1,clearTimeout(){},confirm:()=>true});
 vm.runInContext(fs.readFileSync('dist/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
 vm.runInContext(`
-const newDeck=[0,1,2,3,5,9,21,22,23,24,25,26,28,29,35];assert.equal(roster.filter(d=>d.kind==='item').length,10);assert.equal(new Set(roster.map(d=>d.id)).size,69);
+const newDeck=[0,1,2,3,5,9,21,22,23,24,25,26,28,29,35];assert.equal(roster.filter(d=>d.kind==='item').length,10);assert.equal(new Set(roster.slice(0,69).map(d=>d.id)).size,69);
 for(const id of [57,58,59,60,61,62,63,64,65,66,67]){
  deck=[...newDeck.slice(0,14),id];reset();const d=roster[id],v=bestPlace(0);assert.ok(summon(0,id,v));const u=S.units[0];assert.equal(S.players[0].pool.length,14);assert.equal(u.kind,d.kind);
  assert.equal(S.players[0].crest[d.ability],1);assert.equal(u.guard,undefined);

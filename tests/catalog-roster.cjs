@@ -3,7 +3,7 @@ const els={},ctx=vm.createContext({document:{getElementById:id=>els[id]??={class
 vm.runInContext(fs.readFileSync('dist/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
 vm.runInContext(`
 const catalog=['マリー','スパンキー','スペクター','ランタン','フロスト','妖精','猫娘','魔女','雪女','人形','キョンシー','シュタイン','グール','イエティ','スケルトン','マミー','リッチー','ワーウルフ','セイレーン','デュラハン','サキュバス','妖狐','アルカード','駄天使','マスターアルカード'];
-assert.equal(roster.filter(x=>x.kind==='normal').length,25);assert.equal(new Set(activeRoster.map(x=>x.name)).size,35);
+assert.equal(activeRoster.filter(x=>x.kind==='normal').length,25);assert.equal(new Set(activeRoster.map(x=>x.name)).size,35);
 assert.ok(catalog.every(name=>roster.some(x=>x.name===name)));assert.equal(roster[20].kind,'retired');
 const newIds=[21,22,23,24,25];assert.ok(newIds.every(id=>activeRoster.some(d=>d.id===id)));
 for(const id of newIds){

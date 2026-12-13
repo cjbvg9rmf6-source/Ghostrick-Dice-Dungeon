@@ -6,9 +6,9 @@ function skillForRules(id,rules){
  const skill=skillCatalog[id]?.skill;
  return skill&&[36,44,51,64].includes(id)&&(rules==null||rules>=73)?{...skill,type:'trap'}:skill;
 }
-export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,notify=()=>{}}){
+export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,skillIdFor=id=>id,notify=()=>{}}){
  const W=width,H=height,isLegacy=state.skillRules===70;
- const sk=u=>skillForRules(u?.id,state.skillRules);
+ const sk=u=>skillForRules(skillIdFor(u?.id),state.skillRules);
  const units=()=>state.units;
  const alive=u=>!!u&&units().includes(u)&&u.hp>0;
  const status=(u,k)=>!!u && (u.skillStatusSince?.[k]??0)<=ply && (u.skillStatus?.[k]??-1)>=ply;
@@ -70,7 +70,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  }
  function copied(u){
   const m=u.skillCopy;if(!m||m.until!==ply)return null;
-  const k=skillForRules(m.id,state.skillRules);return k&&!['copy','copyFree'].includes(k.op)?k:null;
+  const k=skillForRules(skillIdFor(m.id),state.skillRules);return k&&!['copy','copyFree'].includes(k.op)?k:null;
  }
  const cost=(u,k,isCopied)=>((isCopied&&u.skillCopy.free?0:k.cost)+(status(u,'surcharge')?1:0))*scale(u);
  function nextFront(u){return straight(u,1)}
@@ -116,7 +116,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'ambush':return es.length&&enemyPool(u).move>0?[{}]:[];
    case 'thread':return es.map(v=>({uid:v.uid}));
    case 'copy':case 'copyFree':return [...new Set([...units(),...(state.grave??[])].map(v=>v.id))].filter(id=>{
-    const m=skillCatalog[id]?.skill;return !!m&&!['copy','copyFree'].includes(m.op);
+    const m=skillForRules(skillIdFor(id),state.skillRules);return !!m&&!['copy','copyFree'].includes(m.op);
    }).map(id=>({id}));
    case 'ghoul':case 'yeti':return allies(u).map(v=>({uid:v.uid}));
    case 'damage5':return es.map(v=>({uid:v.uid}));
