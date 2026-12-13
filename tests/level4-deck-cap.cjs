@@ -1,0 +1,22 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const nodes={},db=new Map(),ctx=vm.createContext({assert,console,window:{},document:{getElementById:id=>nodes[id]??={style:{},classList:{toggle(){}},checked:true,value:''}},localStorage:{getItem:k=>db.get(k),setItem:(k,v)=>db.set(k,v)},setTimeout:()=>1,clearTimeout(){},confirm:()=>true});
+const html=fs.readFileSync('dist/index.html','utf8');
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
+vm.runInContext(`
+assert.equal(deckLevel4Cap(),3);assert.equal(readRules('room').level4Cap,3);assert.equal(readRules('offline').level4Cap,3);
+assert.ok(presets.every(p=>level4Count(p.ids)<=3));
+assert.ok(presets.every(p=>Array.from({length:20},(_,i)=>materializeDeck(p.ids,true,()=>i/20)).every(ids=>level4Count(ids)<=3)));
+const four=[...activeRoster.filter(d=>d.lv===4&&['normal','black'].includes(d.kind)).slice(0,3).map(d=>d.id),activeRoster.find(d=>d.lv===4&&d.kind==='rare').id];
+for(const id of four)collection.counts[id]=1;
+activePreset=-1;deck=presets[0].ids.filter(id=>roster[id].lv!==4).slice(0,11);
+for(const id of four.slice(0,3))assert.equal(editDeckGroup(id,1),true);
+assert.equal(editDeckGroup(four[3],1),false);
+$('deckLevel4Cap').value='0';$('deckLevel4Cap').onchange();
+assert.equal(editDeckGroup(four[3],1),true);assert.equal(rareCount(deck),1);assert.equal(deckReady(),true);assert.equal(readRules('room').level4Cap,0);
+assert.equal(editDeckGroup(four[3],1),false);assert.match($('level4DeckCount').textContent,/制限なし/);
+$('deckLevel4Cap').value='3';$('deckLevel4Cap').onchange();assert.equal(deckReady(),false);assert.equal(deck.length,15);
+$('watchDeck0').value='custom';$('watchDeck1').value='0';$('watchLevel4Cap').value='3';
+startWatch();assert.equal(watching,false);assert.ok($('watchDeckError').textContent);
+$('watchLevel4Cap').value='0';startWatch();assert.equal(watching,true);assert.equal(level4Count(S.players[0].pool),4);assert.equal(S.rules.level4Cap,0);
+`,ctx);
+console.log('PASS: group selectors count both white/black and rare Lv4, standard and unrestricted, 15/2 unchanged, offline/online/watch use selected rule; all fixed decks remain legal.');

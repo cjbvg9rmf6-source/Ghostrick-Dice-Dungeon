@@ -74,9 +74,10 @@ function copyOnlineSkillState(next,old){
 
 const N=247;
 const deploymentCap=(r,v)=>v>=75&&[11,12].includes(r?.deploymentCap)?r.deploymentCap:10;
-const rulesOf=(r,v)=>({doubleDice:r?.doubleDice!==false,tripleCrest:r?.tripleCrest!==false,...(deploymentCap(r,v)!==10?{deploymentCap:deploymentCap(r,v)}:{})});
+const rulesOf=(r,v,defaultLv4)=>({...(r?.level4Cap===0||r?.level4Cap===3?{level4Cap:r.level4Cap}:defaultLv4===3?{level4Cap:3}:{}),doubleDice:r?.doubleDice!==false,tripleCrest:r?.tripleCrest!==false,...(deploymentCap(r,v)!==10?{deploymentCap:deploymentCap(r,v)}:{})});
 const legacyRules={doubleDice:false,tripleCrest:false};
 const validDeck=(d,roster,version)=>Array.isArray(d)&&d.length===15&&new Set(d).size===15&&d.every(x=>Number.isInteger(x)&&x>=0&&!!roster[x]&&roster[x].kind!=='retired'&&(version>=74||roster[x].rewardBaseId===undefined))&&d.filter(x=>roster[x]?.kind==='rare').length<=2;
+const validLevel4=(deck,roster,rules)=>rules?.level4Cap!==3||deck.filter(id=>roster[id]?.lv===4).length<=3;
 const makePlayer=pool=>({hp:3,pool,crest:{move:0,attack:0,def:0,magic:0,trap:0},summons:0,autoDef:true});
 const token=()=>crypto.randomUUID()+crypto.randomUUID();
 const code=()=>crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
@@ -92,7 +93,7 @@ function cleanState(s,roster,seat,old,mid=false){
  const rules=old.rules??legacyRules;
  const turnStartSummons=old.turnStartSummons??old.players[seat].summons;
  if(players[seat].summons-turnStartSummons>1||players[seat].summons<old.players[seat].summons||players[1-seat].summons!==old.players[1-seat].summons)return null;
- if(s.rules&&(s.rules.doubleDice!==rules.doubleDice||s.rules.tripleCrest!==rules.tripleCrest||(s.rules.deploymentCap??10)!==limit))return null;
+ if(s.rules&&(s.rules.doubleDice!==rules.doubleDice||s.rules.tripleCrest!==rules.tripleCrest||(s.rules.deploymentCap??10)!==limit||(s.rules.level4Cap??null)!==(rules.level4Cap??null)))return null;
  const items=s.items??Array(N).fill(null);if(!Array.isArray(items)||items.length!==N||!items.every((id,i)=>id===null||(Number.isInteger(id)&&roster[id]?.kind==='item'&&s.board[i]>=0&&i!==6&&i!==240)))return null;
  const units=[],uids=new Set(),positions=new Set();
  for(const u of s.units){const d=roster[u?.id];if(!d||d.kind==='retired'||d.kind==='item'||!num(u.uid,1,s.seq)||uids.has(u.uid)||!num(u.p,0,1)||!num(u.pos,0,N-1)||positions.has(u.pos)||s.board[u.pos]===-1||!(skillState(old)?Number.isFinite(u.hp)&&u.hp>0&&u.hp<=d.hp&&Number.isInteger(u.hp*2):num(u.hp,1,d.hp)))return null;uids.add(u.uid);positions.add(u.pos);if(u.atk!==undefined&&(!num(u.atk,d.atk,d.atk+400)||(u.atk-d.atk)%20!==0))return null;units.push({...d,atk:u.atk??d.atk,uid:u.uid,p:u.p,pos:u.pos,hp:u.hp,max:d.hp,facing:['front','right','left','back'].includes(u.facing)?u.facing:u.p===0?'back':'front'})}
@@ -133,7 +134,9 @@ export async function handleRoom(request,env,roster){
  try{
  if(action==='create'){
   if(!validDeck(input.deck,roster,skillVersion(input.skillRules)))return err('デッキは15個、レアブラックは2個まで選択してください');
-  const id=code(),host=token();await db.prepare('INSERT INTO game_rooms (code,host_token,host_deck,updated_at) VALUES (?,?,?,?)').bind(id,host,JSON.stringify({deck:input.deck,rules:rulesOf(input.rules,skillVersion(input.skillRules)),...(skillVersion(input.skillRules)?{skillRules:input.skillRules}:{})}),Date.now()).run();
+  const rules=rulesOf(input.rules,skillVersion(input.skillRules),3);
+  if(!validLevel4(input.deck,roster,rules))return err('レベル4を3個以下にしてください。');
+  const id=code(),host=token();await db.prepare('INSERT INTO game_rooms (code,host_token,host_deck,updated_at) VALUES (?,?,?,?)').bind(id,host,JSON.stringify({deck:input.deck,rules,...(skillVersion(input.skillRules)?{skillRules:input.skillRules}:{})}),Date.now()).run();
   return json({code:id,token:host,seat:0,rev:0,state:null});
  }
  const id=input.code;if(typeof id!=='string'||!(/^[A-F0-9]{8}$/).test(id))return err('8桁のルームコードを入力してください');
@@ -145,6 +148,8 @@ export async function handleRoom(request,env,roster){
   const hostData=JSON.parse(room.host_deck),hostDeck=Array.isArray(hostData)?hostData:hostData.deck,rules=Array.isArray(hostData)?legacyRules:rulesOf(hostData.rules,skillVersion(hostData.skillRules));
   if(!validDeck(hostDeck,roster,skillVersion(hostData.skillRules)))return err('旧デッキを使用したルームです。新しく作成してください',409);
   if(skillVersion(hostData.skillRules)!==skillVersion(input.skillRules))return err('対戦ルールの版が異なります。同じ版でルームを作り直してください。',409);
+  if(!validLevel4(hostDeck,roster,rules))return err('旧デッキを使用したルームです。新しく作成してください',409);
+  if(!validLevel4(input.deck,roster,rules))return err('作成者のルールではレベル4は各3個までです。');
   const guest=token(),state={rules,...(skillVersion(input.skillRules)?{skillRules:input.skillRules}:{}),board:Array(N).fill(-1),items:Array(N).fill(null),grave:[],players:[makePlayer(hostDeck),makePlayer(input.deck)],units:[],attacked:[],skillUsed:[],turn:0,round:1,seq:0,winner:null};
   const result=await db.prepare('UPDATE game_rooms SET guest_token=?,state=?,rev=1,updated_at=? WHERE code=? AND guest_token IS NULL').bind(guest,JSON.stringify(state),Date.now(),id).run();
   if(!result.meta.changes)return err('ルームは既に満員です',409);
