@@ -4,7 +4,14 @@ const context=vm.createContext({assert,console,window:{},document:{getElementByI
 const run=s=>vm.runInContext(s,context);
 run(readFileSync('dist/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1]);
 run(`
-const matches=(ids,preset)=>{assert.equal(ids.length,15);let changes=0;ids.forEach((id,i)=>{if(id===preset.ids[i])return;changes++;assert.equal(id,36+preset.ids[i]);assert.equal(roster[id].baseId,preset.ids[i]);});assert.equal(changes,1)};
+const matches=(ids,preset)=>{
+ assert.equal(ids.length,15);
+ const changes=ids.map((id,i)=>id!==preset.ids[i]?i:-1).filter(i=>i>=0);
+ assert.equal(changes.length,1);
+ assert.equal(roster[ids[changes[0]]].kind,'rare');
+ assert.equal(rareCount(ids),1);
+ assert.ok(withinLevel4Cap(ids,3));
+};
 $('titleStart').onclick();$('offline').onclick();$('deckNext').onclick();
 assert.equal($('cpuDeck').value,'random');
 assert.equal(($('cpuDeck').innerHTML.match(/<option/g)||[]).length,8);
