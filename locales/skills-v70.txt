@@ -10,13 +10,13 @@
 45|Call for Allies|呼唤同伴|Until the next turn, other allies can move 2 tiles per Move crest.|直到下回合，其他友方每消耗1个移动纹章可移动2格。
 46|Welcome Dance|欢迎之舞|Gain 10 ATK per adjacent monster.|每有1只相邻怪兽，自身攻击力＋10。
 47|Ghoul's Blow|食尸鬼一击|One ally permanently gains 5 ATK per allied monster on the board.|选定友方永久增加攻击力，数值等于场上友方怪兽数×5。
-48|Clumsy Strength|冒失的大力士|Deal 10 damage in the 9×9 area centered on this monster.|对以自身为中心的9×9格范围造成10点伤害。
+48|Clumsy Strength|冒失的大力士|Deal 10 damage in the 7×7 area centered on this monster.|对以自身为中心的7×7格范围造成10点伤害。
 49|Vampiric Regeneration|吸血再生|Restore HP equal to half the damage this monster deals to an enemy.|恢复等于自身对敌方造成伤害一半的生命值。
-50|Charming Scheme|魅惑奸计|Place a random item on the tile directly ahead.|在正前方格放置随机道具。
+50|Charming Scheme|魅惑奸计|Place a random item ahead. Cannot place another while your last skill item is present.|在正前方放置随机道具。上次技能放置的道具存在时无法再次放置。
 51|Reaper's Scythe|死神之镰|Choose a crest type. The opponent loses 2 of it.|选择一种纹章，对手失去该种纹章2个。
 52|Moonshaking Howl|震月咆哮|Spend any number of Trap crests. Deal twice that much damage to enemies in the surrounding 9×9 area.|消耗任意数量的陷阱纹章，对周围9×9格内敌人造成数量×2点伤害。
 53|Snowfield Trail|雪原之道|Choose an ally. Reduce its damage taken by 30 until the next turn.|选择1只友方怪兽，直到下回合，它受到的伤害减少30点。
-54|Charge|突击|This turn, this monster can move 3 tiles per Move crest.|本回合，自身每消耗1个移动纹章可移动3格。
+54|Charge|突击|Move up to 3 tiles in one direction. No turns or jumps over units.|沿一个方向直行最多3格，不能转弯或越过棋子。
 55|Dream Demon's Temptation|梦魔诱惑|Deal 20 damage to one adjacent monster.|对1只相邻怪兽造成20点伤害。
 57|Fairy's Mischief|妖精恶作剧|Heal this monster or an adjacent ally by 10, or deal 10 damage to an adjacent enemy.|自身或相邻友方恢复10点生命值，或对相邻敌方造成10点伤害。
 58|March of the Dead|亡者行军|Gain 2 Move crests.|己方获得2个移动纹章。
@@ -27,5 +27,5 @@
 63|Dream Demon's Enchantment|梦魔蛊惑|Deal 20 damage per allied monster to one adjacent monster.|对1只相邻怪兽造成友方怪兽数×20点伤害。
 64|Nine-Tailed Illusion|九尾幻惑|Copy a previously summoned monster's skill this turn. No base activation cost; variable crest costs still apply.|本回合复制本局已召唤怪兽的技能。免基础发动费用，但仍支付与数量成比例的纹章。
 65|Vampiric Revival|吸血苏生|Restore HP equal to the damage this monster deals to an enemy.|恢复等于自身对敌方造成伤害的生命值。
-66|Charming Stratagem|魅惑谋略|Place an item of your choice on the tile directly ahead.|在正前方格放置选定道具。
+66|Charming Stratagem|魅惑谋略|Place a chosen item ahead. Cannot place another while your last skill item is present.|在正前方放置选定道具。上次技能放置的道具存在时无法再次放置。
 67|Skill Lock|封锁技能|On the opponent's next turn, they cannot activate skills.|对手下回合无法发动技能。

@@ -6,7 +6,7 @@ const pool=(n=10)=>({move:n,attack:n,def:n,magic:n,trap:n});
 const u=(id,uid,p,x,y,hp=50)=>({id,uid,p,pos:pos(x,y),hp,max:70,atk:20,def:10,facing:'right'});
 const base=(id)=>{
  const a=u(id,1,0,5,8),b=u(1,2,1,6,8),ally=u(3,3,0,5,7,30),far=u(13,4,1,8,8);
- return {a,b,ally,far,s:{masters:[240,6],board:Array(247).fill(0),items:Array(247).fill(null),units:[a,b,ally,far],players:[{crest:pool()},{crest:pool()}],turn:0,winner:null,grave:[],skillUsed:[]}};
+ return {a,b,ally,far,s:{masters:[240,6],board:Array(247).fill(0),items:Array(247).fill(null),units:[a,b,ally,far],players:[{crest:pool()},{crest:pool()}],turn:0,skillRules:70,winner:null,grave:[],skillUsed:[]}};
 };
 const eng=(s,ply=0)=>createSkillEngine({state:s,ply,itemIds:[26,27],pickRandomItem:()=>26});
 let n=0;

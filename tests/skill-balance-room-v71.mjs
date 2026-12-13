@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import app from '../dist/server/index.js';
+const sql=new DatabaseSync(':memory:');sql.exec(readFileSync(new URL('../drizzle/0000_game_rooms.sql',import.meta.url),'utf8'));
+const DB={prepare(query){const statement=sql.prepare(query);return {bind(...args){return {async first(){return statement.get(...args)},async run(){return {meta:{changes:Number(statement.run(...args).changes)}}}}}}}};
+async function api(a,data){const r=await app.fetch(new Request('https://game.test/api/room/'+a,{method:'POST',body:JSON.stringify(data)}),{DB});return {status:r.status,...await r.json()}}
+const deck=[66,54,...Array.from({length:13},(_,i)=>i)],h=await api('create',{deck,skillRules:71});
+assert.equal((await api('join',{deck,code:h.code,skillRules:70})).status,409,'different rules must not share rooms');
+const g=await api('join',{deck,code:h.code,skillRules:71});
+assert.equal(g.state.skillRules,71);
+const server=(result,action,side,args={})=>api(action,{code:h.code,token:side===0?h.token:g.token,rev:result.rev,...args});
+const pt=(x,y)=>y*13+x;
+function deploy(s,id,pos,hp,facing){s.board[pos]=0;const p=s.players[0],uid=++s.seq;p.pool=p.pool.filter(v=>v!==id);p.summons++;s.units.push({id,uid,p:0,pos,hp,facing});return uid}
+const board=g.state;const dat=deploy(board,66,pt(5,8),60,'right');board.board[pt(6,8)]=board.board[pt(4,8)]=0;
+board.players[0].crest.magic=5;board.players[0].crest.move=5;
+let r=await server(g,'skill',0,{state:board,unit:dat,choice:{id:27}});assert.equal(r.status,200);
+const item=pt(6,8);assert.equal(r.state.skillItemOwners[item],dat);assert.equal(r.state.items[item],27);
+let pass=structuredClone(r.state);pass.turn=1;
+r=await server(r,'turn',0,{state:pass});assert.equal(r.status,200);
+pass=structuredClone(r.state);pass.turn=0;pass.round++;
+r=await server(r,'turn',1,{state:pass});assert.equal(r.status,200);
+const next=structuredClone(r.state);const dull=deploy(next,54,pt(6,7),9,'front');next.units.find(u=>u.uid===dat).facing='left';
+assert.equal((await server(r,'skill',0,{state:next,unit:dat,choice:{id:27}})).status,400);
+assert.equal((await server(r,'skill',0,{state:next,unit:dull,choice:{pos:pt(4,8)}})).status,400);
+r=await server(r,'skill',0,{state:next,unit:dull,choice:{pos:item}});assert.equal(r.status,200);
+assert.equal(r.state.units.find(u=>u.uid===dull).pos,item);
+assert.equal(r.state.units.find(u=>u.uid===dull).hp,20);
+assert.equal(r.state.players[0].crest.move,4);
+assert.equal(r.state.items[item],null);assert.equal(r.state.skillItemOwners[item],null);
+assert.equal(r.state.fx.at(-1).skillDash,true);
+r=await server(r,'skill',0,{state:r.state,unit:dat,choice:{id:27}});assert.equal(r.status,200);
+const polled=await server(r,'poll',1);assert.equal(polled.state.items[pt(4,8)],27);assert.equal(polled.state.skillItemOwners[pt(4,8)],dat);
+console.log('PASS v71 two seats: per-unit placement block, straight dash collects the item, placement unlocks and the guest sees the new item.');

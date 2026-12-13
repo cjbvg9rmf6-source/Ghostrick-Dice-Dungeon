@@ -2,8 +2,8 @@ import {skillCatalog} from './skill-catalog.mjs';
 
 // Side numbers are local to the supplied board. ply is absolute (host/first side = even).
 // Only integer stat/status values are stored so board state can make a round trip.
-export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,notify=()=>{}}){
- const W=width,H=height;
+export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,notify=()=>{}}){
+ const W=width,H=height,isLegacy=state.skillRules===70;
  const sk=u=>skillCatalog[u?.id]?.skill;
  const units=()=>state.units;
  const alive=u=>!!u&&units().includes(u)&&u.hp>0;
@@ -12,7 +12,8 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  const flag=(u,k,expiry,from=ply)=>{const was=status(u,k);(u.skillStatus??={})[k]=Math.max(u.skillStatus[k]??-1,expiry);if(!was)(u.skillStatusSince??={})[k]=from;};
  const flagSide=(p,k,expiry,from)=>flag(state.players[p],k,expiry,from);
  const adjacent=(a,b)=>Math.abs(a%W-b%W)+Math.abs(Math.floor(a/W)-Math.floor(b/W))===1;
- const around=(a,b)=>Math.abs(a%W-b%W)<=4&&Math.abs(Math.floor(a/W)-Math.floor(b/W))<=4;
+ const around=(a,b,r=4)=>Math.abs(a%W-b%W)<=r&&Math.abs(Math.floor(a/W)-Math.floor(b/W))<=r;
+ const itemLockPos=u=>state.skillItemOwners?.findIndex((owner,i)=>owner===u?.uid&&state.items?.[i]!=null)??-1;
  const at=i=>units().find(v=>v.pos===i);
  const tileOK=i=>Number.isInteger(i)&&i>=0&&i<W*H&&state.board[i]>=0&&!at(i)&&!state.masters?.includes(i);
  const adjacentEnemies=u=>units().filter(v=>v.p!==u.p&&adjacent(u.pos,v.pos)&&v.hp>0);
@@ -81,6 +82,29 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   }
   return all;
  }
+ function rushChoices(u){
+  const all=[];
+  for(const dir of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const path=[u.pos];
+   for(let i=1;i<=3;i++){
+    const j=straight(u,i,dir);if(!tileOK(j))break;
+    path.push(j);all.push({pos:j,path:[...path]});
+    if(state.items?.[j]!=null&&state.items[j]!==32)break;
+   }
+  }
+  return all;
+ }
+ function placeSkillItem(u,id){
+  const i=nextFront(u);
+  (state.items??=Array(W*H).fill(null))[i]=id;
+  if(!isLegacy)(state.skillItemOwners??=Array(W*H).fill(null))[i]=u.uid;
+ }
+ function rushTo(u,selected){
+  const from=u.pos,diff=selected.path[1]-from;
+  u.pos=selected.pos;u.facing=diff===1?'right':diff===-1?'left':diff===W?'front':'back';
+  onDashLand?.(u,from);
+  onDashMove?.(u,from,selected.path);
+ }
  function list(u,k){
   const es=adjacentEnemies(u);
   switch(k.op){
@@ -96,7 +120,8 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'fairy':return [...allies(u).filter(v=>v.hp<capHp(v)&&(v===u||adjacent(u.pos,v.pos))).map(v=>({uid:v.uid,kind:'heal'})),...es.map(v=>({uid:v.uid,kind:'damage'}))];
    case 'sickle':return kinds.filter(k=>enemyPool(u)[k]>0).map(crest=>({crest}));
    case 'roar':{const limit=Math.floor(pool(u).trap/scale(u));return limit>0&&units().some(v=>v.p!==u.p&&around(u.pos,v.pos))?[{min:1,max:limit}]:[];}
-   case 'randomItem':case 'chosenItem':{const i=nextFront(u);return tileOK(i)&&!(state.items?.[i]!=null)?(k.op==='randomItem'?[{}]:itemIds.map(id=>({id}))):[];}
+   case 'randomItem':case 'chosenItem':{const i=nextFront(u);return (isLegacy||itemLockPos(u)<0)&&tileOK(i)&&!(state.items?.[i]!=null)?(k.op==='randomItem'?[{}]:itemIds.map(id=>({id}))):[];}
+   case 'rush':return isLegacy?[{}]:rushChoices(u);
    case 'charge':return moveChoices(u);
    default:return [{}];
   }
@@ -104,7 +129,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  function choices(u,isCopied=false){
   const k=isCopied?copied(u):sk(u);
   if(!k||k.trigger!=='action'||!alive(u)||state.turn!==u.p||state.winner!=null||state.skillDefeatQueue?.length||silenced(u)||pool(u)[k.type]<cost(u,k,isCopied))return [];
-  if(k.op==='charge'&&stopped(u))return [];
+  if((k.op==='charge'||k.op==='rush'&&!isLegacy)&&stopped(u))return [];
   if(isCopied?u.skillCopy.used:(state.skillUsed??[]).includes(u.uid))return [];
   return list(u,k);
  }
@@ -127,12 +152,12 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'copy':case 'copyFree':u.skillCopy={until:ply,id:selected.id,free:k.op==='copyFree',used:false};break;
    case 'horde':flagSide(u.p,'horde',turnOnly(2));state.players[u.p].skillHorde={source:u.uid};break;
    case 'ghoul':e.skillAtk=(e.skillAtk??0)+allies(u).length*5;break;
-   case 'area':for(const v of [...units()])if(v!==u&&around(u.pos,v.pos))hurt(u,v,10);break;
-   case 'randomItem':case 'chosenItem':state.items??=Array(W*H).fill(null);state.items[nextFront(u)]=selected.id??pickRandomItem?.(random)??itemIds[Math.floor(random()*itemIds.length)];break;
+   case 'area':for(const v of [...units()])if(v!==u&&around(u.pos,v.pos,isLegacy?4:3))hurt(u,v,10);break;
+   case 'randomItem':case 'chosenItem':placeSkillItem(u,selected.id??pickRandomItem?.(random)??itemIds[Math.floor(random()*itemIds.length)]);break;
    case 'sickle':gain(enemyPool(u),selected.crest,-2);break;
    case 'roar':p.trap-=choice.count*scale(u);for(const v of [...units()])if(v.p!==u.p&&around(u.pos,v.pos))hurt(u,v,choice.count*2);break;
    case 'yeti':flag(e,'yeti',turnOnly(2));break;
-   case 'rush':flag(u,'rush',ply);break;
+   case 'rush':if(isLegacy)flag(u,'rush',ply);else rushTo(u,selected);break;
    case 'damage5':hurt(u,e,5);break;
    case 'damage20':hurt(u,e,20);break;
    case 'damageArmy':hurt(u,e,allies(u).length*20);break;
@@ -148,5 +173,5 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  function regeneration(side){
   for(const u of units())if(alive(u)&&!silenced(u)&&(sk(u)?.ongoing?.op==='regen'||copied(u)?.ongoing?.op==='regen')&&u.skillRegenPly!==ply){u.skillRegenPly=ply;heal(u,sk(u).ongoing.n);}
  }
- return {choices,perform,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,silenced,stopped,scale,hurt,dealt,remove,copied};
+ return {choices,perform,itemLockPos,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,silenced,stopped,scale,hurt,dealt,remove,copied};
 }

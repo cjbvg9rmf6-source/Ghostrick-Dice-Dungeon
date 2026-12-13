@@ -1,6 +1,6 @@
 // Browser adapter for the staged GDD skill rules. Keep room wiring separate until proven.
 const absoluteSkillPly=()=>Math.max(0,(S.round-1)*2+(onlineSession?.seat===1?1-S.turn:S.turn));
-const skillEngine=()=>{S.masters=masters;return createSkillEngine({state:S,ply:absoluteSkillPly(),width:W,height:H,itemIds:activeRoster.filter(d=>d.kind==='item').map(d=>d.id),pickRandomItem:rollRareItem,notify:name=>addLog(name+' 発動！')})};
+const skillEngine=()=>{S.masters=masters;return createSkillEngine({state:S,ply:absoluteSkillPly(),width:W,height:H,itemIds:activeRoster.filter(d=>d.kind==='item').map(d=>d.id),pickRandomItem:rollRareItem,onDashLand:collectItem,onDashMove:(u,from,path)=>moveFx(u,from,path,path.length-1),notify:name=>addLog(name+' 発動！')})};
 const canUseSkill=(u,isCopied=false)=>!!u&&skillEngine().choices(u,isCopied).length>0;
 function rankSkillChoice(u,k,opts){
  const engine=skillEngine();
@@ -9,7 +9,7 @@ function rankSkillChoice(u,k,opts){
  const score=o=>{
   const t=target(o);
   if(k.op==='sickle')return o.crest==='attack'?6:o.crest==='move'?5:4;
-  if(k.op==='charge')return (o.hit!==null?25:0)+dist(u.pos,masters[1-u.p])-dist(o.pos,masters[1-u.p]);
+  if(k.op==='charge'||k.op==='rush')return (o.hit!=null?25:0)+dist(u.pos,masters[1-u.p])-dist(o.pos,masters[1-u.p]);
   if(k.op==='chosenItem')return o.id===26?5:o.id===27?4:1;
   if(k.op==='copy'||k.op==='copyFree')return ({damageArmy:8,silence:7,double:6,damage20:5,thread:4,gain:3})[unitSkills[o.id]?.op]??0;
   if(!t)return 0;
@@ -22,11 +22,11 @@ function rankSkillChoice(u,k,opts){
  const best=[...opts].sort((a,b)=>score(b)-score(a))[0];
  if(k.op.startsWith('damage')&&target(best)?.p===u.p)return null;
  if(k.op==='area'){
-  const inZone=v=>v!==u&&Math.abs(v.pos%W-u.pos%W)<=4&&Math.abs(Math.floor(v.pos/W)-Math.floor(u.pos/W))<=4;
+  const inZone=v=>v!==u&&Math.abs(v.pos%W-u.pos%W)<=3&&Math.abs(Math.floor(v.pos/W)-Math.floor(u.pos/W))<=3;
   const nearby=S.units.filter(inZone);
   if(nearby.filter(v=>v.p!==u.p).length<=nearby.filter(v=>v.p===u.p).length)return null;
  }
- if(k.op==='charge'&&score(best)<=0)return null;
+ if((k.op==='charge'||k.op==='rush')&&score(best)<=0)return null;
  return best;
 }
 function useUnitSkill(u,choice,isCopied=false){
@@ -54,7 +54,7 @@ function skillOptionLabel(o){
  if(t){const pos=xy(t.pos);return (o.kind==='heal'?'回復：':o.kind==='damage'?'ダメージ：':'')+t.name+'（'+(pos[0]+1)+','+(pos[1]+1)+'）'}
  if(o.id!==undefined){const d=roster[o.id];return d.name+(d.kind==='item'?'':'：'+displaySkillName(unitSkills[o.id]))}
  if(o.crest)return names[o.crest];
- if(o.pos!==undefined){const q=xy(o.pos);return q.map(i=>i+1).join(', ') +(o.hit!==null?'・敵に命中':'')}
+ if(o.pos!==undefined){const q=xy(o.pos);return q.map(i=>i+1).join(', ') +(o.hit!=null?'・敵に命中':'')}
  return '発動する';
 }
 let pendingSkillChoice=null;
@@ -85,6 +85,8 @@ function renderSkillButtons(sel,a){
  const btn=$('unitSkill'),cpy=$('unitCopiedSkill');
  btn.hidden=!a||k?.trigger!=='action';btn.disabled=onlineSkillSending||btn.hidden||!canUseSkill(sel)||defenseBlocked()||fxBusy();
  btn.textContent=k?.trigger==='action'?displaySkillName(k)+'（'+names[k.type]+k.cost+'）':'固有効果';
+ const mine=sel?.p===0?skillEngine().itemLockPos(sel):-1;
+ const lock=$('skillItemLock');lock.hidden=mine<0||!a;
  cpy.hidden=!a||copied?.trigger!=='action';cpy.disabled=onlineSkillSending||cpy.hidden||!canUseSkill(sel,true)||defenseBlocked()||fxBusy();
  cpy.textContent=copied?'コピー：'+displaySkillName(copied):'コピー効果';
  if(!a||pendingSkillChoice?.uid!==sel?.uid)closeSkillOptions();

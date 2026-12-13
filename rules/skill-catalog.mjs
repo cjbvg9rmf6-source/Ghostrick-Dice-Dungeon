@@ -16,13 +16,13 @@ const entries={
  45:['trap',active('仲間を呼ぶ','trap',2,'horde','次のターンまで、自身以外の味方は移動クレスト1個で2マス移動できる')],
  46:['def',passive('歓迎の踊り','dance','隣接するモンスター1体につき自身の攻撃力＋10')],
  47:['attack',active('喰鬼の一撃','attack',3,'ghoul','味方1体の攻撃力＋（場の味方数×5）（永続）')],
- 48:['attack',active('うっかり力持ち','attack',1,'area','自身の周囲9×9マスに10ダメージ')],
+ 48:['attack',active('うっかり力持ち','attack',1,'area','自身の周囲7×7マスに10ダメージ')],
  49:['attack',passive('吸血再生','leechHalf','自身が相手に与えたダメージの半分だけHP回復'),3],
- 50:['magic',active('魅惑の奸計','magic',1,'randomItem','自身の正面のマスにランダムなアイテムを配置')],
+ 50:['magic',active('魅惑の奸計','magic',1,'randomItem','自身の正面にランダムなアイテムを配置。前に置いたスキルのアイテムが残っている間は再設置不可')],
  51:['magic',active('死神の鎌','magic',1,'sickle','選んだ種類の相手クレストを−2')],
  52:['attack',active('震月の咆哮','attack',1,'roar','罠クレストを任意の数消費し、周囲9×9マス以内の敵に消費数×2ダメージ')],
  53:['def',active('雪原の漢道','def',2,'yeti','選んだ味方1体の被ダメージを、次のターンまで30軽減'),2],
- 54:['move',active('突撃','move',1,'rush','このターン、移動クレスト1個で3マス移動できる')],
+ 54:['move',active('突撃','move',1,'rush','選んだ1方向に最大3マス直進。曲がる・駒を飛び越すことはできない')],
  55:['magic',active('夢魔の誘惑','magic',3,'damage20','隣接するモンスター1体に20ダメージ')],
  57:['magic',active('妖精の悪戯','magic',1,'fairy','自身か隣接する味方1体のHPを10回復、または隣接する敵1体に10ダメージ')],
  58:['def',active('死者の行進','def',1,'gain','自分の移動クレスト＋2')],
@@ -33,7 +33,7 @@ const entries={
  63:['magic',active('夢魔の蠱惑','magic',3,'damageArmy','隣接するモンスター1体に味方の数×20ダメージ')],
  64:['magic',active('九尾の幻惑','magic',2,'copyFree','召喚済みのスキルを今のターン得る。通常の発動コスト不要。消費数に比例する分は消費する')],
  65:['attack',passive('吸血蘇生','leechFull','自身が相手に与えたダメージと同じ分だけHP回復')],
- 66:['magic',active('魅惑の謀略','magic',2,'chosenItem','自身の正面に選んだアイテムを配置'),4],
+ 66:['magic',active('魅惑の謀略','magic',2,'chosenItem','自身の正面に選んだアイテムを配置。前に置いたスキルのアイテムが残っている間は再設置不可'),4],
  67:['def',{...active(null,'def',2,'silence','次のターン、相手は効果を発動できない'),ongoing:{op:'regen',n:10,desc:'毎ターンHPを10回復'}}]
 };
 export const skillCatalog=Object.freeze(Object.fromEntries(Object.entries(entries).map(([id,[summon,skill,lv]])=>[id,Object.freeze({summon,...(lv?{lv}:{}),skill:Object.freeze(skill)})])));
