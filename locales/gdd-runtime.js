@@ -23,6 +23,7 @@
    'STEP 1 / 3':['STEP 1 / 3','第 1 / 3 步'],'STEP 2 / 3':['STEP 2 / 3','第 2 / 3 步'],'STEP 3 / 3':['STEP 3 / 3','第 3 / 3 步']
   };
   const dynamic = [
+   [/^残りロール ([0-9]+)\/([0-9]+) · 召喚 (0|1)\/1 · トリプル (ON|OFF)$/, (a,b,c,d)=>`Rolls ${a}/${b} · Summon ${c}/1 · Triple ${d}`, (a,b,c,d)=>`掷骰 ${a}/${b} · 召唤 ${c}/1 · 三重${d==='ON'?'开':'关'}`],
    [/^所持 (\d+) 個$/,n=>`Owned: ${n}`,n=>`持有 ${n} 枚`],
    [/^TURN (\d+) · (.+)$/, (n,k)=>`Turn ${n} · ${translate(k,'en')}`, (n,k)=>`第 ${n} 回合 · ${translate(k,'zh-CN')}`],
    [/^選択中の(\d+)個を振る。変更する場合はダイスをタップ。$/,n=>`Roll the ${n} selected dice. Tap a die to change it.`,n=>`投掷选中的${n}枚骰子。点击骰子可更换。`],

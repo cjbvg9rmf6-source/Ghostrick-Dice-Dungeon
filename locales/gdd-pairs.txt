@@ -424,3 +424,6 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 キャラ一覧へ|Character List|返回角色列表
 キャラを選んでダイスを見る|Choose a character to view their dice|选择角色查看骰子
 アイテムダイス|Item Dice|道具骰子
+召喚候補を選択|Choose summon|选择召唤对象
+ユニット詳細|Unit Details|单位详情
+盤面の詳細|Tile Details|格子详情
