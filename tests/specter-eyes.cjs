@@ -1,40 +1,34 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
 const html=fs.readFileSync('dist/index.html','utf8');
-const poses=['front','right','left','back','front-attack','right-attack','left-attack','back-attack'];
-const rules={};
-for(const pose of poses){
- const prefix='.directional-art[data-model="1"][data-pose="'+pose+'"]{';
- const start=html.indexOf(prefix);assert.ok(start>=0,pose);
- const rule=html.slice(start+prefix.length,html.indexOf('}',start));
- const [normal,landscape]=rule.split(';').map(s=>s.split(':').slice(1).join(':'));
- rules[pose]={normal,landscape};
- if(pose.startsWith('back'))assert.equal(normal,'none');else{
-  assert.ok(normal.startsWith('url("data:image/svg+xml,'));
-  const svg=decodeURIComponent(normal.slice('url("data:image/svg+xml,'.length,-2));
-  assert.ok(svg.includes('viewBox="0 0 160 160"'));
-  const pupils=(svg.match(/fill="#17151d"/g)||[]).length;
-  assert.equal(pupils,2,pose);
- }
-}
-const rotation={front:'left',right:'front',left:'back',back:'right'};
-for(const pose of poses){
- const suffix=pose.endsWith('-attack')?'-attack':'';
- const rot=rotation[pose.replace('-attack','')]+suffix;
- assert.equal(rules[pose].landscape,rules[rot].normal,pose);
-}
-assert.ok(html.includes('.fx-duel-sprite .directional-art[data-model="1"]::after,.fx-summon-model .directional-art[data-model="1"]::after{background-image:var(--specter-eyes,none)}'));
-assert.ok(html.includes('.model-art[data-model="1"]:not(.directional-art)'));
+const asset=name=>fs.readFileSync('assets/models/specter-motion/'+name+'.webp');
+const hash=name=>createHash('sha256').update(asset(name)).digest('hex');
+const poses=['front','right','left','back'];
+const phases=['rest','rise','glide','strike'];
+assert.equal(new Set(poses.flatMap(direction=>phases.map(phase=>hash(phase+'-'+direction)))).size,16);
+assert.ok(!html.includes('--specter-eyes')&&!html.includes('.model-art[data-model="1"]::after'));
+assert.ok(html.includes('data:image/webp;base64,'+asset('front').toString('base64')));
+assert.ok(html.includes('data:image/webp;base64,'+asset('atlas').toString('base64')));
+assert.match(html,/background-size:400% 400%;background-position:var\(--specter-x,0%\) 0/);
+assert.match(html,/\.fx-route~\.fx-actor \.directional-art\[data-model="1"\]\{background-position-y:0\}/);
+assert.doesNotMatch(html,/specterFloatFrames|specterGlideFrames|specterStrikeFrames/);
+assert.match(html,/@keyframes specterGentleFloat\{0%,100%\{translate:0 0\}50%\{translate:0 -1px\}\}/);
+assert.match(html,/@keyframes specterSingleStrike\{0%\{background-position-y:0\}21%\{background-position-y:100%\}69%,100%\{background-position-y:0\}\}/);
+assert.match(html,/\.fx-duel-sprite:has\(>\.directional-art\[data-model="1"\]\)\{animation:specterDuelNudge/);
+assert.match(html,/\.fx-duel-sprite \.directional-art\[data-model="1"\]\[data-pose\$="-attack"\]\{animation:specterSingleStrike/);
+assert.match(html,/#collectionGrid \.collection-portrait \.directional-art\[data-model="1"\]\{animation:specterGentleFloat/);
+assert.match(html,/@media\(prefers-reduced-motion:no-preference\)/);
+const pows=pos=>{const needle='.directional-art[data-model="1"][data-pose="'+pos+'-attack"]{--specter-x:';return html.split(needle).slice(1).map(s=>parseFloat(s.slice(0,s.indexOf('%'))))};
+for(let i=0;i<poses.length;i++)assert.deepEqual(pows(poses[i]).slice(0,2),[i/3*100,[2,0,3,1][i]/3*100]);
 const ctx=vm.createContext({document:{getElementById(){return {classList:{toggle(){}}}}},console,setTimeout:()=>0,clearTimeout(){},confirm:()=>true,assert});
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
 vm.runInContext(`
-const specters=activeRoster.filter(d=>(d.baseId??d.id)===1);
-for(const d of specters){
- assert.ok(modelArt(d).includes('data-model="1"'));
- for(const facing of DIRECTIONS){
-  const u={...d,p:0,facing};
-  assert.ok(directionalModelArt(u).includes('data-model="1" data-pose="'+facing+'"'));
-  attackPoses.set(u,true);assert.ok(directionalModelArt(u).includes('data-model="1" data-pose="'+facing+'-attack"'));
+ for(const d of activeRoster.filter(x=>(x.baseId??x.id)===1)){
+   assert.ok(modelArt(d).includes('data-model="1"'));
+   for(const facing of DIRECTIONS){
+     assert.ok(fxActor({...d,p:0,facing}).includes('data-model="1" data-pose="'+facing+'"'));
+     assert.ok(fxActor({...d,p:0,facing},true).includes('data-model="1" data-pose="'+facing+'-attack"'));
+   }
  }
-}
-console.log('Specter: all normal/attack orientations, variant models, detail art, landscape rotation, and unrotated cut-ins.');
 `,ctx);
+console.log('Validated 16 unique authored frames, actual CSS movement/attack/idle hooks, facing mappings, visual-only sprites and no pasted face overlay.');
