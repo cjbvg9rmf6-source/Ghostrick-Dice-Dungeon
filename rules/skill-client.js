@@ -1,6 +1,7 @@
 // Browser adapter for the staged GDD skill rules. Keep room wiring separate until proven.
 const absoluteSkillPly=()=>Math.max(0,(S.round-1)*2+(onlineSession?.seat===1?1-S.turn:S.turn));
 const skillEngine=()=>{S.masters=masters;return createSkillEngine({state:S,ply:absoluteSkillPly(),width:W,height:H,itemIds:activeRoster.filter(d=>d.kind==='item').map(d=>d.id),pickRandomItem:rollRareItem,onDashLand:collectItem,onDashMove:(u,from,path)=>moveFx(u,from,path,path.length-1),notify:name=>addLog(name+' 発動！')})};
+const currentSkill=id=>skillForRules(id,onlineSession?S.skillRules:undefined);
 const canUseSkill=(u,isCopied=false)=>!!u&&skillEngine().choices(u,isCopied).length>0;
 function rankSkillChoice(u,k,opts){
  const engine=skillEngine();
@@ -11,7 +12,7 @@ function rankSkillChoice(u,k,opts){
   if(k.op==='sickle')return o.crest==='attack'?6:o.crest==='move'?5:4;
   if(k.op==='charge'||k.op==='rush')return (o.hit!=null?25:0)+dist(u.pos,masters[1-u.p])-dist(o.pos,masters[1-u.p]);
   if(k.op==='chosenItem')return o.id===26?5:o.id===27?4:1;
-  if(k.op==='copy'||k.op==='copyFree')return ({damageArmy:8,silence:7,double:6,damage20:5,thread:4,gain:3})[unitSkills[o.id]?.op]??0;
+  if(k.op==='copy'||k.op==='copyFree')return ({damageArmy:8,silence:7,double:6,damage20:5,thread:4,gain:3})[currentSkill(o.id)?.op]??0;
   if(!t)return 0;
   if(o.kind==='heal')return Math.min(10,t.max-t.hp);
   if(o.kind==='damage'||k.op.startsWith('damage'))return t.p===u.p?-100:t.hp<=10?20:12;
@@ -31,7 +32,7 @@ function rankSkillChoice(u,k,opts){
 }
 function useUnitSkill(u,choice,isCopied=false){
  if(!u||!S.units.includes(u)||S.turn!==u.p)return false;
- const engine=skillEngine(), k=isCopied?engine.copied(u):unitSkills[u.id], opts=engine.choices(u,isCopied);
+ const engine=skillEngine(), k=isCopied?engine.copied(u):currentSkill(u.id), opts=engine.choices(u,isCopied);
  if(!opts.length)return false;
  const picked=choice??rankSkillChoice(u,k,opts);
  return !!picked&&engine.perform(u,picked,isCopied);
@@ -52,14 +53,14 @@ function settleSkillDefeats(){
 function skillOptionLabel(o){
  const t=S.units.find(v=>v.uid===o.uid);
  if(t){const pos=xy(t.pos);return (o.kind==='heal'?'回復：':o.kind==='damage'?'ダメージ：':'')+t.name+'（'+(pos[0]+1)+','+(pos[1]+1)+'）'}
- if(o.id!==undefined){const d=roster[o.id];return d.name+(d.kind==='item'?'':'：'+displaySkillName(unitSkills[o.id]))}
+ if(o.id!==undefined){const d=roster[o.id];return d.name+(d.kind==='item'?'':'：'+displaySkillName(currentSkill(o.id)))}
  if(o.crest)return names[o.crest];
  if(o.pos!==undefined){const q=xy(o.pos);return q.map(i=>i+1).join(', ') +(o.hit!=null?'・敵に命中':'')}
  return '発動する';
 }
 let pendingSkillChoice=null;
 function showSkillOptions(u,isCopied=false){
- const engine=skillEngine(),opts=engine.choices(u,isCopied),k=isCopied?engine.copied(u):unitSkills[u.id];
+ const engine=skillEngine(),opts=engine.choices(u,isCopied),k=isCopied?engine.copied(u):currentSkill(u.id);
  if(!opts.length)return;
  if(opts.length===1&&JSON.stringify(opts[0])==='{}'){humanSkillCommit(u,opts[0],isCopied);return}
  pendingSkillChoice={uid:u.uid,isCopied,opts,roar:k.op==='roar'};
@@ -80,7 +81,7 @@ $('skillChoiceConfirm').onclick=()=>{
 };
 $('unitCopiedSkill').onclick=()=>{const u=S.units.find(v=>v.uid===S.selected&&v.p===0);if(u&&S.phase==='action'&&!defenseBlocked()&&!fxBusy())showSkillOptions(u,true)};
 function renderSkillButtons(sel,a){
- const k=sel?.p===0?unitSkills[sel.id]:null;
+ const k=sel?.p===0?currentSkill(sel.id):null;
  const copied=sel?.p===0?skillEngine().copied(sel):null;
  const btn=$('unitSkill'),cpy=$('unitCopiedSkill');
  btn.hidden=!a||k?.trigger!=='action';btn.disabled=onlineSkillSending||btn.hidden||!canUseSkill(sel)||defenseBlocked()||fxBusy();
@@ -92,7 +93,7 @@ function renderSkillButtons(sel,a){
  if(!a||pendingSkillChoice?.uid!==sel?.uid)closeSkillOptions();
 }
 const effectText=d=>{
- const k=unitSkills[d.id];if(!k)return d.effect;
+ const k=currentSkill(d.id);if(!k)return d.effect;
  const cost=k.type?names[k.type]+k.cost:'';
  const phase=k.trigger==='passive'?'永続':k.trigger==='defeat'?'撃破された時':'行動中';
  return [d.effect,phase+'：'+displaySkillName(k)+(cost?'［'+cost+'］':'')+'（'+k.desc+'）',k.ongoing?'永続：'+k.ongoing.desc:'',d.kind==='rare'?'特殊マス：ランダムアイテム':''].filter(Boolean).join(' ／ ');

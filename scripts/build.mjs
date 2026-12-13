@@ -9,7 +9,7 @@ const end=html.indexOf('function dieCrest(',start);
 if(start<0||end<=start||!html.includes('const skillCatalog='))throw Error('Missing v70 skill bundle anchors');
 html=html.replace(/const skillCatalog=\{[^\n]+\};/,()=> 'const skillCatalog='+JSON.stringify(skillCatalog)+';');
 const a=html.indexOf('// Side numbers are local to the supplied board.'),b=html.indexOf('function dieCrest(',a);
-html=html.slice(0,a)+engine+'\nconst unitSkills=Object.fromEntries(Object.entries(skillCatalog).map(([id,v])=>[id,v.skill]));\nconst displaySkillName=k=>k?.name??"効果発動不可";\n'+client+'\n'+html.slice(b);
+html=html.slice(0,a)+engine+'\nconst unitSkills=Object.fromEntries(Object.entries(skillCatalog).map(([id])=>[id,skillForRules(Number(id),undefined)]));\nconst displaySkillName=k=>k?.name??"効果発動不可";\n'+client+'\n'+html.slice(b);
 writeFileSync('dist/index.html',html);
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const roster=vm.runInNewContext(script.slice(script.indexOf('const roster='),script.indexOf('const presets='))+';roster');

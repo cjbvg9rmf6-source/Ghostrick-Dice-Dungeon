@@ -1,6 +1,6 @@
 import {createSkillEngine} from '../rules/skill-engine.mjs';
 import {skillCatalog} from '../rules/skill-catalog.mjs';
-const skillVersion=x=>x===70||x===71||x===72?x:null;
+const skillVersion=x=>x===70||x===71||x===72||x===73?x:null;
 const skillState=s=>skillVersion(s?.skillRules)!==null;
 function onlineSkillEngine(s,roster){
  s.masters=[240,6];
