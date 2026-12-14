@@ -7,7 +7,9 @@ function skillForRules(id,rules){
  if(skill&&rules!==undefined&&!(rules>=76)&&['randomItem','chosenItem'].includes(skill.op))return {...skill,desc:skill.desc.replace('上下左右の空いている通路マス','自身の正面')};
  return skill&&[36,44,51,64].includes(id)&&(rules==null||rules>=73)?{...skill,type:'trap'}:skill;
 }
-export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,onCrestGain,onItemPlaced,skillIdFor=id=>id,notify=()=>{}}){
+export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,onCrestGain,onItemPlaced,onSkillEffect,skillIdFor=id=>id,notify=()=>{}}){
+ let batch=null;
+ const mark=(v,tone)=>{if(!v)return;const point={pos:v.pos,tone};if(batch)batch.set(v.uid,point);else onSkillEffect?.([point],state.turn)};
  const W=width,H=height,isLegacy=state.skillRules===70;
  const tapSkillItems=state.skillRules===undefined||state.skillRules>=76;
  const sk=u=>skillForRules(skillIdFor(u?.id),state.skillRules);
@@ -39,7 +41,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   return x>=0&&x<W&&y>=0&&y<H?y*W+x:-1;
  }
  const capHp=u=>u.max??u.hp;
- const heal=(u,n)=>{const prev=u.hp;u.hp=Math.min(capHp(u),u.hp+n);return u.hp-prev};
+ const heal=(u,n)=>{const prev=u.hp;u.hp=Math.min(capHp(u),u.hp+n);if(u.hp>prev)mark(u,'heal');return u.hp-prev};
  const effectiveAttack=u=>Math.max(0,u.atk+(u.skillAtk??0)+((sk(u)?.op==='dance'||copied(u)?.op==='dance')&&!u.skillFrozen?units().filter(v=>v!==u&&v.hp>0&&adjacent(u.pos,v.pos)).length*10:0));
  const effectiveDefense=u=>Math.max(0,u.def+(u.skillDef??0)+(status(u,'frost')?10:0));
  const adjustedDamage=(u,n)=>Math.max(0,n-(status(u,'yeti')?30:0));
@@ -54,6 +56,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  function hurt(actor,v,n){
   if(!alive(v)||n<=0)return 0;
   const dmg=adjustedDamage(v,n);
+  if(batch)mark(v,dmg>0?'damage':'buff');
   v.hp-=dmg;if(actor?.p!==v.p)dealt(actor,dmg);
   if(v.hp<=0){
    const own=sk(v)?.op==='freeze',copy=copied(v)?.op==='freeze',price=cost(v,skillCatalog[40].skill,!own&&copy);
@@ -67,7 +70,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   const q=state.skillDefeatQueue??[],offer=q[0];if(!offer||offer.side!==side)return false;
   q.shift();
   const a=target(offer.source),p=state.players[side].crest;
-  if(use&&a&&p.magic>=offer.cost){p.magic-=offer.cost;a.skillFrozen=true;notify('氷の呪縛 発動');}
+  if(use&&a&&p.magic>=offer.cost){p.magic-=offer.cost;a.skillFrozen=true;mark(a,'debuff');notify('氷の呪縛 発動');}
   return true;
  }
  function copied(u){
@@ -152,6 +155,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   const p=pool(u),e=target(selected.uid);
   p[k.type]-=cost(u,k,isCopied);
   if(isCopied)u.skillCopy.used=true;else (state.skillUsed??=[]).push(u.uid);
+  batch=new Map();
   switch(k.op){
    case 'surcharge':flag(e,'surcharge',turnOnly(1),turnOnly(1));break;
    case 'ambush':gain(enemyPool(u),'move',-2);gain(p,'move',1);break;
@@ -182,6 +186,13 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
     if(selected.hit!==null&&alive(u))hurt(u,target(selected.hit),20);break;
    }
   }
+  if(['surcharge','root','thread'].includes(k.op))mark(e,'debuff');
+  if(['ghoul','yeti'].includes(k.op))mark(e,'buff');
+  if(['frost','mirror','claw','thread','copy','copyFree','rush'].includes(k.op)||k.op==='charge'&&alive(u))mark(u,'buff');
+  if(k.op==='horde')allies(u).filter(v=>v!==u).forEach(v=>mark(v,'buff'));
+  if(['double','silence'].includes(k.op))units().filter(v=>v.p!==u.p&&v.hp>0).forEach(v=>mark(v,'debuff'));
+  const applied=[...batch.values()];batch=null;
+  if(applied.length)onSkillEffect?.(applied,u.p);
   notify(k.name??'効果発動不可');
   return true;
  }

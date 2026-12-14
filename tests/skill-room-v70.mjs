@@ -18,6 +18,8 @@ const forGuest=r=>({code:h.code,token:g.token,rev:r.rev});
 const seed=g.state;assert.equal(seed.skillRules,70);
 withSide(seed,0,42,1,100,20);seed.players[0].crest.attack=6;
 let r=await api('skill',{...forHost(g),state:seed,unit:1,choice:{},copied:false});assert.equal(r.status,200);assert.equal(r.state.units[0].skillAtk,5);assert.equal(r.state.players[0].crest.attack,5);
+assert.deepEqual(r.state.fx.find(e=>e.kind==='skill-effect')?.marks,[{pos:100,tone:'buff'}]);
+assert.deepEqual((await api('poll',forGuest(r))).state.fx.find(e=>e.kind==='skill-effect')?.marks,[{pos:100,tone:'buff'}]);
 assert.equal((await api('skill',{...forHost(r),state:r.state,unit:1,choice:{},copied:false})).status,400);
 const pass1=structuredClone(r.state);pass1.turn=1;
 r=await api('turn',{...forHost(r),state:pass1});assert.equal(r.status,200);

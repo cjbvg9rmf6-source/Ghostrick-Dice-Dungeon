@@ -1,6 +1,6 @@
 // Browser adapter for the staged GDD skill rules. Keep room wiring separate until proven.
 const absoluteSkillPly=()=>Math.max(0,(S.round-1)*2+(onlineSession?.seat===1?1-S.turn:S.turn));
-const skillEngine=()=>{S.masters=masters;return createSkillEngine({state:S,ply:absoluteSkillPly(),width:W,height:H,skillIdFor:id=>roster[id]?.rewardBaseId??id,itemIds:activeRoster.filter(d=>d.kind==='item').map(d=>d.id),pickRandomItem:rollRareItem,onDashLand:collectItem,onItemPlaced:markItemPlacement,onCrestGain:crestGain,onDashMove:(u,from,path)=>moveFx(u,from,path,path.length-1),notify:name=>addLog(name+' 発動！')})};
+const skillEngine=()=>{S.masters=masters;return createSkillEngine({state:S,ply:absoluteSkillPly(),width:W,height:H,skillIdFor:id=>roster[id]?.rewardBaseId??id,itemIds:activeRoster.filter(d=>d.kind==='item').map(d=>d.id),pickRandomItem:rollRareItem,onDashLand:collectItem,onItemPlaced:markItemPlacement,onCrestGain:crestGain,onSkillEffect:skillEffectFx,onDashMove:(u,from,path)=>moveFx(u,from,path,path.length-1),notify:name=>addLog(name+' 発動！')})};
 const currentSkill=id=>skillForRules(roster[id]?.rewardBaseId??id,onlineSession?S.skillRules:undefined);
 const canUseSkill=(u,isCopied=false)=>!!u&&skillEngine().choices(u,isCopied).length>0;
 function rankSkillChoice(u,k,opts){
@@ -52,7 +52,7 @@ function settleSkillDefeats(){
 }
 function skillOptionLabel(o){
  const t=S.units.find(v=>v.uid===o.uid);
- if(t){const pos=xy(t.pos);return (o.kind==='heal'?'回復：':o.kind==='damage'?'ダメージ：':'')+t.name+'（'+(pos[0]+1)+','+(pos[1]+1)+'）'}
+ if(t)return t.name;
  if(o.id!==undefined){const d=roster[o.id];return d.name+(d.kind==='item'?'':'：'+displaySkillName(currentSkill(o.id)))}
  if(o.crest)return names[o.crest];
  if(o.pos!==undefined){const q=xy(o.pos);return q.map(i=>i+1).join(', ') +(o.hit!=null?'・敵に命中':'')}
@@ -65,6 +65,15 @@ function showSkillOptions(u,isCopied=false){
  const boardItem=['randomItem','chosenItem'].includes(k.op)&&opts[0].pos!==undefined;
  if(boardItem&&k.op==='randomItem'){beginSkillItemTap(u,isCopied);return}
  if(opts.length===1&&JSON.stringify(opts[0])==='{}'){humanSkillCommit(u,opts[0],isCopied);return}
+ if(!boardItem&&opts.every(o=>o.uid!=null||Number.isInteger(o.pos))){
+  pendingSkillChoice={uid:u.uid,isCopied,boardTarget:true,picked:null};
+  $('skillChoiceInputs').hidden=true;
+  $('skillChoiceConfirm').textContent='発動';
+  $('skillChoiceConfirm').hidden=false;
+  $('skillPlaceHint').hidden=false;
+  $('skillChoiceBox').hidden=false;
+  render();return;
+ }
  const displayOpts=boardItem?[...new Set(opts.map(o=>o.id))].map(id=>({id})):opts;
  pendingSkillChoice={uid:u.uid,isCopied,opts:displayOpts,roar:k.op==='roar',boardItem};
  $('skillChoiceInputs').hidden=false;
@@ -100,11 +109,32 @@ function handleSkillItemTap(i){
  if(opt)humanSkillCommit(u,opt,chosen.isCopied);
  return true;
 }
+function skillBoardTargets(u){
+ const pick=pendingSkillChoice;
+ if(!pick?.boardTarget||!u||u.uid!==pick.uid||u.p!==0)return new Map();
+ return new Map(skillEngine().choices(u,pick.isCopied).map(o=>[S.units.find(v=>v.uid===(o.uid??o.hit))?.pos??o.pos,o]));
+}
+function skillPickKey(opt){return opt?JSON.stringify([opt.uid,opt.kind,opt.pos,opt.hit]):null}
+function handleSkillBoardTarget(i){
+ const pick=pendingSkillChoice;
+ if(!pick?.boardTarget)return false;
+ if(!onlineBusy){
+  const u=S.units.find(v=>v.uid===pick.uid),opt=skillBoardTargets(u).get(i);
+  if(opt){pick.picked=skillPickKey(opt);render()}
+ }
+ return true;
+}
 function closeSkillOptions(){pendingSkillChoice=null;$('skillChoiceBox').hidden=true}
-$('skillChoiceCancel').onclick=()=>{const redraw=pendingSkillChoice?.boardTap;closeSkillOptions();if(redraw)render()};
+$('skillChoiceCancel').onclick=()=>{const redraw=pendingSkillChoice?.boardTap||pendingSkillChoice?.boardTarget;closeSkillOptions();if(redraw)render()};
 $('skillChoiceConfirm').onclick=()=>{
  const chosen=pendingSkillChoice;if(!chosen)return;
  const u=S.units.find(v=>v.uid===chosen.uid);
+ if(chosen.boardTarget){
+  if(onlineBusy||defenseBlocked()||fxBusy()||S.phase!=='action'||S.turn!==0||u?.uid!==S.selected)return;
+  const opt=[...skillBoardTargets(u).values()].find(o=>skillPickKey(o)===chosen.picked);
+  if(opt)humanSkillCommit(u,opt,chosen.isCopied);
+  return;
+ }
  const opt=chosen.roar?{count:Number($('skillTrapAmount').value)}:chosen.opts[Number($('skillChoiceList').value)];
  if(opt&&u){if(chosen.boardItem)beginSkillItemTap(u,chosen.isCopied,opt.id);else humanSkillCommit(u,opt,chosen.isCopied)}
 };
@@ -112,14 +142,21 @@ $('unitCopiedSkill').onclick=()=>{const u=S.units.find(v=>v.uid===S.selected&&v.
 function renderSkillButtons(sel,a){
  const k=sel?.p===0?currentSkill(sel.id):null;
  const copied=sel?.p===0?skillEngine().copied(sel):null;
- const btn=$('unitSkill'),cpy=$('unitCopiedSkill'),targeting=pendingSkillChoice?.boardTap&&pendingSkillChoice.uid===sel?.uid;
+ const btn=$('unitSkill'),cpy=$('unitCopiedSkill'),targeting=(pendingSkillChoice?.boardTap||pendingSkillChoice?.boardTarget)&&pendingSkillChoice.uid===sel?.uid;
  btn.hidden=!a||k?.trigger!=='action';btn.disabled=targeting||onlineSkillSending||btn.hidden||!canUseSkill(sel)||defenseBlocked()||fxBusy();
  btn.textContent=k?.trigger==='action'?displaySkillName(k)+'（'+names[k.type]+k.cost+'）':'固有効果';
  const mine=sel?.p===0?skillEngine().itemLockPos(sel):-1;
  const lock=$('skillItemLock');lock.hidden=mine<0||!a;
  cpy.hidden=!a||copied?.trigger!=='action';cpy.disabled=targeting||onlineSkillSending||cpy.hidden||!canUseSkill(sel,true)||defenseBlocked()||fxBusy();
  cpy.textContent=copied?'コピー：'+displaySkillName(copied):'コピー効果';
- if(!a||pendingSkillChoice?.uid!==sel?.uid||pendingSkillChoice?.boardTap&&!skillItemTapChoices(sel).length)closeSkillOptions();
+ if(!a||pendingSkillChoice?.uid!==sel?.uid||pendingSkillChoice?.boardTap&&!skillItemTapChoices(sel).length||pendingSkillChoice?.boardTarget&&!skillBoardTargets(sel).size)closeSkillOptions();
+ const pick=pendingSkillChoice;
+ if(pick?.boardTarget){
+  const entry=[...skillBoardTargets(sel)].find(([,o])=>skillPickKey(o)===pick.picked);
+  $('skillChoiceConfirm').disabled=!entry||onlineBusy||defenseBlocked()||fxBusy();
+  const target=entry&&at(entry[0]);
+  $('skillPlaceHint').textContent=target?target.name:entry?'発動で確定':'光る対象をタップ';
+ }else $('skillChoiceConfirm').disabled=false;
 }
 const effectText=d=>{
  const k=currentSkill(d.id);if(!k)return d.effect;

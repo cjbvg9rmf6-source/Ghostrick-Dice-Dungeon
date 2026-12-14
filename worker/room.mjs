@@ -15,6 +15,7 @@ function onlineSkillEngine(s,roster){
  return createSkillEngine({state:s,ply:(s.round-1)*2+s.turn,itemIds:items,skillIdFor:id=>roster[id]?.rewardBaseId??id,
  onDashLand:(u,from)=>isItem77(s)?landed(s,{uid:u.uid,from},id=>roster[id]):collectDashItem(s,roster,u,from),
  ...(isItem77(s)?{onItemPlaced:(state,i,id,side)=>putItem(state,i,id,side),onCrestGain:grantCrest}:{}),
+ onSkillEffect:(marks,p)=>{s.fx??=[];s.fx.push({kind:'skill-effect',marks,p})},
  onDashMove:(u,from,path)=>{s.fx??=[];s.fx.push({kind:'move',id:u.id,uid:u.uid,p:u.p,from,to:u.pos,path,steps:path.length-1,warp:u.pos!==path.at(-1),facing:u.facing,skillDash:true})},
  pickRandomItem:rng=>{
   if(isItem77(s))return random77(rng);
@@ -206,8 +207,8 @@ export async function handleRoom(request,env,roster){
    if(!engine.perform(u,input.choice??{},input.copied===true))return err('この対象にはスキルを発動できません');
   }else{
    next=state;
-   if(typeof input.use!=='boolean'||!onlineSkillEngine(next,roster).answerDefeat(input.use,seat))return err('反応を選択できません',409);
    next.fx=[];
+   if(typeof input.use!=='boolean'||!onlineSkillEngine(next,roster).answerDefeat(input.use,seat))return err('反応を選択できません',409);
   }
   delete next.masters;
   const result=await db.prepare('UPDATE game_rooms SET state=?,rev=rev+1,updated_at=? WHERE code=? AND rev=?').bind(JSON.stringify(next),Date.now(),id,room.rev).run();

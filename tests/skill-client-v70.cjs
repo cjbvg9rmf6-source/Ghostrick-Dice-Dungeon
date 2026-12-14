@@ -19,7 +19,7 @@ vm.runInContext(`
  assert.equal(reachable(lantern).get(landing),2);assert(moveTo(lantern,landing));
  const a=make(55,5,0,p),b=make(43,6,1,nearby),c=make(5,7,0,idx(4,8));S.units=[a,b,c];S.selected=a.uid;render();
  $('unitSkill').onclick();assert.equal($('skillChoiceBox').hidden,false);
- assert($('skillChoiceList').innerHTML.includes('人形'));$('skillChoiceList').value='0';$('skillChoiceConfirm').onclick();assert.equal(S.units.includes(b),true);assert.equal(b.hp,10);
+ assert.equal($('skillChoiceInputs').hidden,true);actCell(b.pos);assert.equal($('skillPlaceHint').textContent,'人形');$('skillChoiceConfirm').onclick();assert.equal(S.units.includes(b),true);assert.equal(b.hp,10);
  assert.equal($('skillChoiceBox').hidden,true);
  console.log('PASS actual CPU menu/action handlers, permanent ATK, loss reaction, mirror traversal, and target selection');
 `,ctx);
