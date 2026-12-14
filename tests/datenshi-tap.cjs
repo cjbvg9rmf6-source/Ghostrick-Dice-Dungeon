@@ -1,0 +1,27 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('dist/index.html','utf8');
+const els={},ctx=vm.createContext({document:{getElementById:id=>els[id]??={classList:{toggle(){}}}},console,assert,setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
+vm.runInContext(`
+ const click=i=>$('board').onclick({target:{closest:()=>({dataset:{cell:i}})}});
+ $('difficultyScreen').onclick({target:{closest:()=>({dataset:{level:'normal'}})}});
+ S.board.fill(0);S.phase='action';S.turn=0;
+ S.players[0].crest={move:5,attack:6,def:4,magic:8,trap:4};
+ const base=idx(5,8),west=idx(4,8),east=idx(6,8),north=idx(5,7),south=idx(5,9),diagonal=idx(4,7);
+ const make=(id,uid,p,pos)=>({...roster[id],p,uid,pos,max:roster[id].hp,facing:'right'});
+ const rare=make(66,1,0,base),enemy=make(40,2,1,north); S.items[east]=26;S.board[south]=-1;S.units=[rare,enemy];S.selected=1;
+ render();assert.match($('unitSkill').textContent,/魔法2/);$('unitSkill').onclick();assert.equal($('skillChoiceList').innerHTML.match(/<option/g).length,activeRoster.filter(d=>d.kind==='item').length);
+ $('skillChoiceList').value='0';$('skillChoiceConfirm').onclick();assert.equal($('skillChoiceConfirm').hidden,true);
+ assert.deepEqual(skillItemTapChoices(rare).map(o=>o.pos),[west]);assert.equal(($('board').innerHTML.match(/skill-item-place/g)||[]).length,1);
+ for(const n of [east,north,south,diagonal])click(n);assert.equal(rare.pos,base);assert.equal(S.players[0].crest.magic,8);assert.equal(S.items[west],null);
+ $('skillChoiceCancel').onclick();assert.equal($('skillChoiceBox').hidden,true);assert(!($('board').innerHTML.includes('skill-item-place')));
+ $('unitSkill').onclick();$('skillChoiceList').value='0';$('skillChoiceConfirm').onclick();click(west);
+ assert.equal(S.items[west],activeRoster.find(d=>d.kind==='item').id);assert.equal(S.skillItemOwners[west],1);
+ assert.equal(S.players[0].crest.magic,6);assert.equal($('skillChoiceBox').hidden,true);
+ S.skillUsed=[];assert.equal(canUseSkill(rare),false);S.items[west]=null;assert.equal(canUseSkill(rare),true);
+ const normal=make(50,3,0,base);S.units=[normal,enemy];S.selected=3;render();$('unitSkill').onclick();
+ assert.equal(pendingSkillChoice?.boardTap,true);assert.equal(S.items[west],null);click(west);assert.notEqual(S.items[west],null);
+ assert.equal(S.skillItemOwners[west],3);assert.equal(S.players[0].crest.magic,5);
+ console.log('PASS: built-page menu and board handlers, rare item then side-cell tap, normal random, cancel, highlighted legal cells, invalid taps do not consume crest, lock remains.');
+`,ctx);

@@ -4,10 +4,12 @@ import {skillCatalog} from './skill-catalog.mjs';
 // Only integer stat/status values are stored so board state can make a round trip.
 function skillForRules(id,rules){
  const skill=skillCatalog[id]?.skill;
+ if(skill&&rules!==undefined&&!(rules>=76)&&['randomItem','chosenItem'].includes(skill.op))return {...skill,desc:skill.desc.replace('上下左右の空いている通路マス','自身の正面')};
  return skill&&[36,44,51,64].includes(id)&&(rules==null||rules>=73)?{...skill,type:'trap'}:skill;
 }
 export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,skillIdFor=id=>id,notify=()=>{}}){
  const W=width,H=height,isLegacy=state.skillRules===70;
+ const tapSkillItems=state.skillRules===undefined||state.skillRules>=76;
  const sk=u=>skillForRules(skillIdFor(u?.id),state.skillRules);
  const units=()=>state.units;
  const alive=u=>!!u&&units().includes(u)&&u.hp>0;
@@ -98,8 +100,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   }
   return all;
  }
- function placeSkillItem(u,id){
-  const i=nextFront(u);
+ function placeSkillItem(u,id,i){
   (state.items??=Array(W*H).fill(null))[i]=id;
   if(!isLegacy)(state.skillItemOwners??=Array(W*H).fill(null))[i]=u.uid;
  }
@@ -124,7 +125,12 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'fairy':return [...allies(u).filter(v=>v.hp<capHp(v)&&(v===u||adjacent(u.pos,v.pos))).map(v=>({uid:v.uid,kind:'heal'})),...es.map(v=>({uid:v.uid,kind:'damage'}))];
    case 'sickle':return kinds.filter(k=>enemyPool(u)[k]>0).map(crest=>({crest}));
    case 'roar':{const limit=Math.floor(pool(u).trap/scale(u));return limit>0&&units().some(v=>v.p!==u.p&&around(u.pos,v.pos))?[{min:1,max:limit}]:[];}
-   case 'randomItem':case 'chosenItem':{const i=nextFront(u);return (isLegacy||itemLockPos(u)<0)&&tileOK(i)&&!(state.items?.[i]!=null)?(k.op==='randomItem'?[{}]:itemIds.map(id=>({id}))):[];}
+   case 'randomItem':case 'chosenItem':{
+    if((!isLegacy&&itemLockPos(u)>=0)||!itemIds.length)return [];
+    const front=nextFront(u),positions=(tapSkillItems?[front,...[[0,-1],[-1,0],[1,0],[0,1]].map(dir=>straight(u,1,dir)).filter(i=>i!==front)]:[front])
+     .filter(i=>tileOK(i)&&state.items?.[i]==null);
+    return positions.flatMap(pos=>k.op==='randomItem'?[tapSkillItems?{pos}:{}]:itemIds.map(id=>tapSkillItems?{id,pos}:{id}));
+   }
    case 'rush':return isLegacy?[{}]:rushChoices(u);
    case 'charge':return moveChoices(u);
    default:return [{}];
@@ -157,7 +163,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'horde':flagSide(u.p,'horde',turnOnly(2));state.players[u.p].skillHorde={source:u.uid};break;
    case 'ghoul':e.skillAtk=(e.skillAtk??0)+allies(u).length*5;break;
    case 'area':for(const v of [...units()])if(v!==u&&around(u.pos,v.pos,isLegacy?4:3))hurt(u,v,10);break;
-   case 'randomItem':case 'chosenItem':placeSkillItem(u,selected.id??pickRandomItem?.(random)??itemIds[Math.floor(random()*itemIds.length)]);break;
+   case 'randomItem':case 'chosenItem':placeSkillItem(u,selected.id??pickRandomItem?.(random)??itemIds[Math.floor(random()*itemIds.length)],selected.pos??nextFront(u));break;
    case 'sickle':gain(enemyPool(u),selected.crest,-2);break;
    case 'roar':p.trap-=choice.count*scale(u);for(const v of [...units()])if(v.p!==u.p&&around(u.pos,v.pos))hurt(u,v,choice.count*2);break;
    case 'yeti':flag(e,'yeti',turnOnly(2));break;

@@ -427,3 +427,14 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 召喚候補を選択|Choose summon|选择召唤对象
 ユニット詳細|Unit Details|单位详情
 盤面の詳細|Tile Details|格子详情
+
+初回特典：15パック|First-play bonus: 15 packs|首次游玩奖励：15包
+無料で15パック。黒ダイス以上が最低1個入っています。|15 free packs. At least one Black die or better is guaranteed.|免费开启15包，至少获得1颗黑骰或更高稀有度的骰子。
+15パックを開ける|Open 15 packs|开启15包
+演出をスキップ|Skip animation|跳过动画
+15パックを引き直す|Redraw all 15|重新抽取15包
+この結果で確定|Keep these dice|确认领取这些骰子
+開封中…|Opening packs…|正在开包…
+確定するまで何度でも引き直せます。|Redraw as often as you like until you keep a set.|确认前可不限次数重抽。
+保存できませんでした。時間をおいて再試行してください。|Could not save. Please try again.|未能保存。请稍后重试。
+別の画面で結果が更新されました。もう一度確認してください。|The results changed in another tab. Please review them again.|结果已在其他页面更新，请重新确认。
