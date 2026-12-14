@@ -1,15 +1,23 @@
+import {isItem77,viewItem77,moveItem77,chooseItem77,adoptItem77} from '../rules/item-room-v77.mjs';
+import {landed,putItem,grantCrest} from '../rules/item-transitions.mjs';
 import {withDieCopies} from '../rules/dice-copies.mjs';
 import {createSkillEngine} from '../rules/skill-engine.mjs';
 import {skillCatalog} from '../rules/skill-catalog.mjs';
-const skillVersion=x=>x===70||x===71||x===72||x===73||x===74||x===75||x===76?x:null;
+const skillVersion=x=>x===70||x===71||x===72||x===73||x===74||x===75||x===76||x===77?x:null;
 const skillState=s=>skillVersion(s?.skillRules)!==null;
+const itemWeights77=[[26,12],[27,22],[28,15],[29,9],[30,16],[31,16],[33,3],[34,1],[35,2],[69,4]];
+function random77(rng=Math.random){let r=rng()*100;for(const [id,w] of itemWeights77){if(r<w)return id;r-=w}return 35}
+const legacyItemDetails={30:{ability:'trapLoss'},31:{ability:'magicLoss'},32:{kind:'item',lv:2,hp:0,atk:0,def:0,ability:'gravity'},34:{ability:'nuke'},69:{kind:'retired'}};
+const roomRoster=(roster,version)=>withDieCopies(version===77?roster:roster.map(d=>d&&legacyItemDetails[d.id]?{...d,...legacyItemDetails[d.id]}:d));
 function onlineSkillEngine(s,roster){
  s.masters=[240,6];
  const items=roster.filter(d=>d?.kind==='item').map(d=>d.id);
  return createSkillEngine({state:s,ply:(s.round-1)*2+s.turn,itemIds:items,skillIdFor:id=>roster[id]?.rewardBaseId??id,
- onDashLand:(u,from)=>collectDashItem(s,roster,u,from),
+ onDashLand:(u,from)=>isItem77(s)?landed(s,{uid:u.uid,from},id=>roster[id]):collectDashItem(s,roster,u,from),
+ ...(isItem77(s)?{onItemPlaced:(state,i,id,side)=>putItem(state,i,id,side),onCrestGain:grantCrest}:{}),
  onDashMove:(u,from,path)=>{s.fx??=[];s.fx.push({kind:'move',id:u.id,uid:u.uid,p:u.p,from,to:u.pos,path,steps:path.length-1,warp:u.pos!==path.at(-1),facing:u.facing,skillDash:true})},
  pickRandomItem:rng=>{
+  if(isItem77(s))return random77(rng);
   let r=rng()*100;
   for(const [id,w] of [[26,12],[27,22],[28,15],[29,9],[30,16],[31,16],[32,4],[33,3],[34,1],[35,2]]){if(r<w)return id;r-=w}
   return 35;
@@ -88,13 +96,14 @@ function cleanState(s,roster,seat,old,mid=false){
  const limit=deploymentCap(old.rules,old.skillRules),totalLimit=2*limit;
  if(!s||!Array.isArray(s.board)||s.board.length!==N||!s.board.every(v=>[-1,0,1].includes(v))||!Array.isArray(s.players)||s.players.length!==2||!Array.isArray(s.units)||s.units.length>totalLimit||!num(s.seq,0,totalLimit)||!num(s.round,1,100000)||!(s.winner===null||s.winner===seat)||s.turn!==(mid?seat:s.winner===null?1-seat:seat)||(mid&&s.winner!==null))return null;
  // Restrict submitted content to numeric game fields and trusted roster metadata. No client HTML.
+ const authoritative=isItem77(old);
  const players=[];
- for(let i=0;i<2;i++){const p=s.players[i];if(!p||!num(p.hp,0,3)||!num(p.summons,0,limit)||!Array.isArray(p.pool)||p.pool.length!==15-p.summons||new Set(p.pool).size!==p.pool.length||!p.pool.every(id=>old.players[i].pool.includes(id)&&roster[id]?.kind!=='retired')||typeof p.autoDef!=='boolean')return null;const crest={};for(const k of ['move','attack','def','magic','trap']){if(!num(p.crest?.[k],0,300000))return null;crest[k]=p.crest[k]}players.push({hp:p.hp,pool:p.pool,crest,summons:p.summons,autoDef:p.autoDef})}
+ for(let i=0;i<2;i++){const raw=s.players[i],p=authoritative&&i!==seat&&raw?{...raw,pool:old.players[i].pool}:raw;if(!p||!num(p.hp,0,3)||!num(p.summons,0,limit)||!Array.isArray(p.pool)||p.pool.length!==15-p.summons||new Set(p.pool).size!==p.pool.length||!p.pool.every(id=>old.players[i].pool.includes(id)&&roster[id]?.kind!=='retired')||typeof p.autoDef!=='boolean')return null;const crest={};for(const k of ['move','attack','def','magic','trap']){if(!num(p.crest?.[k],0,300000))return null;crest[k]=p.crest[k]}players.push({hp:p.hp,pool:p.pool,crest,summons:p.summons,autoDef:p.autoDef})}
  const rules=old.rules??legacyRules;
  const turnStartSummons=old.turnStartSummons??old.players[seat].summons;
  if(players[seat].summons-turnStartSummons>1||players[seat].summons<old.players[seat].summons||players[1-seat].summons!==old.players[1-seat].summons)return null;
  if(s.rules&&(s.rules.doubleDice!==rules.doubleDice||s.rules.tripleCrest!==rules.tripleCrest||(s.rules.deploymentCap??10)!==limit||(s.rules.level4Cap??null)!==(rules.level4Cap??null)))return null;
- const items=s.items??Array(N).fill(null);if(!Array.isArray(items)||items.length!==N||!items.every((id,i)=>id===null||(Number.isInteger(id)&&roster[id]?.kind==='item'&&s.board[i]>=0&&i!==6&&i!==240)))return null;
+ const items=authoritative?Array(N).fill(null):s.items??Array(N).fill(null);if(!Array.isArray(items)||items.length!==N||!items.every((id,i)=>id===null||(Number.isInteger(id)&&roster[id]?.kind==='item'&&s.board[i]>=0&&i!==6&&i!==240)))return null;
  const units=[],uids=new Set(),positions=new Set();
  for(const u of s.units){const d=roster[u?.id];if(!d||d.kind==='retired'||d.kind==='item'||!num(u.uid,1,s.seq)||uids.has(u.uid)||!num(u.p,0,1)||!num(u.pos,0,N-1)||positions.has(u.pos)||s.board[u.pos]===-1||!(skillState(old)?Number.isFinite(u.hp)&&u.hp>0&&u.hp<=d.hp&&Number.isInteger(u.hp*2):num(u.hp,1,d.hp)))return null;uids.add(u.uid);positions.add(u.pos);if(u.atk!==undefined&&(!num(u.atk,d.atk,d.atk+400)||(u.atk-d.atk)%20!==0))return null;units.push({...d,atk:u.atk??d.atk,uid:u.uid,p:u.p,pos:u.pos,hp:u.hp,max:d.hp,facing:['front','right','left','back'].includes(u.facing)?u.facing:u.p===0?'back':'front'})}
  const grave=[];if(!Array.isArray(s.grave??[])||(s.grave??[]).length>totalLimit)return null;
@@ -122,10 +131,12 @@ function cleanState(s,roster,seat,old,mid=false){
  const attacked=[...new Set([...submitted,...hits.filter(uid=>units.some(u=>u.uid===uid&&u.p===seat))])];
  const skillIds=new Set([39,41,55,57,37,43,44,45,40,46,58]),priorSkills=old.skillUsed??[],skillUsed=skillState(old)?priorSkills:s.skillUsed??priorSkills;
  if(!Array.isArray(skillUsed)||skillUsed.length>15||new Set(skillUsed).size!==skillUsed.length||!skillUsed.every(uid=>[...units,...grave].some(u=>u.uid===uid&&u.p===seat&&(skillState(old)?skillCatalog[roster[u.id]?.rewardBaseId??u.id]?.skill.trigger==='action':skillIds.has(u.id))))||!priorSkills.every(uid=>skillUsed.includes(uid)))return null;
- return copyOnlineSkillState({board:s.board,items,grave,players,units,skillUsed:mid?skillUsed:[],turn:s.turn,winner:s.winner,seq:s.seq,round:s.round,rules,fx,attacked:mid?attacked:[],...(mid?{turnStartSummons}: {})},old);
+ const next=copyOnlineSkillState({board:s.board,items,grave,players,units,skillUsed:mid?skillUsed:[],turn:s.turn,winner:s.winner,seq:s.seq,round:s.round,rules,fx,attacked:mid?attacked:[],...(mid?{turnStartSummons}: {})},old);
+ if(authoritative&&!adoptItem77(next,old,seat,s,roster,random77))return null;
+ return next;
 }
 export async function handleRoom(request,env,roster){
- roster=withDieCopies(roster);
+ const catalog=roster;
  if(request.method!=='POST')return err('POSTのみ対応',405);
  if(!env.DB)return err('オンライン接続を準備中です。',503);
  let input;try{if(Number(request.headers.get('content-length'))>50000)return err('データが大きすぎます',413);const raw=await request.text();if(raw.length>50000)return err('データが大きすぎます',413);input=JSON.parse(raw)}catch{return err('入力が不正です')}
@@ -133,6 +144,7 @@ export async function handleRoom(request,env,roster){
  const action=new URL(request.url).pathname.split('/').at(-1),db=env.DB;
  try{
  if(action==='create'){
+  roster=roomRoster(catalog,skillVersion(input.skillRules));
   if(!validDeck(input.deck,roster,skillVersion(input.skillRules)))return err('デッキは15個、レアブラックは2個まで選択してください');
   const rules=rulesOf(input.rules,skillVersion(input.skillRules),3);
   if(!validLevel4(input.deck,roster,rules))return err('レベル4を3個以下にしてください。');
@@ -143,6 +155,7 @@ export async function handleRoom(request,env,roster){
  const room=await db.prepare('SELECT * FROM game_rooms WHERE code=?').bind(id).first();
  if(!room||Date.now()-room.updated_at>86400000)return err('ルームが見つかりません（有効期限24時間）',404);
  if(action==='join'){
+  roster=roomRoster(catalog,skillVersion(input.skillRules));
   if(!validDeck(input.deck,roster,skillVersion(input.skillRules)))return err('デッキは15個、レアブラックは2個まで選択してください');
   if(room.guest_token)return err('ルームは既に満員です',409);
   const hostData=JSON.parse(room.host_deck),hostDeck=Array.isArray(hostData)?hostData:hostData.deck,rules=Array.isArray(hostData)?legacyRules:rulesOf(hostData.rules,skillVersion(hostData.skillRules));
@@ -153,13 +166,28 @@ export async function handleRoom(request,env,roster){
   const guest=token(),state={rules,...(skillVersion(input.skillRules)?{skillRules:input.skillRules}:{}),board:Array(N).fill(-1),items:Array(N).fill(null),grave:[],players:[makePlayer(hostDeck),makePlayer(input.deck)],units:[],attacked:[],skillUsed:[],turn:0,round:1,seq:0,winner:null};
   const result=await db.prepare('UPDATE game_rooms SET guest_token=?,state=?,rev=1,updated_at=? WHERE code=? AND guest_token IS NULL').bind(guest,JSON.stringify(state),Date.now(),id).run();
   if(!result.meta.changes)return err('ルームは既に満員です',409);
-  return json({code:id,token:guest,seat:1,rev:1,state});
+  return json({code:id,token:guest,seat:1,rev:1,state:viewItem77(state,1)});
  }
  const seat=input.token===room.host_token?0:room.guest_token&&input.token===room.guest_token?1:-1;
  if(seat<0)return err('ルームへのアクセス権がありません',403);
  const state=room.state?JSON.parse(room.state):null;
+ roster=roomRoster(catalog,state?.skillRules);
+ const projected=(s,rev=room.rev)=>json({rev,state:viewItem77(s,seat)});
  if(state&&(state.players.some(p=>p.pool.some(id=>roster[id]?.kind==='retired'))||state.units.some(u=>roster[u.id]?.kind==='retired')))return err('削除されたダイスを含む旧ルームです。新しく作成してください',409);
- if(action==='poll')return json({rev:room.rev,state});
+ if(action==='poll')return projected(state);
+ if(['item-sync','item-move','item-choice'].includes(action)){
+  if(!isItem77(state)||state.turn!==seat||state.winner!==null||state.pendingAttack||state.skillDefeatQueue?.length)return err('現在は操作できません',409);
+  if(input.rev!==room.rev)return num(input.rev,0,100000)&&input.rev<room.rev?projected(state):err('手番が更新されています',409);
+  const next=action==='item-choice'?state:!state.itemChoice?cleanState(input.state,roster,seat,state,true):null;
+  if(!next)return err('手番データが不正です');
+  if(action==='item-move'&&!moveItem77(next,seat,input,onlineSkillEngine(next,roster),id=>roster[id]))return err('そのマスには移動できません');
+  if(action==='item-choice'&&!chooseItem77(next,seat,input.crest))return err('クレストを選べません');
+  if(action==='item-choice')next.fx=[];
+  delete next.masters;
+  const result=await db.prepare('UPDATE game_rooms SET state=?,rev=rev+1,updated_at=? WHERE code=? AND rev=?').bind(JSON.stringify(next),Date.now(),id,room.rev).run();
+  if(!result.meta.changes)return err('手番が更新されています',409);
+  return projected(next,room.rev+1);
+ }
  if(state&&!skillState(state)){
   const levels={42:2,49:4,53:3,59:3,66:3};
   const crests={36:'move',44:'trap',45:'def',50:'def',51:'def',54:'def',59:'attack',61:'move',62:'def',64:'trap',66:'def'};
@@ -167,8 +195,8 @@ export async function handleRoom(request,env,roster){
   roster=roster.map(d=>d&&({...d,lv:levels[d.id]??d.lv,...(crests[d.id]?{ability:crests[d.id],effect:'召喚時：'+labels[crests[d.id]]+'クレスト +1'}:{})}));
  }
  if(action==='skill'||action==='skill-reaction'){
-  if(!skillState(state)||state.winner!==null||state.pendingAttack)return err('スキルを発動できません',409);
-  if(input.rev!==room.rev){if(num(input.rev,0,100000)&&input.rev<room.rev)return json({rev:room.rev,state});return err('手番が更新されています',409)}
+  if(!skillState(state)||state.winner!==null||state.pendingAttack||state.itemChoice)return err('スキルを発動できません',409);
+  if(input.rev!==room.rev){if(num(input.rev,0,100000)&&input.rev<room.rev)return projected(state);return err('手番が更新されています',409)}
   let next;
   if(action==='skill'){
    if(state.turn!==seat||state.skillDefeatQueue?.length)return err('入力を待っています',409);
@@ -184,12 +212,13 @@ export async function handleRoom(request,env,roster){
   delete next.masters;
   const result=await db.prepare('UPDATE game_rooms SET state=?,rev=rev+1,updated_at=? WHERE code=? AND rev=?').bind(JSON.stringify(next),Date.now(),id,room.rev).run();
   if(!result.meta.changes)return err('手番が更新されています',409);
-  return json({rev:room.rev+1,state:next});
+  return projected(next,room.rev+1);
  }
  // A defense request checkpoints the active player's turn without passing it.
  if(action==='attack'||action==='defense'){
   if(!state)return err('相手がまだ参加していません',409);
-  if(input.rev!==room.rev){if(num(input.rev,0,100000)&&input.rev<room.rev)return json({rev:room.rev,state});return err('手番が更新されています',409)}
+  if(state.itemChoice)return err('クレストの選択を待っています',409);
+  if(input.rev!==room.rev){if(num(input.rev,0,100000)&&input.rev<room.rev)return projected(state);return err('手番が更新されています',409)}
   if(state.winner!==null)return err('対戦は終了しています',409);
   let next;
   if(action==='attack'){
@@ -220,16 +249,17 @@ export async function handleRoom(request,env,roster){
   }
   const result=await db.prepare('UPDATE game_rooms SET state=?,rev=rev+1,updated_at=? WHERE code=? AND rev=?').bind(JSON.stringify(next),Date.now(),id,room.rev).run();
   if(!result.meta.changes)return err('手番が更新されています',409);
-  return json({rev:room.rev+1,state:next});
+  return projected(next,room.rev+1);
  }
  if(action==='turn'){
   if(!state)return err('相手がまだ参加していません',409);
-  if(input.rev!==room.rev){if(num(input.rev,0,100000)&&input.rev<room.rev)return json({rev:room.rev,state});return err('手番が更新されています',409)}
+  if(state.itemChoice)return err('クレストの選択を待っています',409);
+  if(input.rev!==room.rev){if(num(input.rev,0,100000)&&input.rev<room.rev)return projected(state);return err('手番が更新されています',409)}
   if(state.turn!==seat||state.winner!==null||state.pendingAttack||state.skillDefeatQueue?.length)return err('現在はあなたの手番ではありません',409);
   const next=cleanState(input.state,roster,seat,state);if(!next)return err('手番データが不正です');if(skillState(next)&&next.winner===null){onlineSkillEngine(next,roster).regeneration(next.turn);delete next.masters;}
   const result=await db.prepare('UPDATE game_rooms SET state=?,rev=rev+1,updated_at=? WHERE code=? AND rev=?').bind(JSON.stringify(next),Date.now(),id,room.rev).run();
   if(!result.meta.changes)return err('手番が更新されています',409);
-  return json({rev:room.rev+1,state:next});
+  return projected(next,room.rev+1);
  }
  return err('無効な操作',404);
  }catch(e){console.error('room API failed',e?.message);return err('オンライン接続に失敗しました。時間をおいて再試行してください。',503)}

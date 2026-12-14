@@ -7,7 +7,7 @@ function skillForRules(id,rules){
  if(skill&&rules!==undefined&&!(rules>=76)&&['randomItem','chosenItem'].includes(skill.op))return {...skill,desc:skill.desc.replace('上下左右の空いている通路マス','自身の正面')};
  return skill&&[36,44,51,64].includes(id)&&(rules==null||rules>=73)?{...skill,type:'trap'}:skill;
 }
-export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,skillIdFor=id=>id,notify=()=>{}}){
+export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,onCrestGain,onItemPlaced,skillIdFor=id=>id,notify=()=>{}}){
  const W=width,H=height,isLegacy=state.skillRules===70;
  const tapSkillItems=state.skillRules===undefined||state.skillRules>=76;
  const sk=u=>skillForRules(skillIdFor(u?.id),state.skillRules);
@@ -30,7 +30,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  const kinds=['move','attack','def','magic','trap'];
  const silenced=u=>!!u.skillFrozen||playerStatus(u.p,'silence');
  const stopped=u=>!!u.skillFrozen||status(u,'root');
- const gain=(p,k,n)=>p[k]=Math.max(0,(p[k]??0)+n);
+ const gain=(p,k,n)=>{const side=state.players.findIndex(v=>v.crest===p);if(n>0&&onCrestGain&&side>=0)return onCrestGain(side,k,n,state);return p[k]=Math.max(0,(p[k]??0)+n)};
  const scale=u=>playerStatus(u.p,'double')?2:1;
  const turnOnly=n=>ply+n;
  const faceDirection=u=>({right:[1,0],left:[-1,0],front:[0,1],back:[0,-1]}[u.facing]??[0,u.p===0?-1:1]);
@@ -84,6 +84,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
     const j=straight(u,i,dir);if(j<0||state.masters?.includes(j)||state.board[j]<0)break;
     const other=at(j);if(other){if(other.p!==u.p&&other.hp>0)all.push({pos:path.at(-1),hit:other.uid,path:[...path]});break}
     path.push(j);all.push({pos:j,hit:null,path:[...path]});
+    if((state.skillRules===undefined||state.skillRules>=77)&&state.items?.[j]!=null)break;
    }
   }
   return all;
@@ -101,7 +102,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   return all;
  }
  function placeSkillItem(u,id,i){
-  (state.items??=Array(W*H).fill(null))[i]=id;
+  if(onItemPlaced)onItemPlaced(state,i,id,u.p);else (state.items??=Array(W*H).fill(null))[i]=id;
   if(!isLegacy)(state.skillItemOwners??=Array(W*H).fill(null))[i]=u.uid;
  }
  function rushTo(u,selected){
@@ -175,7 +176,11 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'gain':gain(p,'move',2);break;
    case 'double':flagSide(1-u.p,'double',turnOnly(1),turnOnly(1));break;
    case 'silence':flagSide(1-u.p,'silence',turnOnly(1),turnOnly(1));break;
-   case 'charge':u.pos=selected.pos;if(selected.path.length>1){const diff=selected.path[1]-selected.path[0];u.facing=diff===1?'right':diff===-1?'left':diff===W?'front':'back'}if(selected.hit!==null)hurt(u,target(selected.hit),20);break;
+   case 'charge':{
+    if(selected.path.length>1&&(state.skillRules===undefined||state.skillRules>=77))rushTo(u,selected);
+    else{u.pos=selected.pos;if(selected.path.length>1){const diff=selected.path[1]-selected.path[0];u.facing=diff===1?'right':diff===-1?'left':diff===W?'front':'back'}}
+    if(selected.hit!==null&&alive(u))hurt(u,target(selected.hit),20);break;
+   }
   }
   notify(k.name??'効果発動不可');
   return true;

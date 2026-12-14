@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {viewItem77,moveItem77,chooseItem77} from '../rules/item-room-v77.mjs';
+import {putItem} from '../rules/item-transitions.mjs';
+const make=()=>({skillRules:77,turn:0,round:1,winner:null,board:Array(247).fill(0),items:Array(247).fill(null),units:[{uid:1,id:0,p:0,pos:100,atk:20,hp:30,max:30}],players:[{hp:3,pool:[0,26],crest:{move:7}},{hp:3,pool:[31,35],crest:{move:3}}],grave:[]});
+const engine={stopped:()=>false,moveCost:(_,n)=>n,silenced:()=>false};
+const s=make();assert(putItem(s,101,30,1));
+const view=viewItem77(s,0);assert.deepEqual(view.items[101],{covered:true});assert(!('pool' in view.players[1]));assert.equal(view.players[1].poolCount,2);
+assert.deepEqual(viewItem77(s,1).items[101],{id:30,revealed:false});assert.deepEqual(viewItem77(s,null).items[101],{covered:true});
+assert(!moveItem77(s,0,{uid:1,path:[100,101,102]},engine));assert.equal(s.units[0].pos,100);
+assert(moveItem77(s,0,{uid:1,path:[100,101]},engine));assert.equal(s.players[0].crest.move,6);
+assert.equal(viewItem77(s,1).itemChoice,null);assert.equal(viewItem77(s,1).itemEvent.id,30);
+assert(!chooseItem77(s,1,'trap'));assert(chooseItem77(s,0,'trap'));assert(!chooseItem77(s,0,'trap'));assert.equal(s.players[0].crest.trap,3);
+const q=make();q.units.push({uid:2,id:3,p:0,pos:101,skillMirror:true});assert(putItem(q,102,26,1));assert(moveItem77(q,0,{uid:1,path:[100,101,102]},engine));assert.equal(q.units[0].atk,40);assert.equal(q.players[0].crest.move,5);
+const old={...make(),skillRules:75};assert.equal(viewItem77(old,0),old);assert(!moveItem77(old,0,{uid:1,path:[100,101]},engine));
+console.log('PASS isolated v77: viewer-safe projections, item-stop movement, Mirror traversal, public reveal, exactly-once crest choice, legacy passthrough.');
