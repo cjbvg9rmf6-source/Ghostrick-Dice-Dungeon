@@ -438,3 +438,4 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 確定するまで何度でも引き直せます。|Redraw as often as you like until you keep a set.|确认前可不限次数重抽。
 保存できませんでした。時間をおいて再試行してください。|Could not save. Please try again.|未能保存。请稍后重试。
 別の画面で結果が更新されました。もう一度確認してください。|The results changed in another tab. Please review them again.|结果已在其他页面更新，请重新确认。
+自身を角に含む2×2マスを選び、自身以外のモンスターに10ダメージ|Choose a 2×2 square with this monster at one corner. Deal 10 damage to all other monsters in it.|选择以自身为一角的2×2区域，对区域内其他怪兽造成10点伤害。

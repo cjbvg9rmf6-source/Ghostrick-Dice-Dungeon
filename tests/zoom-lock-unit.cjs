@@ -28,6 +28,6 @@ assert(fire('wheel',{ctrlKey:true}));assert(!fire('wheel',{ctrlKey:false}));
 assert(fire('keydown',{metaKey:true,key:'+'}));assert(!fire('keydown',{ctrlKey:true,key:'Tab'}));
 assert.match(html,/\.gdd-overlay,\.gdd-overlay \*\{touch-action:manipulation;touch-action:pan-x pan-y\}/);
 assert.match(html,/<meta name="viewport"[^>]*user-scalable=no/);
-assert.match(html,/data-release-version="v94">v94/);
+assert.match(html,/data-release-version="v98">v98/);
 assert.match(html,/prev\?\.focus\(\{preventScroll:true\}\)/);
 console.log('PASS: touch pan, pinch, cross-overlay double taps, new-button activation, focus protections');

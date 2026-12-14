@@ -16,21 +16,21 @@ vm.runInContext(`
  S.units=[witch,enemy,second];render();
  click(witch.pos);
  assert.equal(S.selected,1);
- assert.match($('openUnitDetail').textContent,/詳細/);
- $('openUnitDetail').onclick();assert.equal($('unitDetailDialog').hidden,false);
+ assert.equal($('detail').hidden,false);
  assert.match($('detail').innerHTML,/HP .*ATK .*DEF /);assert.match($('detail').innerHTML,/呪縛/);
- $('closeUnitDetail').onclick();assert.equal($('unitDetailDialog').hidden,true);
- $('inspectBoard').onclick();click(enemy.pos);assert.equal(detailUnitId,2);assert.equal(S.players[0].crest.attack,6);assert.equal(S.selected,1);$('closeUnitDetail').onclick();
- $('unitSkill').onclick();assert.equal(pendingSkillChoice.boardTarget,true);assert.equal($('skillChoiceInputs').hidden,true);assert.equal($('skillChoiceConfirm').disabled,true);
- click(idx(4,8));assert.equal(witch.pos,idx(5,8));assert.equal($('skillChoiceConfirm').disabled,true);
- click(enemy.pos);assert.equal($('skillPlaceHint').textContent,enemy.name);assert.match($('board').innerHTML,/skill-target-picked/);
- assert.equal(S.players[0].crest.magic,8);assert.equal(S.players[0].crest.attack,6);
- $('skillChoiceCancel').onclick();assert(!$('board').innerHTML.includes('skill-target-picked'));assert.equal(S.players[0].crest.magic,8);
- $('unitSkill').onclick();click(second.pos);$('skillChoiceConfirm').onclick();
+ click(second.pos);assert.equal(detailUnitId,3);assert.match($('detail').innerHTML,/鏡界/);
+ $('inspectBoard').onclick();click(enemy.pos);assert.equal(detailUnitId,2);assert.equal(S.players[0].crest.attack,6);assert.equal(S.selected,1);
+ $('unitSkill').onclick();assert.equal(pendingSkillChoice.boardTarget,true);assert.equal($('skillChoiceInputs').hidden,true);assert.equal($('skillChoiceConfirm').hidden,true);
+ click(idx(4,8));assert.equal(witch.pos,idx(5,8));assert.equal($('skillChoiceConfirm').hidden,true);
+ $('skillChoiceConfirm').onclick();assert.equal(S.players[0].crest.magic,8);
+ assert.equal(S.players[0].crest.attack,6);
+ $('skillChoiceCancel').onclick();assert(!$('board').innerHTML.includes('skill-unit-target'));assert.equal(S.players[0].crest.magic,8);
+ $('unitSkill').onclick();click(second.pos);assert.equal($('skillChoiceBox').hidden,true);
  assert.equal(skillEngine().stopped(second),true);assert.equal(skillEngine().stopped(enemy),false);assert.equal(S.players[0].crest.magic,6);
- S.turn=1;S.phase='cpu';click(second.pos);assert.match($('detail').innerHTML,/移動不可/);$('closeUnitDetail').onclick();
+ S.turn=1;S.phase='cpu';click(second.pos);assert.match($('detail').innerHTML,/移動不可/);
  // The authoritative engine identifies actual recipients, including multiple area targets.
  const marks=[];
+ S.skillRules=77; // Preserve v94 room rules in this regression.
  const engine=createSkillEngine({state:S,ply:1,width:W,height:H,onSkillEffect:(m,p)=>marks.push({m,p})});
  const stein=make('area',4,1,6,7);S.units.push(stein);S.players[1].crest.attack=6;
  assert.equal(engine.perform(stein,{}),true);

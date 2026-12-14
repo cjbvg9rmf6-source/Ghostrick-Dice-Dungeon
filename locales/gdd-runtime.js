@@ -10,7 +10,7 @@
   if(!lang){try{lang=normalize(localStorage.getItem(key));}catch{}}
   lang ||= 'ja';
   const rulesCache=Object.create(null);
-  const extras={
+  const extras={"効果の対象": ["Selected effect target", "选中的效果目标"],"光るモンスターをタップすると発動": ["Tap a highlighted monster to activate", "点击高亮怪兽发动效果"], "同じマスをもう一度タップすると発動": ["Tap the same tile again to activate", "再次点击同一格发动效果"], "光るマスをタップして範囲を確認": ["Tap a highlighted tile to preview the area", "点击高亮格查看效果范围"], "タップで効果発動": ["Tap to activate the effect", "点击发动效果"], "再タップで効果発動": ["Tap again to activate the effect", "再次点击发动效果"], "斜めの金枠をタップして2×2を選択": ["Tap a gold corner to select a 2×2 area", "点击金色对角格选择2×2范围"], "光っている4マスが効果範囲です": ["The four highlighted tiles are in range", "高亮的四格为效果范围"], "光っているマスが効果範囲です": ["Highlighted tiles are in range", "高亮格为效果范围"], "効果範囲": ["Effect range", "效果范围"], "効果の選択候補": ["Effect target option", "可选效果目标"],
    'HOW TO PLAY':['How to Play','玩法说明'],'GAME MODE':['Game Mode','游戏模式'],
    'COLLECTION':['Collection','收藏'],'CPU LEVEL':['CPU Difficulty','电脑难度'],
    'ONLINE ROOM':['Online Room','在线房间'],'SPECTATOR MODE':['Spectator Mode','观战模式'],

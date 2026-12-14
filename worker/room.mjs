@@ -3,19 +3,19 @@ import {landed,putItem,grantCrest} from '../rules/item-transitions.mjs';
 import {withDieCopies} from '../rules/dice-copies.mjs';
 import {createSkillEngine} from '../rules/skill-engine.mjs';
 import {skillCatalog} from '../rules/skill-catalog.mjs';
-const skillVersion=x=>x===70||x===71||x===72||x===73||x===74||x===75||x===76||x===77?x:null;
+const skillVersion=x=>x===70||x===71||x===72||x===73||x===74||x===75||x===76||x===77||x===78?x:null;
 const skillState=s=>skillVersion(s?.skillRules)!==null;
 const itemWeights77=[[26,12],[27,22],[28,15],[29,9],[30,16],[31,16],[33,3],[34,1],[35,2],[69,4]];
 function random77(rng=Math.random){let r=rng()*100;for(const [id,w] of itemWeights77){if(r<w)return id;r-=w}return 35}
 const legacyItemDetails={30:{ability:'trapLoss'},31:{ability:'magicLoss'},32:{kind:'item',lv:2,hp:0,atk:0,def:0,ability:'gravity'},34:{ability:'nuke'},69:{kind:'retired'}};
-const roomRoster=(roster,version)=>withDieCopies(version===77?roster:roster.map(d=>d&&legacyItemDetails[d.id]?{...d,...legacyItemDetails[d.id]}:d));
+const roomRoster=(roster,version)=>withDieCopies(version>=77?roster:roster.map(d=>d&&legacyItemDetails[d.id]?{...d,...legacyItemDetails[d.id]}:d));
 function onlineSkillEngine(s,roster){
  s.masters=[240,6];
  const items=roster.filter(d=>d?.kind==='item').map(d=>d.id);
  return createSkillEngine({state:s,ply:(s.round-1)*2+s.turn,itemIds:items,skillIdFor:id=>roster[id]?.rewardBaseId??id,
  onDashLand:(u,from)=>isItem77(s)?landed(s,{uid:u.uid,from},id=>roster[id]):collectDashItem(s,roster,u,from),
  ...(isItem77(s)?{onItemPlaced:(state,i,id,side)=>putItem(state,i,id,side),onCrestGain:grantCrest}:{}),
- onSkillEffect:(marks,p)=>{s.fx??=[];s.fx.push({kind:'skill-effect',marks,p})},
+ onSkillEffect:(marks,p,caster)=>{s.fx??=[];s.fx.push({kind:'skill-effect',marks,p,...(Number.isInteger(caster)?{caster}:{})})},
  onDashMove:(u,from,path)=>{s.fx??=[];s.fx.push({kind:'move',id:u.id,uid:u.uid,p:u.p,from,to:u.pos,path,steps:path.length-1,warp:u.pos!==path.at(-1),facing:u.facing,skillDash:true})},
  pickRandomItem:rng=>{
   if(isItem77(s))return random77(rng);

@@ -1,0 +1,31 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('dist/index.html','utf8');
+const els={},ctx=vm.createContext({document:{getElementById:id=>els[id]??={classList:{toggle(){}}}},console,assert,setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
+vm.runInContext(`
+ const click=i=>$('board').onclick({target:{closest:()=>({dataset:{cell:i}})}});
+ $('difficultyScreen').onclick({target:{closest:()=>({dataset:{level:'normal'}})}});
+ S.board.fill(0);S.phase='action';S.turn=0;
+ S.players[0].crest={move:5,attack:6,def:4,magic:8,trap:4};
+ const make=(id,uid,p,x,y)=>{const d=roster[id];return {...d,p,uid,pos:idx(x,y),max:d.hp,facing:'right'}};
+ const a=make(48,1,0,5,8),b=make(42,2,1,6,8),c=make(42,3,0,5,9),d=make(42,4,1,7,9),r=make(52,5,0,8,8);
+ S.units=[a,b,c,d,r];render();
+ function preview(){return [...$('board').innerHTML.matchAll(/<button class="[^"]*skill-area-preview[^"]*"[^>]*data-cell="(\\d+)"/g)].map(m=>Number(m[1]));}
+ click(a.pos);$('unitSkill').onclick();
+ assert.equal(skillBoardTargets(a).size,4);assert.equal($('skillChoiceConfirm').disabled,true);
+ click(idx(6,8));assert.deepEqual(preview(),[]);assert.equal(a.pos,idx(5,8));
+ click(idx(6,9));assert.deepEqual(preview(),[109,110,122,123]);assert.equal($('skillChoiceConfirm').disabled,false);
+ click(idx(4,7));assert.deepEqual(preview(),[95,96,108,109]);
+ $('skillChoiceCancel').onclick();
+ assert.deepEqual(preview(),[]);assert.equal(S.players[0].crest.attack,6);
+ $('unitSkill').onclick();click(idx(6,9));$('skillChoiceConfirm').onclick();
+ assert.deepEqual(preview(),[]);assert.equal(S.players[0].crest.attack,5);
+ assert.deepEqual([a,b,c,d].map(u=>u.max-u.hp),[0,10,10,0]);
+ click(r.pos);$('unitSkill').onclick();assert.equal(preview().length,81);
+ click(a.pos);assert.equal(S.selected,r.uid);$('skillChoiceCancel').onclick();assert.deepEqual(preview(),[]);
+ const corner=make(48,6,0,0,0);S.units=[corner];assert.deepEqual(skillEngine().choices(corner),[{pos:14}]);
+ const k=currentSkill(corner.id);assert.deepEqual(skillEngine().areaTiles(corner,k,{pos:14}),[0,1,13,14]);
+ assert.deepEqual(skillEngine().areaTiles(corner,k,{pos:12}),[]);
+ console.log('PASS game entry and UI handlers: legal 2×2 directions, four displayed cells, reselection, cancel, exact damage, Roar display, and board edge');
+`,ctx);

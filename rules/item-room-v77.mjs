@@ -1,5 +1,5 @@
 import {landed,projectItems,resolveItemChoice,putItem} from './item-transitions.mjs';
-export const isItem77=s=>s?.skillRules===77;
+export const isItem77=s=>s?.skillRules===77||s?.skillRules===78;
 const sideOK=p=>p===0||p===1;
 const N=247,W=13,cores=new Set([6,240]);
 const loc=n=>Number.isInteger(n)&&n>=0&&n<N;

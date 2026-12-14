@@ -2,14 +2,16 @@ import {skillCatalog} from './skill-catalog.mjs';
 
 // Side numbers are local to the supplied board. ply is absolute (host/first side = even).
 // Only integer stat/status values are stored so board state can make a round trip.
+const hasSteinSquare=rules=>rules===undefined||rules>=78;
 function skillForRules(id,rules){
  const skill=skillCatalog[id]?.skill;
+ if(skill?.op==='area'&&!hasSteinSquare(rules))return {...skill,desc:'自身の周囲'+(rules===70?'9×9':'7×7')+'マスに10ダメージ'};
  if(skill&&rules!==undefined&&!(rules>=76)&&['randomItem','chosenItem'].includes(skill.op))return {...skill,desc:skill.desc.replace('上下左右の空いている通路マス','自身の正面')};
  return skill&&[36,44,51,64].includes(id)&&(rules==null||rules>=73)?{...skill,type:'trap'}:skill;
 }
 export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,onCrestGain,onItemPlaced,onSkillEffect,skillIdFor=id=>id,notify=()=>{}}){
  let batch=null;
- const mark=(v,tone)=>{if(!v)return;const point={pos:v.pos,tone};if(batch)batch.set(v.uid,point);else onSkillEffect?.([point],state.turn)};
+ const mark=(v,tone,dmg)=>{if(!v)return;const point={pos:v.pos,tone,...(dmg===undefined?{}:{dmg})};if(batch)batch.set(v.uid,point);else onSkillEffect?.([point],state.turn)};
  const W=width,H=height,isLegacy=state.skillRules===70;
  const tapSkillItems=state.skillRules===undefined||state.skillRules>=76;
  const sk=u=>skillForRules(skillIdFor(u?.id),state.skillRules);
@@ -21,6 +23,25 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  const flagSide=(p,k,expiry,from)=>flag(state.players[p],k,expiry,from);
  const adjacent=(a,b)=>Math.abs(a%W-b%W)+Math.abs(Math.floor(a/W)-Math.floor(b/W))===1;
  const around=(a,b,r=4)=>Math.abs(a%W-b%W)<=r&&Math.abs(Math.floor(a/W)-Math.floor(b/W))<=r;
+ // A choice's pos is the corner diagonally opposite the caster, so it rotates like any other position.
+ const square=u=>[-1,1].flatMap(dy=>[-1,1].map(dx=>{
+  const x=u.pos%W+dx,y=Math.floor(u.pos/W)+dy;
+  return x>=0&&x<W&&y>=0&&y<H?{pos:y*W+x}:null;
+ }).filter(Boolean));
+ function areaTiles(u,k,option){
+  if(!u||!k)return [];
+  if(k.op==='area'&&hasSteinSquare(state.skillRules)){
+   const end=square(u).find(o=>o.pos===option?.pos)?.pos;
+   return end===undefined?[]:[u.pos,Math.floor(u.pos/W)*W+end%W,Math.floor(end/W)*W+u.pos%W,end];
+  }
+  if(k.op==='area'||k.op==='roar'){
+   const x=u.pos%W,y=Math.floor(u.pos/W),r=k.op==='roar'||isLegacy?4:3,res=[];
+   for(let yy=Math.max(0,y-r);yy<=Math.min(H-1,y+r);yy++)for(let xx=Math.max(0,x-r);xx<=Math.min(W-1,x+r);xx++)res.push(yy*W+xx);
+   return res;
+  }
+  if(k.op==='rush'||k.op==='charge')return option?[...option.path,...(option.hit==null?[]:[target(option.hit)?.pos].filter(Number.isInteger))]:[];
+  return [];
+ }
  const itemLockPos=u=>state.skillItemOwners?.findIndex((owner,i)=>owner===u?.uid&&state.items?.[i]!=null)??-1;
  const at=i=>units().find(v=>v.pos===i);
  const tileOK=i=>Number.isInteger(i)&&i>=0&&i<W*H&&state.board[i]>=0&&!at(i)&&!state.masters?.includes(i);
@@ -56,12 +77,12 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  function hurt(actor,v,n){
   if(!alive(v)||n<=0)return 0;
   const dmg=adjustedDamage(v,n);
-  if(batch)mark(v,dmg>0?'damage':'buff');
+  if(batch)mark(v,dmg>0?'damage':'buff',dmg);
   v.hp-=dmg;if(actor?.p!==v.p)dealt(actor,dmg);
   if(v.hp<=0){
    const own=sk(v)?.op==='freeze',copy=copied(v)?.op==='freeze',price=cost(v,skillCatalog[40].skill,!own&&copy);
    const wants=(own||copy)&&alive(actor)&&actor.p!==v.p&&!silenced(v)&&pool(v).magic>=price;
-   if(wants){(state.skillDefeatQueue??=[]).push({defeated:v.uid,side:v.p,source:actor.uid,cost:price});}
+   if(wants){(state.skillDefeatQueue??=[]).push({defeated:v.uid,side:v.p,source:actor.uid,cost:price,pos:v.pos});}
    remove(v);
   }
   return dmg;
@@ -70,7 +91,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   const q=state.skillDefeatQueue??[],offer=q[0];if(!offer||offer.side!==side)return false;
   q.shift();
   const a=target(offer.source),p=state.players[side].crest;
-  if(use&&a&&p.magic>=offer.cost){p.magic-=offer.cost;a.skillFrozen=true;mark(a,'debuff');notify('氷の呪縛 発動');}
+  if(use&&a&&p.magic>=offer.cost){p.magic-=offer.cost;a.skillFrozen=true;onSkillEffect?.([{pos:a.pos,tone:'debuff'}],side,offer.pos);notify('氷の呪縛 発動');}
   return true;
  }
  function copied(u){
@@ -128,6 +149,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'damage20':case 'damageArmy':return units().filter(v=>v.hp>0&&adjacent(u.pos,v.pos)).map(v=>({uid:v.uid}));
    case 'fairy':return [...allies(u).filter(v=>v.hp<capHp(v)&&(v===u||adjacent(u.pos,v.pos))).map(v=>({uid:v.uid,kind:'heal'})),...es.map(v=>({uid:v.uid,kind:'damage'}))];
    case 'sickle':return kinds.filter(k=>enemyPool(u)[k]>0).map(crest=>({crest}));
+   case 'area':return hasSteinSquare(state.skillRules)?square(u):[{}];
    case 'roar':{const limit=Math.floor(pool(u).trap/scale(u));return limit>0&&units().some(v=>v.p!==u.p&&around(u.pos,v.pos))?[{min:1,max:limit}]:[];}
    case 'randomItem':case 'chosenItem':{
     if((!isLegacy&&itemLockPos(u)>=0)||!itemIds.length)return [];
@@ -167,7 +189,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'copy':case 'copyFree':u.skillCopy={until:ply,id:selected.id,free:k.op==='copyFree',used:false};break;
    case 'horde':flagSide(u.p,'horde',turnOnly(2));state.players[u.p].skillHorde={source:u.uid};break;
    case 'ghoul':e.skillAtk=(e.skillAtk??0)+allies(u).length*5;break;
-   case 'area':for(const v of [...units()])if(v!==u&&around(u.pos,v.pos,isLegacy?4:3))hurt(u,v,10);break;
+   case 'area':{const cells=new Set(areaTiles(u,k,selected));for(const v of [...units()])if(v!==u&&cells.has(v.pos))hurt(u,v,10);break;}
    case 'randomItem':case 'chosenItem':placeSkillItem(u,selected.id??pickRandomItem?.(random)??itemIds[Math.floor(random()*itemIds.length)],selected.pos??nextFront(u));break;
    case 'sickle':gain(enemyPool(u),selected.crest,-2);break;
    case 'roar':p.trap-=choice.count*scale(u);for(const v of [...units()])if(v.p!==u.p&&around(u.pos,v.pos))hurt(u,v,choice.count*2);break;
@@ -192,12 +214,12 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   if(k.op==='horde')allies(u).filter(v=>v!==u).forEach(v=>mark(v,'buff'));
   if(['double','silence'].includes(k.op))units().filter(v=>v.p!==u.p&&v.hp>0).forEach(v=>mark(v,'debuff'));
   const applied=[...batch.values()];batch=null;
-  if(applied.length)onSkillEffect?.(applied,u.p);
+  onSkillEffect?.(applied,u.p,u.pos);
   notify(k.name??'効果発動不可');
   return true;
  }
  function regeneration(side){
   for(const u of units())if(alive(u)&&!silenced(u)&&(sk(u)?.ongoing?.op==='regen'||copied(u)?.ongoing?.op==='regen')&&u.skillRegenPly!==ply){u.skillRegenPly=ply;heal(u,sk(u).ongoing.n);}
  }
- return {choices,perform,itemLockPos,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,silenced,stopped,scale,hurt,dealt,remove,copied};
+ return {choices,areaTiles,perform,itemLockPos,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,silenced,stopped,scale,hurt,dealt,remove,copied};
 }
