@@ -19,7 +19,7 @@ function checkTimeline(timeline,v){
  assert.equal(seen.size,6);
  assert.ok(timeline.slice(1).every(n=>timeline.find(m=>m.i===n.parent).delay===n.delay-DEPLOY_STEP_MS));
 }
-for(let s=0;s<10;s++)for(let r=0;r<4;r++){const a=idx(6,9),v={a,c:coords(a,s,r)};checkTimeline(deploymentTimeline(v),v)}
+for(let s=0;s<shapes.length;s++)for(let r=0;r<4;r++){const a=idx(6,9),v={a,c:coords(a,s,r)};checkTimeline(deploymentTimeline(v),v)}
 for(const p of [0,1]){
  reset();const v=bestPlace(p),timeline=deploymentTimeline(v);assert.equal(timeline.length,6);assert.equal(timeline[0].i,v.a);
  assert.equal(new Set(timeline.map(n=>n.i)).size,6);assert.ok(timeline.every((n,j)=>n.parent===null||timeline.slice(0,j).some(m=>m.i===n.parent)));
@@ -29,7 +29,7 @@ for(const p of [0,1]){
  assert.equal(timers.at(-1).ms,timeline.at(-1).delay+DEPLOY_FACE_MS+120);timers.at(-1).fn();assert.equal(done,1);assert.equal(deploymentBusy,false);assert.equal(S.players[p].summons,1);assert.equal(S.board.filter(i=>i===p).length,6);
 }
 reset();const v=bestPlace(0);let called=false;animateDeployment(0,0,v,()=>called=true);const pending=timers.at(-1);reset();pending.fn();assert.equal(called,false);
-console.log('PLAYER / CPU: cube, simultaneous connected frontier at every depth (all 40 shape rotations), delayed commit and reset cancellation passed');
+console.log('PLAYER / CPU: cube, simultaneous connected frontier at every depth (all 88 shape, mirror and rotation combinations), delayed commit and reset cancellation passed');
 `,ctx);
 vm.runInContext(`
 reset();const replayPlacement=bestPlace(1);for(const i of replayPlacement.c)S.board[i]=1;const boardBefore=JSON.stringify(S.board);let replayFinished=0;

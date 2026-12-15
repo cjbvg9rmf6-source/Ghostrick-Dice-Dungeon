@@ -2,9 +2,9 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');const els={};co
 vm.runInContext(`
 function check(b,msg){if(!b)throw Error(msg)}
 check(S.board.length===247,'board');check(S.players[0].pool.length===15,'pool');
-check(shapes.length===10&&shapes.every(s=>s.length===6),'nets');
-let keys=new Set(); for(let s=0;s<10;s++)for(let r=0;r<4;r++){let c=coords(6+9*W,s,r).map(xy);let mnx=Math.min(...c.map(p=>p[0])),mny=Math.min(...c.map(p=>p[1]));keys.add(c.map(([x,y])=>[x-mnx,y-mny].join(',')).sort().join(';'))}
-check(keys.size===40,'distinct rotations');
+check(shapes.length===22&&shapeChoices.length===11&&shapes.every(s=>s.length===6),'nets');
+let keys=new Set(); for(let s=0;s<shapes.length;s++)for(let r=0;r<4;r++){let c=coords(6+9*W,s,r).map(xy);let mnx=Math.min(...c.map(p=>p[0])),mny=Math.min(...c.map(p=>p[1]));keys.add(c.map(([x,y])=>[x-mnx,y-mny].join(',')).sort().join(';'))}
+check(keys.size===64,'distinct rotations');
 let v=bestPlace(0);check(v&&valid(v.c,0),'initial placement');check(summon(0,0,v),'summon');check(S.players[0].pool.length===14&&S.units.length===1,'spent die');check(!valid(v.c,0),'overlap rejected');
 let u=S.units[0];let m=moves(u)[0];S.players[0].crest.move=1;check(moveUnit(u,m)&&u.pos===m&&S.players[0].crest.move===0,'move');
 reset();S.units.push({...roster[0],uid:1,p:0,pos:masters[1]+W,max:20,guard:0});S.players[0].crest.attack=3;for(let i=0;i<3;i++){beginTurn();check(attack(S.units[0],masters[1]),'core attack');}check(S.winner===0&&S.phase==='over','victory');
