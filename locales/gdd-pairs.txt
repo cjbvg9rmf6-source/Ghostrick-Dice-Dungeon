@@ -439,3 +439,7 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 保存できませんでした。時間をおいて再試行してください。|Could not save. Please try again.|未能保存。请稍后重试。
 別の画面で結果が更新されました。もう一度確認してください。|The results changed in another tab. Please review them again.|结果已在其他页面更新，请重新确认。
 自身を角に含む2×2マスを選び、自身以外のモンスターに10ダメージ|Choose a 2×2 square with this monster at one corner. Deal 10 damage to all other monsters in it.|选择以自身为一角的2×2区域，对区域内其他怪兽造成10点伤害。
+先攻の初手|First player’s opening turn|先手首回合
+1回（標準）|1 roll (default)|1次（默认）
+2回|2 rolls|2次
+プールから最大3個のダイスを振る。ダブルダイスONなら1ターン2回。先攻の初手は標準で1回、対戦ルールで2回に変更できる。召喚とアイテム専用ダイスの展開は合わせて1ターンに1回まで。先に召喚しても、2回目のロールでは召喚以外のクレストを獲得できる。最後に移動・攻撃する。|Roll up to three dice from your pool. Double Dice allows two rolls per turn. The first player rolls once on their opening turn by default; change this to two in Match rules. Limit one summon or item-die unfold per turn. After summoning, a second roll still grants non-summon crests. Move and attack after rolling.|从骰池中最多掷三枚骰子。开启双掷骰后每回合掷两次。先手首回合默认掷一次，可在对战规则中改为两次。每回合最多召唤或展开道具骰一次。已召唤时，第二次掷骰仍可获得非召唤纹章。掷骰后再移动和攻击。

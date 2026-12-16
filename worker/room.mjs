@@ -3,7 +3,7 @@ import {landed,putItem,grantCrest} from '../rules/item-transitions.mjs';
 import {withDieCopies} from '../rules/dice-copies.mjs';
 import {createSkillEngine} from '../rules/skill-engine.mjs';
 import {skillCatalog} from '../rules/skill-catalog.mjs';
-const skillVersion=x=>x===70||x===71||x===72||x===73||x===74||x===75||x===76||x===77||x===78?x:null;
+const skillVersion=x=>x===70||x===71||x===72||x===73||x===74||x===75||x===76||x===77||x===78||x===79?x:null;
 const skillState=s=>skillVersion(s?.skillRules)!==null;
 const itemWeights77=[[26,12],[27,22],[28,15],[29,9],[30,16],[31,16],[33,3],[34,1],[35,2],[69,4]];
 function random77(rng=Math.random){let r=rng()*100;for(const [id,w] of itemWeights77){if(r<w)return id;r-=w}return 35}
@@ -83,7 +83,7 @@ function copyOnlineSkillState(next,old){
 
 const N=247;
 const deploymentCap=(r,v)=>v>=75&&[11,12].includes(r?.deploymentCap)?r.deploymentCap:10;
-const rulesOf=(r,v,defaultLv4)=>({...(r?.level4Cap===0||r?.level4Cap===3?{level4Cap:r.level4Cap}:defaultLv4===3?{level4Cap:3}:{}),doubleDice:r?.doubleDice!==false,tripleCrest:r?.tripleCrest!==false,...(deploymentCap(r,v)!==10?{deploymentCap:deploymentCap(r,v)}:{})});
+const rulesOf=(r,v,defaultLv4)=>({...(r?.level4Cap===0||r?.level4Cap===3?{level4Cap:r.level4Cap}:defaultLv4===3?{level4Cap:3}:{}),doubleDice:r?.doubleDice!==false,tripleCrest:r?.tripleCrest!==false,...(v>=79&&r?.doubleDice!==false&&r?.openingRolls===2?{openingRolls:2}:{}),...(deploymentCap(r,v)!==10?{deploymentCap:deploymentCap(r,v)}:{})});
 const legacyRules={doubleDice:false,tripleCrest:false};
 const validDeck=(d,roster,version)=>Array.isArray(d)&&d.length===15&&new Set(d).size===15&&d.every(x=>Number.isInteger(x)&&x>=0&&!!roster[x]&&roster[x].kind!=='retired'&&(version>=74||roster[x].rewardBaseId===undefined))&&d.filter(x=>roster[x]?.kind==='rare').length<=2;
 const validLevel4=(deck,roster,rules)=>rules?.level4Cap!==3||deck.filter(id=>roster[id]?.lv===4).length<=3;
@@ -103,7 +103,7 @@ function cleanState(s,roster,seat,old,mid=false){
  const rules=old.rules??legacyRules;
  const turnStartSummons=old.turnStartSummons??old.players[seat].summons;
  if(players[seat].summons-turnStartSummons>1||players[seat].summons<old.players[seat].summons||players[1-seat].summons!==old.players[1-seat].summons)return null;
- if(s.rules&&(s.rules.doubleDice!==rules.doubleDice||s.rules.tripleCrest!==rules.tripleCrest||(s.rules.deploymentCap??10)!==limit||(s.rules.level4Cap??null)!==(rules.level4Cap??null)))return null;
+ if(s.rules&&(s.rules.doubleDice!==rules.doubleDice||s.rules.tripleCrest!==rules.tripleCrest||(s.rules.openingRolls??1)!==(rules.openingRolls??1)||(s.rules.deploymentCap??10)!==limit||(s.rules.level4Cap??null)!==(rules.level4Cap??null)))return null;
  const items=authoritative?Array(N).fill(null):s.items??Array(N).fill(null);if(!Array.isArray(items)||items.length!==N||!items.every((id,i)=>id===null||(Number.isInteger(id)&&roster[id]?.kind==='item'&&s.board[i]>=0&&i!==6&&i!==240)))return null;
  const units=[],uids=new Set(),positions=new Set();
  for(const u of s.units){const d=roster[u?.id];if(!d||d.kind==='retired'||d.kind==='item'||!num(u.uid,1,s.seq)||uids.has(u.uid)||!num(u.p,0,1)||!num(u.pos,0,N-1)||positions.has(u.pos)||s.board[u.pos]===-1||!(skillState(old)?Number.isFinite(u.hp)&&u.hp>0&&u.hp<=d.hp&&Number.isInteger(u.hp*2):num(u.hp,1,d.hp)))return null;uids.add(u.uid);positions.add(u.pos);if(u.atk!==undefined&&(!num(u.atk,d.atk,d.atk+400)||(u.atk-d.atk)%20!==0))return null;units.push({...d,atk:u.atk??d.atk,uid:u.uid,p:u.p,pos:u.pos,hp:u.hp,max:d.hp,facing:['front','right','left','back'].includes(u.facing)?u.facing:u.p===0?'back':'front'})}
