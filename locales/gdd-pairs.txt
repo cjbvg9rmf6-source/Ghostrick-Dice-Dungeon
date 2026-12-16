@@ -443,3 +443,19 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 1回（標準）|1 roll (default)|1次（默认）
 2回|2 rolls|2次
 プールから最大3個のダイスを振る。ダブルダイスONなら1ターン2回。先攻の初手は標準で1回、対戦ルールで2回に変更できる。召喚とアイテム専用ダイスの展開は合わせて1ターンに1回まで。先に召喚しても、2回目のロールでは召喚以外のクレストを獲得できる。最後に移動・攻撃する。|Roll up to three dice from your pool. Double Dice allows two rolls per turn. The first player rolls once on their opening turn by default; change this to two in Match rules. Limit one summon or item-die unfold per turn. After summoning, a second roll still grants non-summon crests. Move and attack after rolling.|从骰池中最多掷三枚骰子。开启双掷骰后每回合掷两次。先手首回合默认掷一次，可在对战规则中改为两次。每回合最多召唤或展开道具骰一次。已召唤时，第二次掷骰仍可获得非召唤纹章。掷骰后再移动和攻击。
+デッキ 1|Deck 1|牌组 1
+デッキ 2|Deck 2|牌组 2
+デッキ 3|Deck 3|牌组 3
+デッキ 4|Deck 4|牌组 4
+デッキ 5|Deck 5|牌组 5
+登録デッキ|Saved decks|已保存的牌组
+編成中の15枠|15 deck slots|15 个编成槽位
+空き枠|Empty slot|空槽位
+所持ダイス|Owned dice|持有的骰子
+外す|Remove|移除
+入れ替える|Replace|替换
+入れ替えるダイス|Choose a replacement|选择要换入的骰子
+ダイスを追加|Add dice|添加骰子
+このデッキを空にしますか？|Clear this deck?|清空这副牌组？
+効果なし|No effect|无效果
+入れ替え可能なダイスがありません|No eligible replacement dice|没有可以换入的骰子

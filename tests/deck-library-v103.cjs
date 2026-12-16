@@ -1,0 +1,27 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const store=new Map([['dice-deck-v12',JSON.stringify(Array.from({length:15},(_,i)=>i))]]);
+const elements={};
+const c=vm.createContext({window:{},document:{getElementById:id=>elements[id]??={classList:{toggle(){}},value:id==='deckLevel4Cap'?'3':undefined}},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},setTimeout:()=>0,clearTimeout(){},confirm:()=>true,assert,console});
+vm.runInContext(fs.readFileSync('dist/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1],c);
+vm.runInContext(`
+ const old=Array.from({length:15},(_,i)=>i);
+ assert.equal(deck.join(),old.join());
+ assert.equal(deckSlot,0);
+ renderDeck();
+ assert.equal([...$('deckRows').innerHTML.matchAll(/data-slot="\\d+"/g)].length,15);
+ assert.equal([...$('deckRows').innerHTML.matchAll(/class="die-face"/g)].length,90);
+ switchSavedDeck(1);assert.equal(deck.length,0);assert.equal(deckReady(),false);
+ collection.counts[1]=3;assert.ok(editDeckGroup(1,1));assert.ok(editDeckGroup(1,1));saveDeckLibrary();
+ assert.equal(deck.length,2);assert.equal(new Set(deck).size,2);
+ $('deckLevel4Cap').value='0';$('deckLevel4Cap').onchange();
+ switchSavedDeck(0);assert.equal($('deckLevel4Cap').value,'3');assert.equal(deck.join(),old.join());
+ const p=deckEditorGroups().find(g=>g.addId!==undefined&&g.qty>0&&!g.equipped.length);
+ assert.ok(editDeckGroup(p.d.id,1,5));assert.equal(deck.length,15);assert.equal(deck[5],p.addId);assert.equal(deck.filter((_,i)=>i!==5).join(),old.filter((_,i)=>i!==5).join());
+ saveDeckLibrary();switchSavedDeck(1);assert.equal($('deckLevel4Cap').value,'0');assert.equal(deck.length,2);
+ loadDeckLibrary();assert.equal(deckSlot,1);assert.equal($('deckLevel4Cap').value,'0');assert.equal(deck.length,2);
+ switchSavedDeck(0);assert.equal(deck[5],p.addId);
+ switchSavedDeck(4);assert.equal(deck.length,0);
+ switchSavedDeck(0);assert.equal(deck.length,15);
+ assert.equal(isPresetDeck(),false);
+ console.log('PASS five local saves: migration, exact dice IDs, partial drafts, swap, individual Lv4 caps and independent reload.');
+`,c);
