@@ -459,3 +459,5 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 このデッキを空にしますか？|Clear this deck?|清空这副牌组？
 効果なし|No effect|无效果
 入れ替え可能なダイスがありません|No eligible replacement dice|没有可以换入的骰子
+超突撃|Super Charge|超突击
+向きに関係なく、選んだ進行方向（上下左右）へ最大5マス直進。敵モンスターに当たって止まると20ダメージ|Move straight up to 5 tiles in the chosen cardinal direction, regardless of facing. If stopped by an enemy monster, deal 20 damage to it.|不受当前朝向限制，沿选定的上、下、左、右方向直行最多5格。若因撞到敌方怪兽而停下，对其造成20点伤害。
