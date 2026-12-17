@@ -3,7 +3,19 @@ const absoluteSkillPly=()=>Math.max(0,(S.round-1)*2+(onlineSession?.seat===1?1-S
 const skillEngine=()=>{S.masters=masters;return createSkillEngine({state:S,ply:absoluteSkillPly(),width:W,height:H,skillIdFor:id=>roster[id]?.rewardBaseId??id,itemIds:activeRoster.filter(d=>d.kind==='item').map(d=>d.id),pickRandomItem:rollRareItem,onDashLand:collectItem,onItemPlaced:markItemPlacement,onCrestGain:crestGain,onSkillEffect:skillEffectFx,canDamage:canAttackMovement,passesLayer:passesBurrowLayer,onDashMove:(u,from,path)=>moveFx(u,from,path,path.length-1),notify:name=>addLog(name+' 発動！')})};
 const currentSkill=id=>skillForRules(roster[id]?.rewardBaseId??id,onlineSession?S.skillRules:undefined);
 const canUseSkill=(u,isCopied=false)=>!!u&&skillEngine().choices(u,isCopied).length>0;
+function cpuMirrorUseful(caster){
+ if(!S.players[caster.p].crest.move)return false;
+ return S.units.some(ally=>{
+  if(ally===caster||ally.p!==caster.p||ally.hp<=0)return false;
+  const after=reachable(ally,caster),before=reachable(ally);
+  for(const [end,cost] of after){
+   if(cost<(before.get(end)??Infinity)&&after.paths.get(end).slice(1,-1).includes(caster.pos))return true;
+  }
+  return false;
+ });
+}
 function rankSkillChoice(u,k,opts){
+ if(k.op==='mirror')return cpuMirrorUseful(u)?opts[0]:null;
  const engine=skillEngine();
  if(k.op==='roar')return {count:Math.min(opts[0].max,Math.max(1,Math.ceil(Math.max(0,...S.units.filter(v=>v.p!==u.p&&Math.abs(v.pos%W-u.pos%W)<=4&&Math.abs(Math.floor(v.pos/W)-Math.floor(u.pos/W))<=4).map(v=>v.hp))/2)))};
  const target=o=>S.units.find(v=>v.uid===o.uid);

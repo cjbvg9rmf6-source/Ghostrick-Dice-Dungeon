@@ -151,6 +151,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'ghoul':case 'yeti':return allies(u).map(v=>({uid:v.uid}));
    case 'damage5':return es.filter(v=>canDamage(u,v)).map(v=>({uid:v.uid}));
    case 'damage20':case 'damageArmy':return units().filter(v=>v.hp>0&&adjacent(u.pos,v.pos)&&canDamage(u,v)).map(v=>({uid:v.uid}));
+   case 'mirror':return u.skillMirror?[]:[{}];
    case 'fairy':return [...allies(u).filter(v=>v.hp<capHp(v)&&(v===u||adjacent(u.pos,v.pos))).map(v=>({uid:v.uid,kind:'heal'})),...es.filter(v=>canDamage(u,v)).map(v=>({uid:v.uid,kind:'damage'}))];
    case 'sickle':return kinds.filter(k=>enemyPool(u)[k]>0).map(crest=>({crest}));
    case 'area':return hasSteinSquare(state.skillRules)?square(u):[{}];
