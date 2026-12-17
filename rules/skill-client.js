@@ -1,6 +1,6 @@
 // Browser adapter for the staged GDD skill rules. Keep room wiring separate until proven.
 const absoluteSkillPly=()=>Math.max(0,(S.round-1)*2+(onlineSession?.seat===1?1-S.turn:S.turn));
-const skillEngine=()=>{S.masters=masters;return createSkillEngine({state:S,ply:absoluteSkillPly(),width:W,height:H,skillIdFor:id=>roster[id]?.rewardBaseId??id,itemIds:activeRoster.filter(d=>d.kind==='item').map(d=>d.id),pickRandomItem:rollRareItem,onDashLand:collectItem,onItemPlaced:markItemPlacement,onCrestGain:crestGain,onSkillEffect:skillEffectFx,onDashMove:(u,from,path)=>moveFx(u,from,path,path.length-1),notify:name=>addLog(name+' 発動！')})};
+const skillEngine=()=>{S.masters=masters;return createSkillEngine({state:S,ply:absoluteSkillPly(),width:W,height:H,skillIdFor:id=>roster[id]?.rewardBaseId??id,itemIds:activeRoster.filter(d=>d.kind==='item').map(d=>d.id),pickRandomItem:rollRareItem,onDashLand:collectItem,onItemPlaced:markItemPlacement,onCrestGain:crestGain,onSkillEffect:skillEffectFx,canDamage:canAttackMovement,passesLayer:passesBurrowLayer,onDashMove:(u,from,path)=>moveFx(u,from,path,path.length-1),notify:name=>addLog(name+' 発動！')})};
 const currentSkill=id=>skillForRules(roster[id]?.rewardBaseId??id,onlineSession?S.skillRules:undefined);
 const canUseSkill=(u,isCopied=false)=>!!u&&skillEngine().choices(u,isCopied).length>0;
 function rankSkillChoice(u,k,opts){

@@ -9,7 +9,7 @@ function skillForRules(id,rules){
  if(skill&&rules!==undefined&&!(rules>=76)&&['randomItem','chosenItem'].includes(skill.op))return {...skill,desc:skill.desc.replace('上下左右の空いている通路マス','自身の正面')};
  return skill&&[36,44,51,64].includes(id)&&(rules==null||rules>=73)?{...skill,type:'trap'}:skill;
 }
-export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,onCrestGain,onItemPlaced,onSkillEffect,skillIdFor=id=>id,notify=()=>{}}){
+export function createSkillEngine({state,ply,width=13,height=19,random=Math.random,itemIds=[],pickRandomItem,onDashLand,onDashMove,onCrestGain,onItemPlaced,onSkillEffect,canDamage=()=>true,passesLayer=()=>false,skillIdFor=id=>id,notify=()=>{}}){
  let batch=null;
  const mark=(v,tone,dmg)=>{if(!v)return;const point={pos:v.pos,tone,...(dmg===undefined?{}:{dmg})};if(batch)batch.set(v.uid,point);else onSkillEffect?.([point],state.turn)};
  const W=width,H=height,isLegacy=state.skillRules===70;
@@ -75,7 +75,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  }
  function dealt(u,n){if(!alive(u)||silenced(u)||n<=0)return;const ops=[sk(u)?.op,copied(u)?.op];if(ops.includes('leechFull'))heal(u,n);else if(ops.includes('leechHalf'))heal(u,n/2)}
  function hurt(actor,v,n){
-  if(!alive(v)||n<=0)return 0;
+  if(!alive(v)||n<=0||!canDamage(actor,v))return 0;
   const dmg=adjustedDamage(v,n);
   if(batch)mark(v,dmg>0?'damage':'buff',dmg);
   v.hp-=dmg;if(actor?.p!==v.p)dealt(actor,dmg);
@@ -106,7 +106,10 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    let path=[u.pos];
    for(let i=1;i<=5;i++){
     const j=straight(u,i,dir);if(j<0||state.masters?.includes(j)||state.board[j]<0)break;
-    const other=at(j);if(other){if(other.p!==u.p&&other.hp>0)all.push({pos:path.at(-1),hit:other.uid,path:[...path]});break}
+    const other=at(j);if(other){
+     if(!at(path.at(-1))||path.length===1){if(other.p!==u.p&&other.hp>0&&canDamage(u,other))all.push({pos:path.at(-1),hit:other.uid,path:[...path]});}
+     if(!passesLayer(u,other))break;path.push(j);continue;
+    }
     path.push(j);all.push({pos:j,hit:null,path:[...path]});
     if((state.skillRules===undefined||state.skillRules>=77)&&state.items?.[j]!=null)break;
    }
@@ -118,7 +121,8 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   for(const dir of [[1,0],[-1,0],[0,1],[0,-1]]){
    const path=[u.pos];
    for(let i=1;i<=3;i++){
-    const j=straight(u,i,dir);if(!tileOK(j))break;
+    const j=straight(u,i,dir);if(j<0||state.masters?.includes(j)||state.board[j]<0)break;
+    const other=at(j);if(other){if(!passesLayer(u,other))break;path.push(j);continue;}
     path.push(j);all.push({pos:j,path:[...path]});
     if(state.items?.[j]!=null&&state.items[j]!==32)break;
    }
@@ -145,9 +149,9 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
     const m=skillForRules(skillIdFor(id),state.skillRules);return !!m&&!['copy','copyFree'].includes(m.op);
    }).map(id=>({id}));
    case 'ghoul':case 'yeti':return allies(u).map(v=>({uid:v.uid}));
-   case 'damage5':return es.map(v=>({uid:v.uid}));
-   case 'damage20':case 'damageArmy':return units().filter(v=>v.hp>0&&adjacent(u.pos,v.pos)).map(v=>({uid:v.uid}));
-   case 'fairy':return [...allies(u).filter(v=>v.hp<capHp(v)&&(v===u||adjacent(u.pos,v.pos))).map(v=>({uid:v.uid,kind:'heal'})),...es.map(v=>({uid:v.uid,kind:'damage'}))];
+   case 'damage5':return es.filter(v=>canDamage(u,v)).map(v=>({uid:v.uid}));
+   case 'damage20':case 'damageArmy':return units().filter(v=>v.hp>0&&adjacent(u.pos,v.pos)&&canDamage(u,v)).map(v=>({uid:v.uid}));
+   case 'fairy':return [...allies(u).filter(v=>v.hp<capHp(v)&&(v===u||adjacent(u.pos,v.pos))).map(v=>({uid:v.uid,kind:'heal'})),...es.filter(v=>canDamage(u,v)).map(v=>({uid:v.uid,kind:'damage'}))];
    case 'sickle':return kinds.filter(k=>enemyPool(u)[k]>0).map(crest=>({crest}));
    case 'area':return hasSteinSquare(state.skillRules)?square(u):[{}];
    case 'roar':{const limit=Math.floor(pool(u).trap/scale(u));return limit>0&&units().some(v=>v.p!==u.p&&around(u.pos,v.pos))?[{min:1,max:limit}]:[];}

@@ -1,0 +1,22 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const nodes={},storage=new Map();
+const ctx=vm.createContext({assert,console,document:{documentElement:{lang:'ja'},getElementById:id=>nodes[id]??={style:{},classList:{toggle(){}}}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},window:{},setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
+vm.runInContext(fs.readFileSync('dist/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
+vm.runInContext(`
+assert.ok(selectTournament(0));assert.ok(startCampaign());
+const walls=S.board.filter(x=>x===TOURNEY_WALL).length;
+assert.equal(walls,2);
+const p=S.players[0],u={...roster[0],uid:1,p:0,pos:226,hp:30,max:30,facing:'front'};
+S.units=[u];p.crest.move=3;S.phase='action';S.turn=0;S.board[226]=0;S.board[227]=0;
+markItemPlacement(S,227,30,1);assert.equal(itemLabel(227),'未確認のアイテム');
+assert.equal(moveTo(u,227),true);assert.equal(u.pos,227);
+assert.equal(itemChoicePending.id,30);assert.equal($('itemChoiceDialog').hidden,false);
+const before=p.crest.trap;
+const b={dataset:{itemCrest:1}};
+$('itemChoiceDialog').onclick({target:{closest:()=>b}});
+assert.equal(p.crest.trap,before+3);
+assert.equal($('itemChoiceDialog').hidden,true);
+assert.equal(S.board.filter(x=>x===TOURNEY_WALL).length,walls);
+assert.equal(tourneyLive.round,0);
+`,ctx);
+console.log('Lantern Cup actual start, walls retained, covered item, movement, chooser and awarded crest verified');
