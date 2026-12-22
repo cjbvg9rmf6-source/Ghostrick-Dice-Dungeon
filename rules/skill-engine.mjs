@@ -4,7 +4,11 @@ import {skillCatalog} from './skill-catalog.mjs';
 // Only integer stat/status values are stored so board state can make a round trip.
 const hasSteinSquare=rules=>rules===undefined||rules>=78;
 function skillForRules(id,rules){
- const skill=skillCatalog[id]?.skill;
+ let skill=skillCatalog[id]?.skill;
+ if(rules!==undefined&&rules<80){
+  if(id===50)skill={...skill,op:'randomItem',desc:skill.desc.replace('選んだ','ランダムな')};
+  if(id===66)skill={...skill,trigger:'action',name:'魅惑の謀略',type:'magic',cost:2,op:'chosenItem',desc:skillCatalog[50].skill.desc};
+ }
  if(skill?.op==='area'&&!hasSteinSquare(rules))return {...skill,desc:'自身の周囲'+(rules===70?'9×9':'7×7')+'マスに10ダメージ'};
  if(skill&&rules!==undefined&&!(rules>=76)&&['randomItem','chosenItem'].includes(skill.op))return {...skill,desc:skill.desc.replace('上下左右の空いている通路マス','自身の正面')};
  return skill&&[36,44,51,64].includes(id)&&(rules==null||rules>=73)?{...skill,type:'trap'}:skill;
@@ -226,5 +230,13 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  function regeneration(side){
   for(const u of units())if(alive(u)&&!silenced(u)&&(sk(u)?.ongoing?.op==='regen'||copied(u)?.ongoing?.op==='regen')&&u.skillRegenPly!==ply){u.skillRegenPly=ply;heal(u,sk(u).ongoing.n);}
  }
- return {choices,areaTiles,perform,itemLockPos,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,silenced,stopped,scale,hurt,dealt,remove,copied};
+ function tenNamesWinner(){
+  if(state.winner!=null)return null;
+  for(const p of [state.turn,1-state.turn]){
+   const own=units().filter(u=>u.p===p&&u.hp>0&&u.kind!=='item'&&u.kind!=='retired');
+   if(own.some(u=>sk(u)?.op==='tenNamesWin'&&!silenced(u))&&new Set(own.map(u=>u.name).filter(Boolean)).size>=10)return p;
+  }
+  return null;
+ }
+ return {tenNamesWinner,choices,areaTiles,perform,itemLockPos,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,silenced,stopped,scale,hurt,dealt,remove,copied};
 }

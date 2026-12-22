@@ -18,7 +18,7 @@ const entries={
  47:['attack',active('喰鬼の一撃','attack',3,'ghoul','味方1体の攻撃力＋（場の味方数×5）（永続）')],
  48:['attack',active('うっかり力持ち','attack',1,'area','自身を角に含む2×2マスを選び、自身以外のモンスターに10ダメージ')],
  49:['attack',passive('吸血再生','leechHalf','自身が相手に与えたダメージの半分だけHP回復'),3],
- 50:['magic',active('魅惑の奸計','magic',1,'randomItem','上下左右の空いている通路マスにランダムなアイテムを配置。前に置いたスキルのアイテムが残っている間は再設置不可')],
+ 50:['magic',active('魅惑の奸計','magic',1,'chosenItem','上下左右の空いている通路マスに選んだアイテムを配置。前に置いたスキルのアイテムが残っている間は再設置不可')],
  51:['magic',active('死神の鎌','magic',1,'sickle','選んだ種類の相手クレストを−2')],
  52:['attack',active('震月の咆哮','attack',1,'roar','罠クレストを任意の数消費し、周囲9×9マス以内の敵に消費数×2ダメージ')],
  53:['def',active('雪原の漢道','def',2,'yeti','選んだ味方1体の被ダメージを、次のターンまで30軽減'),2],
@@ -33,7 +33,7 @@ const entries={
  63:['magic',active('夢魔の蠱惑','magic',3,'damageArmy','隣接するモンスター1体に味方の数×20ダメージ（最大50）')],
  64:['magic',active('九尾の幻惑','magic',2,'copyFree','召喚済みのスキルを今のターン得る。通常の発動コスト不要。消費数に比例する分は消費する')],
  65:['attack',passive('吸血蘇生','leechFull','自身が相手に与えたダメージと同じ分だけHP回復')],
- 66:['magic',active('魅惑の謀略','magic',2,'chosenItem','上下左右の空いている通路マスに選んだアイテムを配置。前に置いたスキルのアイテムが残っている間は再設置不可'),4],
+ 66:['magic',passive('十の同盟','tenNamesWin','自分の場に名前の異なるモンスターが10体以上揃った時、勝利する（この駄天使も1体として数える）'),4],
  67:['def',{...active(null,'def',2,'silence','次のターン、相手は効果を発動できない'),ongoing:{op:'regen',n:10,desc:'毎ターンHPを10回復'}}]
 };
 export const skillCatalog=Object.freeze(Object.fromEntries(Object.entries(entries).map(([id,[summon,skill,lv]])=>[id,Object.freeze({summon,...(lv?{lv}:{}),skill:Object.freeze(skill)})])));
