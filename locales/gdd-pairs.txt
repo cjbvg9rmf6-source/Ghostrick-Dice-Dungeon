@@ -466,3 +466,28 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 縦横に数えて2マス以内にいる他のモンスター1体につき、自分の攻撃力＋10。敵・味方ともに数える|ATK +10 for each other monster within two orthogonal steps. Both allies and enemies count.|每有1只横纵距离合计2格以内的其他怪兽，自身攻击力＋10。双方怪兽均计入
 雪の城壁|Snow Rampart|雪之城壁
 通常攻撃を受ける時、防御クレストを任意の数だけ消費し、1個につき10ダメージ軽減。0ダメージになる分まで使用可能|When hit by a normal attack, spend any number of defense crests to reduce damage by 10 each, up to zero damage.|受到普通攻击时，可消耗任意数量防御纹章，每枚减少10点伤害，最多减至0。
+
+クレスト交換|Crest Exchange|纹章交换
+同じ種類のクレスト2個を消費し、異なる種類のクレスト1個を得る|Spend 2 crests of one type to gain 1 crest of a different type|消耗2个同类纹章，获得1个不同种类的纹章
+同種2個|2 of one type|同类2个
+移動→攻撃|Move→Attack|移动→攻击
+移動→防御|Move→Defense|移动→防御
+移動→魔法|Move→Magic|移动→魔法
+移動→罠|Move→Trap|移动→陷阱
+攻撃→移動|Attack→Move|攻击→移动
+攻撃→防御|Attack→Defense|攻击→防御
+攻撃→魔法|Attack→Magic|攻击→魔法
+攻撃→罠|Attack→Trap|攻击→陷阱
+防御→移動|Defense→Move|防御→移动
+防御→攻撃|Defense→Attack|防御→攻击
+防御→魔法|Defense→Magic|防御→魔法
+防御→罠|Defense→Trap|防御→陷阱
+魔法→移動|Magic→Move|魔法→移动
+魔法→攻撃|Magic→Attack|魔法→攻击
+魔法→防御|Magic→Defense|魔法→防御
+魔法→罠|Magic→Trap|魔法→陷阱
+罠→移動|Trap→Move|陷阱→移动
+罠→攻撃|Trap→Attack|陷阱→攻击
+罠→防御|Trap→Defense|陷阱→防御
+罠→魔法|Trap→Magic|陷阱→魔法
+交換|Exchange|交换

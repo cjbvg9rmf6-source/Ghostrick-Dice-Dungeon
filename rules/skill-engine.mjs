@@ -3,10 +3,11 @@ import {skillCatalog} from './skill-catalog.mjs';
 // Side numbers are local to the supplied board. ply is absolute (host/first side = even).
 // Only integer stat/status values are stored so board state can make a round trip.
 const hasSteinSquare=rules=>rules===undefined||rules>=78;
-const hasMummyRange=rules=>rules===undefined||[82,83,86,87].includes(rules);
-const hasFrostGuard=rules=>rules===undefined||[84,85,86,87].includes(rules);
+const hasMummyRange=rules=>rules===undefined||[82,83,86,87,88].includes(rules);
+const hasFrostGuard=rules=>rules===undefined||[84,85,86,87,88].includes(rules);
 function skillForRules(id,rules){
  let skill=skillCatalog[id]?.skill;
+ if(id===39&&(rules===undefined||rules===88))return {name:'クレスト交換',op:'crestExchange',desc:'同じ種類のクレスト2個を消費し、異なる種類のクレスト1個を得る',trigger:'action'};
  if(id===38&&hasFrostGuard(rules))return {name:'雪の城壁',op:'frostGuard',desc:'通常攻撃を受ける時、防御クレストを任意の数だけ消費し、1個につき10ダメージ軽減。0ダメージになる分まで使用可能',trigger:'defense'};
  if(rules!==undefined&&rules<80){
   if(id===50)skill={...skill,op:'randomItem',desc:skill.desc.replace('選んだ','ランダムな')};
@@ -70,7 +71,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   return x>=0&&x<W&&y>=0&&y<H?y*W+x:-1;
  }
  const capHp=u=>u.max??u.hp;
- const canOverheal=state.skillRules===undefined||[81,83,85,87].includes(state.skillRules);
+ const canOverheal=state.skillRules===undefined||[81,83,85,87,88].includes(state.skillRules);
  const heal=(u,n)=>{const prev=u.hp;u.hp=canOverheal?u.hp+n:Math.min(capHp(u),u.hp+n);if(u.hp>prev)mark(u,'heal');return u.hp-prev};
  const effectiveAttack=u=>Math.max(0,u.atk+(u.skillAtk??0)+((sk(u)?.op==='dance'||copied(u)?.op==='dance')&&!u.skillFrozen?units().filter(v=>v!==u&&v.hp>0&&Math.abs(u.pos%W-v.pos%W)+Math.abs(Math.floor(u.pos/W)-Math.floor(v.pos/W))<=(hasMummyRange(state.skillRules)?2:1)).length*10:0));
  const effectiveDefense=u=>Math.max(0,u.def+(u.skillDef??0)+(status(u,'frost')?10:0));
@@ -121,6 +122,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   const k=skillForRules(skillIdFor(m.id),state.skillRules);return k&&!['copy','copyFree'].includes(k.op)?k:null;
  }
  const cost=(u,k,isCopied)=>((isCopied&&u.skillCopy.free?0:k.cost)+(status(u,'surcharge')?1:0))*scale(u);
+ const exchangeCost=u=>(2+(status(u,'surcharge')?1:0))*scale(u);
  function nextFront(u){return straight(u,1)}
  function moveChoices(u){
   const all=[];
@@ -173,6 +175,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'ghoul':case 'yeti':return allies(u).map(v=>({uid:v.uid}));
    case 'damage5':return es.filter(v=>canDamage(u,v)).map(v=>({uid:v.uid}));
    case 'damage20':case 'damageArmy':return units().filter(v=>v.hp>0&&adjacent(u.pos,v.pos)&&canDamage(u,v)).map(v=>({uid:v.uid}));
+   case 'crestExchange':return kinds.filter(from=>(pool(u)[from]??0)>=exchangeCost(u)).flatMap(from=>kinds.filter(to=>to!==from).map(to=>({from,to})));
    case 'mirror':return u.skillMirror?[]:[{}];
    case 'fairy':return [...allies(u).filter(v=>(canOverheal||v.hp<capHp(v))&&(v===u||adjacent(u.pos,v.pos))).map(v=>({uid:v.uid,kind:'heal'})),...es.filter(v=>canDamage(u,v)).map(v=>({uid:v.uid,kind:'damage'}))];
    case 'sickle':return kinds.filter(k=>enemyPool(u)[k]>0).map(crest=>({crest}));
@@ -191,7 +194,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
  }
  function choices(u,isCopied=false){
   const k=isCopied?copied(u):sk(u);
-  if(!k||k.trigger!=='action'||!alive(u)||state.turn!==u.p||state.winner!=null||state.skillDefeatQueue?.length||silenced(u)||pool(u)[k.type]<cost(u,k,isCopied))return [];
+  if(!k||k.trigger!=='action'||!alive(u)||state.turn!==u.p||state.winner!=null||state.skillDefeatQueue?.length||silenced(u)||k.op!=='crestExchange'&&pool(u)[k.type]<cost(u,k,isCopied))return [];
   if((k.op==='charge'||k.op==='rush'&&!isLegacy)&&stopped(u))return [];
   if(isCopied?u.skillCopy.used:(state.skillUsed??[]).includes(u.uid))return [];
   return list(u,k);
@@ -202,13 +205,14 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   let selected=opts.find(q=>k.op==='roar'?Number.isInteger(choice.count)&&choice.count>=q.min&&choice.count<=q.max:Object.entries(q).every(([name,value])=>name==='path'||choice[name]===value));
   if(!selected)return false;
   const p=pool(u),e=target(selected.uid);
-  p[k.type]-=cost(u,k,isCopied);
+  if(k.op==='crestExchange')p[selected.from]-=exchangeCost(u);else p[k.type]-=cost(u,k,isCopied);
   if(isCopied)u.skillCopy.used=true;else (state.skillUsed??=[]).push(u.uid);
   batch=new Map();
   switch(k.op){
    case 'surcharge':flag(e,'surcharge',turnOnly(1),turnOnly(1));break;
    case 'ambush':gain(enemyPool(u),'move',-2);gain(p,'move',1);break;
    case 'frost':flag(u,'frost',turnOnly(2));break;
+   case 'crestExchange':p[selected.to]=(p[selected.to]??0)+1;break;
    case 'mirror':u.skillMirror=true;break;
    case 'root':flag(e,'root',turnOnly(3));break;
    case 'claw':u.skillAtk=(u.skillAtk??0)+5;break;
@@ -237,7 +241,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   }
   if(['surcharge','root','thread'].includes(k.op))mark(e,'debuff');
   if(['ghoul','yeti'].includes(k.op))mark(e,'buff');
-  if(['frost','mirror','claw','thread','copy','copyFree','rush'].includes(k.op)||k.op==='charge'&&alive(u))mark(u,'buff');
+  if(['crestExchange','frost','mirror','claw','thread','copy','copyFree','rush'].includes(k.op)||k.op==='charge'&&alive(u))mark(u,'buff');
   if(k.op==='horde')allies(u).filter(v=>v!==u).forEach(v=>mark(v,'buff'));
   if(['double','silence'].includes(k.op))units().filter(v=>v.p!==u.p&&v.hp>0).forEach(v=>mark(v,'debuff'));
   const applied=[...batch.values()];batch=null;

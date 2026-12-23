@@ -3,7 +3,7 @@ import {landed,putItem,grantCrest} from '../rules/item-transitions.mjs';
 import {withDieCopies} from '../rules/dice-copies.mjs';
 import {createSkillEngine} from '../rules/skill-engine.mjs';
 import {skillCatalog} from '../rules/skill-catalog.mjs';
-const skillVersion=x=>x===70||x===71||x===72||x===73||x===74||x===75||x===76||x===77||x===78||x===79||x===80||[81,82,83,84,85,86,87].includes(x)?x:null;
+const skillVersion=x=>x===70||x===71||x===72||x===73||x===74||x===75||x===76||x===77||x===78||x===79||x===80||[81,82,83,84,85,86,87,88].includes(x)?x:null;
 const skillState=s=>skillVersion(s?.skillRules)!==null;
 const itemWeights77=[[26,12],[27,22],[28,15],[29,9],[30,16],[31,16],[33,3],[34,1],[35,2],[69,4]];
 function random77(rng=Math.random){let r=rng()*100;for(const [id,w] of itemWeights77){if(r<w)return id;r-=w}return 35}
@@ -112,7 +112,7 @@ function cleanState(s,roster,seat,old,mid=false){
  if(s.rules&&(s.rules.doubleDice!==rules.doubleDice||s.rules.tripleCrest!==rules.tripleCrest||(s.rules.openingRolls??1)!==(rules.openingRolls??1)||(s.rules.deploymentCap??10)!==limit||(s.rules.level4Cap??null)!==(rules.level4Cap??null)))return null;
  const items=authoritative?Array(N).fill(null):s.items??Array(N).fill(null);if(!Array.isArray(items)||items.length!==N||!items.every((id,i)=>id===null||(Number.isInteger(id)&&roster[id]?.kind==='item'&&s.board[i]>=0&&i!==6&&i!==240)))return null;
  const units=[],uids=new Set(),positions=new Set();
- for(const u of s.units){const d=roster[u?.id];if(!d||d.kind==='retired'||d.kind==='item'||!num(u.uid,1,s.seq)||uids.has(u.uid)||!num(u.p,0,1)||!num(u.pos,0,N-1)||positions.has(u.pos)||s.board[u.pos]===-1||!(skillState(old)?Number.isFinite(u.hp)&&u.hp>0&&([81,83,85,87].includes(old.skillRules)?Number.isSafeInteger(u.hp*2):u.hp<=d.hp&&Number.isInteger(u.hp*2)):num(u.hp,1,d.hp)))return null;uids.add(u.uid);positions.add(u.pos);if(u.atk!==undefined&&(!num(u.atk,d.atk,d.atk+400)||(u.atk-d.atk)%20!==0))return null;units.push({...d,atk:u.atk??d.atk,uid:u.uid,p:u.p,pos:u.pos,hp:u.hp,max:d.hp,facing:['front','right','left','back'].includes(u.facing)?u.facing:u.p===0?'back':'front'})}
+ for(const u of s.units){const d=roster[u?.id];if(!d||d.kind==='retired'||d.kind==='item'||!num(u.uid,1,s.seq)||uids.has(u.uid)||!num(u.p,0,1)||!num(u.pos,0,N-1)||positions.has(u.pos)||s.board[u.pos]===-1||!(skillState(old)?Number.isFinite(u.hp)&&u.hp>0&&([81,83,85,87,88].includes(old.skillRules)?Number.isSafeInteger(u.hp*2):u.hp<=d.hp&&Number.isInteger(u.hp*2)):num(u.hp,1,d.hp)))return null;uids.add(u.uid);positions.add(u.pos);if(u.atk!==undefined&&(!num(u.atk,d.atk,d.atk+400)||(u.atk-d.atk)%20!==0))return null;units.push({...d,atk:u.atk??d.atk,uid:u.uid,p:u.p,pos:u.pos,hp:u.hp,max:d.hp,facing:['front','right','left','back'].includes(u.facing)?u.facing:u.p===0?'back':'front'})}
  const grave=[];if(!Array.isArray(s.grave??[])||(s.grave??[]).length>totalLimit)return null;
  for(const u of s.grave??[]){const d=roster[u?.id];if(!d||['retired','item'].includes(d.kind)||!num(u.uid,1,s.seq)||uids.has(u.uid)||!num(u.p,0,1))return null;uids.add(u.uid);grave.push({id:u.id,uid:u.uid,p:u.p})}
  // Optional, cosmetic-only replay data. Drop malformed events rather than rejecting a legal turn.
@@ -136,7 +136,7 @@ function cleanState(s,roster,seat,old,mid=false){
  const hits=fx.filter(e=>e.kind==='hit').map(e=>e.uid);
  if(new Set(hits).size!==hits.length||hits.some(uid=>prior.includes(uid)))return null;
  const attacked=[...new Set([...submitted,...hits.filter(uid=>units.some(u=>u.uid===uid&&u.p===seat))])];
- const isActionSkill=id=>{const base=roster[id]?.rewardBaseId??id;return base===38?![84,85,86,87].includes(old.skillRules):(base===66&&old.skillRules<80)||skillCatalog[base]?.skill.trigger==='action';};
+ const isActionSkill=id=>{const base=roster[id]?.rewardBaseId??id;return base===38?![84,85,86,87,88].includes(old.skillRules):(base===66&&old.skillRules<80)||skillCatalog[base]?.skill.trigger==='action';};
  const skillIds=new Set([39,41,55,57,37,43,44,45,40,46,58]),priorSkills=old.skillUsed??[],skillUsed=skillState(old)?priorSkills:s.skillUsed??priorSkills;
  if(!Array.isArray(skillUsed)||skillUsed.length>15||new Set(skillUsed).size!==skillUsed.length||!skillUsed.every(uid=>[...units,...grave].some(u=>u.uid===uid&&u.p===seat&&(skillState(old)?isActionSkill(u.id):skillIds.has(u.id))))||!priorSkills.every(uid=>skillUsed.includes(uid)))return null;
  const next=copyOnlineSkillState({board:s.board,items,grave,players,units,skillUsed:mid?skillUsed:[],turn:s.turn,winner:s.winner,seq:s.seq,round:s.round,rules,fx,attacked:mid?attacked:[],...(mid?{turnStartSummons}: {})},old);
@@ -246,7 +246,7 @@ export async function handleRoom(request,env,roster){
    }else next.pendingAttack={attacker:u.uid,defender:e.uid,p:seat};
   }else{
    const pending=state.pendingAttack,hasCount=Object.hasOwn(input,'crestCount'),selection=hasCount?input.crestCount:input.use;
-   if(!pending||pending.p===seat||state.turn!==pending.p||hasCount&&(Object.hasOwn(input,'use')||![84,85,86,87].includes(state.skillRules)||!Number.isInteger(selection))||!hasCount&&typeof selection!=='boolean')return err('防御を選択できません',409);
+   if(!pending||pending.p===seat||state.turn!==pending.p||hasCount&&(Object.hasOwn(input,'use')||![84,85,86,87,88].includes(state.skillRules)||!Number.isInteger(selection))||!hasCount&&typeof selection!=='boolean')return err('防御を選択できません',409);
    next=state;
    const u=next.units.find(u=>u.uid===pending.attacker&&u.p===pending.p),e=next.units.find(u=>u.uid===pending.defender&&u.p===seat);
    if(skillState(next)){if(!u||!e||!onlineHit(next,roster,u,e,selection))return err('攻撃状態が不正です');}else{

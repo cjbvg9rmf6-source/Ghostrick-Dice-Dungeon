@@ -15,6 +15,15 @@ function cpuMirrorUseful(caster){
  });
 }
 function rankSkillChoice(u,k,opts){
+ if(k.op==='crestExchange'){
+  const p=S.players[u.p].crest,allies=S.units.filter(v=>v.p===u.p&&v.hp>0),ready=allies.some(v=>targets(v).length>0&&!S.attacked.includes(v.uid)),need=ready?'attack':'move';
+  const wanted=p[need]===0?need:p.attack===0?'attack':p.def===0?'def':null;
+  if(!wanted)return null;
+  const price=(2+((u.skillStatus?.surcharge??-1)>=absoluteSkillPly()&&(u.skillStatusSince?.surcharge??0)<=absoluteSkillPly()?1:0))*skillEngine().scale(u);
+  const reserve={move:3,attack:2,def:1,magic:2,trap:2};
+  const chosen=opts.filter(o=>o.to===wanted&&p[o.from]-price>=reserve[o.from]).sort((a,b)=>(p[b.from]-reserve[b.from])-(p[a.from]-reserve[a.from]))[0];
+  return chosen??null;
+ }
  if(k.op==='mirror')return cpuMirrorUseful(u)?opts[0]:null;
  const engine=skillEngine();
  if(k.op==='roar')return {count:Math.min(opts[0].max,Math.max(1,Math.ceil(Math.max(0,...S.units.filter(v=>v.p!==u.p&&Math.abs(v.pos%W-u.pos%W)<=4&&Math.abs(Math.floor(v.pos/W)-Math.floor(u.pos/W))<=4).map(v=>v.hp))/2)))};
@@ -26,7 +35,7 @@ function rankSkillChoice(u,k,opts){
   if(k.op==='chosenItem')return o.id===26?5:o.id===27?4:1;
   if(k.op==='copy'||k.op==='copyFree')return ({damageArmy:8,silence:7,double:6,damage20:5,thread:4,gain:3})[currentSkill(o.id)?.op]??0;
   if(!t)return 0;
-  if(o.kind==='heal')return S.skillRules===undefined||[81,83,85,87].includes(S.skillRules)?10+Math.min(10,Math.max(0,t.max-t.hp)):Math.min(10,t.max-t.hp);
+  if(o.kind==='heal')return S.skillRules===undefined||[81,83,85,87,88].includes(S.skillRules)?10+Math.min(10,Math.max(0,t.max-t.hp)):Math.min(10,t.max-t.hp);
   if(o.kind==='damage'||k.op.startsWith('damage'))return t.p===u.p?-100:t.hp<=10?20:12;
   if(k.op==='root'||k.op==='surcharge')return engine.effectiveAttack(t)+Math.max(0,12-dist(t.pos,masters[u.p]));
   if(k.op==='ghoul'||k.op==='yeti')return t.hp+engine.effectiveAttack(t)-dist(t.pos,masters[1-u.p]);
@@ -69,6 +78,7 @@ function skillOptionLabel(o){
  const t=S.units.find(v=>v.uid===o.uid);
  if(t)return t.name;
  if(o.id!==undefined){const d=roster[o.id];return d.name+(d.kind==='item'?'':'：'+displaySkillName(currentSkill(o.id)))}
+ if(o.from&&o.to)return names[o.from]+'→'+names[o.to];
  if(o.crest)return names[o.crest];
  if(o.pos!==undefined){const q=xy(o.pos);return q.map(i=>i+1).join(', ') +(o.hit!=null?'・敵に命中':'')}
  return '発動する';
@@ -107,6 +117,7 @@ function showSkillOptions(u,isCopied=false){
  const engine=skillEngine(),opts=engine.choices(u,isCopied),k=isCopied?engine.copied(u):currentSkill(u.id);
  if(!opts.length)return;
  clearSkillPickReceipt();
+ $('skillChoiceBox').classList.toggle('crest-exchange',k.op==='crestExchange');
  const boardItem=['randomItem','chosenItem'].includes(k.op)&&opts[0].pos!==undefined;
  if(boardItem&&k.op==='randomItem'){beginSkillItemTap(u,isCopied);return}
  if(opts.length===1&&JSON.stringify(opts[0])==='{}'&&k.op!=='area'){humanSkillCommit(u,opts[0],isCopied);return}
@@ -127,6 +138,7 @@ function showSkillOptions(u,isCopied=false){
  $('skillChoiceConfirm').textContent=boardItem?'設置マスを選ぶ':'発動';
  $('skillPlaceHint').hidden=true;
  const select=$('skillChoiceList');
+ if(k.op==='crestExchange')select.setAttribute('aria-label','クレスト交換');else select.removeAttribute('aria-label');
  select.innerHTML=k.op==='roar'?'':displayOpts.map((o,i)=>'<option value="'+i+'">'+skillOptionLabel(o)+'</option>').join('');
  select.hidden=k.op==='roar';
  const number=$('skillTrapAmount');number.hidden=k.op!=='roar';
@@ -192,7 +204,7 @@ function handleSkillBoardTarget(i){
  }
  return true;
 }
-function closeSkillOptions(){pendingSkillChoice=null;$('skillChoiceBox').hidden=true}
+function closeSkillOptions(){pendingSkillChoice=null;$('skillChoiceBox').hidden=true;$('skillChoiceBox').classList.remove('crest-exchange')}
 $('skillChoiceCancel').onclick=()=>{const redraw=pendingSkillChoice?.boardTap||pendingSkillChoice?.boardTarget||pendingSkillChoice?.fixedArea;closeSkillOptions();if(redraw)render()};
 $('skillChoiceConfirm').onclick=()=>{
  const chosen=pendingSkillChoice;if(!chosen)return;
@@ -213,7 +225,7 @@ function renderSkillButtons(sel,a){
  const copied=sel?.p===0?skillEngine().copied(sel):null;
  const btn=$('unitSkill'),cpy=$('unitCopiedSkill'),targeting=(pendingSkillChoice?.boardTap||pendingSkillChoice?.boardTarget||pendingSkillChoice?.fixedArea)&&pendingSkillChoice.uid===sel?.uid;
  btn.hidden=!a||k?.trigger!=='action';btn.disabled=targeting||onlineSkillSending||btn.hidden||!canUseSkill(sel)||defenseBlocked()||fxBusy();
- btn.textContent=k?.trigger==='action'?displaySkillName(k)+'（'+names[k.type]+k.cost+'）':'固有効果';
+ btn.textContent=k?.trigger==='action'?(k.op==='crestExchange'?'交換':displaySkillName(k)+'（'+names[k.type]+k.cost+'）'):'固有効果';
  const mine=sel?.p===0?skillEngine().itemLockPos(sel):-1;
  const lock=$('skillItemLock');lock.hidden=mine<0||!a;
  cpy.hidden=!a||copied?.trigger!=='action';cpy.disabled=targeting||onlineSkillSending||cpy.hidden||!canUseSkill(sel,true)||defenseBlocked()||fxBusy();
@@ -229,7 +241,7 @@ function renderSkillButtons(sel,a){
 }
 const effectText=d=>{
  const k=currentSkill(d.id);if(!k)return d.effect;
- const cost=k.type?names[k.type]+k.cost:'';
+ const cost=k.op==='crestExchange'?'同種2個':k.type?names[k.type]+k.cost:'';
  const phase=k.trigger==='passive'?'永続':k.trigger==='defeat'?'撃破された時':k.trigger==='defense'?'通常攻撃を受ける時':'行動中';
  return [d.effect,phase+'：'+displaySkillName(k)+(cost?'［'+cost+'］':'')+'（'+k.desc+'）',k.ongoing?'永続：'+k.ongoing.desc:'',d.kind==='rare'?'特殊マス：ランダムアイテム':''].filter(Boolean).join(' ／ ');
 };
