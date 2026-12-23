@@ -945,7 +945,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <path d="M106 288H326L360 301 394 288H614" stroke="url(#gddGold)" stroke-width="2"/>
 <path d="M360 287 367 294 360 301 353 294Z" fill="#f1d490"/>
 <g fill="#9d7bc4"><path d="M89 286 95 288 89 290 83 288Z"/><path d="M631 286 637 288 631 290 625 288Z"/></g>
-</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT">v120 · WATCHFIT</span></p></div>
+</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY">v122 · DECKREADY</span></p></div>
 <div id="starterScreen" class="menu-card starter-packs" hidden>
  <div class="menu-nav"><button id="starterBack" type="button">戻る</button><span>WELCOME PACKS</span></div>
  <h2 id="starterTitle" tabindex="-1">初回特典：15パック</h2>
@@ -977,7 +977,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <dialog id="deckCharacterPicker" class="fit-options-dialog" aria-labelledby="deckCharacterTitle">
 <div class="phase-title"><h2 id="deckCharacterTitle" tabindex="-1"></h2><button id="deckCharacterCancel" type="button">閉じる</button></div>
 <div class="deck-choice-context"><p id="deckCharacterContext"></p><button id="deckCharacterDetails" type="button" hidden>現在のダイス</button><button id="deckCharacterBack" type="button" hidden>キャラ一覧へ</button></div>
-<nav id="deckCharacterRarity" aria-label="レア度"><button type="button" data-deck-rarity="all" aria-pressed="true">全て</button><button type="button" data-deck-rarity="normal" aria-pressed="false">白</button><button type="button" data-deck-rarity="black" aria-pressed="false">黒</button><button type="button" data-deck-rarity="rare" aria-pressed="false">レアブラック</button></nav><p id="deckCharacterEmpty" hidden></p><div id="deckCharacterChoices"></div>
+<nav id="deckCharacterRarity" aria-label="レア度"><button type="button" data-deck-rarity="all" aria-pressed="true">全て</button><button type="button" data-deck-rarity="normal" aria-pressed="false">白</button><button type="button" data-deck-rarity="black" aria-pressed="false">黒</button><button type="button" data-deck-rarity="rare" aria-pressed="false">レアブラック</button></nav><nav id="deckCharacterLevel" aria-label="レベル"><button type="button" data-deck-level="all" aria-pressed="true">全Lv</button><button type="button" data-deck-level="1" aria-pressed="false">Lv1</button><button type="button" data-deck-level="2" aria-pressed="false">Lv2</button><button type="button" data-deck-level="3" aria-pressed="false">Lv3</button><button type="button" data-deck-level="4" aria-pressed="false">Lv4</button></nav><p id="deckCharacterEmpty" hidden></p><div id="deckCharacterChoices"></div>
 <nav id="deckCharacterPages" aria-label="ページ切替"><button id="deckCharacterPrev" type="button">前へ</button><output id="deckCharacterPage"></output><button id="deckCharacterNext" type="button">次へ</button></nav>
 </dialog>
 <dialog id="deckSlotInfo" class="fit-options-dialog">
@@ -986,7 +986,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 </dialog><div class="deck-footer"><button id="deckAdd" type="button">ダイスを追加</button><p id="deckHint"></p><button id="deckNext" class="primary">デッキ決定</button></div></div>
 <div id="difficultyScreen" class="menu-card" hidden><div class="menu-nav"><button id="difficultyBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">CPU LEVEL</div><h2>CPUの強さ</h2><div class="watch-team"><div><label for="cpuDeck">相手のデッキタイプ</label><select id="cpuDeck"></select></div></div><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="offlineDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="offlineOpeningRolls"><span>先攻の初手</span><select id="offlineOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="offlineTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="offlineDeployCap">展開上限<select id="offlineDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><button class="menu-choice" data-level="easy"><b>初級</b><small>ゆっくり攻める。召喚と進行の練習向け。</small></button><button class="menu-choice" data-level="normal"><b>中級</b><small>進軍と防衛を判断し、敵の侵入を阻止する。</small></button><button class="menu-choice" data-level="hard"><b>上級</b><small>より遠くの脅威を察知し、先回りしてコアを守る。</small></button><p>難易度によるLP・ダイス出目の補正はありません。</p></div>
 <div id="roomScreen" class="menu-card" hidden><div class="menu-nav"><button id="roomBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">ONLINE ROOM</div><h2>オンライン対戦</h2><div id="roomEntry"><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="roomDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="roomOpeningRolls"><span>先攻の初手</span><select id="roomOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="roomTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="roomDeployCap">展開上限<select id="roomDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><p id="roomLevel4Summary" class="muted"></p><p class="muted">ルーム参加時は作成者の設定が適用されます。</p><button id="createRoom" class="primary menu-primary">ルームを作成</button><p>または相手のルームコードを入力</p><input id="joinCode" class="room-input" maxlength="8" placeholder="コード" autocomplete="off" aria-label="ルームコード"><button id="joinRoom" class="menu-primary">ルームに参加</button></div><div id="roomWaiting" hidden><p>相手が参加するまでお待ちください。</p><div id="roomCode" class="room-code"></div><button id="copyRoom" class="secondary">コードをコピー</button></div><p id="roomStatus" class="setup-error" role="status"></p><p class="muted">同じゲームにアクセスできる相手とのフレンド対戦。</p></div>
-</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT">v120 · WATCHFIT</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
+</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY">v122 · DECKREADY</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
 <main class="layout" id="gameScreen">
 <div class="boardwrap">
 <div class="board-head"><div class="score cpu"><div class="score-meta"><b id="opponentName">CPU</b><span class="deck-remain" title="残りダイス数 / 総ダイス数"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.3" y="1.3" width="13.4" height="13.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor"><circle cx="4.7" cy="4.7" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.3" cy="11.3" r="1.2"/></g></svg><span id="deckRemain1" aria-label="残りダイス数"></span></span><small id="cpuCount"></small></div><span class="hearts" id="hp1"></span></div><div class="status" id="status" role="status" aria-live="polite"></div></div>
@@ -3620,7 +3620,8 @@ function renderSavedDeck(){
   const d=roster[deck[i]],n=String(i+1).padStart(2,'0');
   if(!d)return '<li class="deck-slot-empty"><button type="button" data-slot="'+i+'"><span class="deck-slot-index">'+n+'</span><span class="deck-slot-plus">＋</span><span class="deck-slot-name">空き枠</span></button></li>';
   const art=d.kind==='item'?'◆':directionalModelArt({...d,facing:'front'})||'◈';
-  return '<li data-kind="'+d.kind+'"><button type="button" data-slot="'+i+'" aria-haspopup="dialog"><span class="deck-slot-index">'+n+'</span><span class="deck-slot-icon" aria-hidden="true">'+art+'</span><span class="deck-slot-name">'+d.name+'</span>'+faceStrip(d.id)+'</button></li>';
+  const missing=!isPresetDeck()&&!owned(d.id);
+  return '<li '+(missing?'data-unowned="true" ':'')+'data-kind="'+d.kind+'"><button type="button" data-slot="'+i+'" aria-haspopup="dialog"><span class="deck-slot-index">'+n+'</span><span class="deck-slot-icon" aria-hidden="true">'+art+'</span><span class="deck-slot-name">'+(missing?'<strong class="deck-unowned-label">未所持</strong> ':'')+d.name+'</span>'+faceStrip(d.id)+'</button></li>';
  }).join('');
  $('deckAdd').hidden=deck.length>=15;
 }
@@ -3632,7 +3633,7 @@ function openDeckPicker(i=-1){
  $('deckInventoryTitle').textContent=deckPickSlot>=0?'入れ替えるダイス':'所持ダイス';
  $('deckInventory').showModal();
 }
-let deckCharacterSlot=-1,deckCharacterView=null,deckCharacterPage=0,deckCharacterRarity="all";
+let deckCharacterSlot=-1,deckCharacterView=null,deckCharacterPage=0,deckCharacterRarity="all",deckCharacterLevel="all";
 const deckCharacterText=()=>{
  const lang=document.documentElement?.lang||'ja';
  return lang.startsWith('zh')?['选择角色','选择骰子','替换','添加','当前骰子','返回角色','关闭','上一页','下一页','没有可用骰子','持有','无法选择','物品骰子']:lang.startsWith('en')?['Choose character','Choose die','Replace','Add','Current die','Characters','Close','Previous','Next','No eligible dice','Owned','Unavailable','Item dice']:['キャラクターを選ぶ','ダイスを選ぶ','入れ替え','追加','現在のダイス','キャラ一覧へ','閉じる','前へ','次へ','選べるダイスがありません','所持','選択不可','アイテムダイス'];
@@ -3640,7 +3641,7 @@ const deckCharacterText=()=>{
 const deckCharacterKey=d=>d.kind==='item'?'items':String(d.baseId??d.id);
 const deckCharacterOther=()=>deck.filter((_,i)=>i!==deckCharacterSlot);
 const deckCharacterAvailable=g=>g.addId!==undefined&&mayAddDeckDie(g.d,deckCharacterOther());
-const deckCharacterRarityMatch=g=>deckCharacterRarity==="all"||g.d.kind===deckCharacterRarity;
+const deckCharacterFilterMatch=g=>(deckCharacterRarity==="all"||g.d.kind===deckCharacterRarity)&&(deckCharacterLevel==="all"||g.d.lv===Number(deckCharacterLevel));
 function deckCharacterGroups(){
  const map=new Map();
  for(const g of deckEditorGroups()){
@@ -3664,6 +3665,8 @@ function renderDeckCharacterPicker(){
  const rankLabels=lang.startsWith('zh')?['全部','白','黑','稀有黑']:lang.startsWith('en')?['All','White','Black','Rare Black']:['全て','白','黒','レアブラック'];
  rarity.hidden=isDice;rarity.setAttribute('aria-label',lang.startsWith('zh')?'稀有度':lang.startsWith('en')?'Rarity':'レア度');
  [...rarity.querySelectorAll('[data-deck-rarity]')].forEach((b,i)=>{b.textContent=rankLabels[i];b.setAttribute('aria-pressed',String(b.dataset.deckRarity===deckCharacterRarity))});
+ const level=$('deckCharacterLevel');level.hidden=isDice;level.setAttribute('aria-label',lang.startsWith('zh')?'等级':lang.startsWith('en')?'Level':'レベル');
+ [...level.querySelectorAll('[data-deck-level]')].forEach((b,i)=>{b.textContent=i?'Lv'+i:lang.startsWith('zh')?'全部等级':lang.startsWith('en')?'All levels':'全Lv';b.setAttribute('aria-pressed',String(b.dataset.deckLevel===deckCharacterLevel))});
  const heading=isDice?(deckCharacterView==='items'?t[12]:roster[Number(deckCharacterView)].name)+' · '+t[1]:t[0];
  title.textContent=heading;
  $('deckCharacterContext').textContent=current?t[2]+' #'+String(deckCharacterSlot+1).padStart(2,'0')+' · '+current.name+' · '+typeLabel(current):t[3]+' #'+String(deck.length+1).padStart(2,'0');
@@ -3674,13 +3677,13 @@ function renderDeckCharacterPicker(){
  grid.classList.toggle('deck-character-icons',!isDice);
  let entries;
  if(!isDice){
-  entries=[...groups].map(([k,rows])=>[k,rows.filter(deckCharacterRarityMatch)]).filter(([k,rows])=>deckCharacterRarity==="all"?rows.some(deckCharacterAvailable):rows.length>0).sort(([a],[b])=>a==='items'?1:b==='items'?-1:roster[Number(a)].lv-roster[Number(b)].lv||Number(a)-Number(b)).map(([k,rows])=>{
+  entries=[...groups].map(([k,rows])=>[k,rows.filter(deckCharacterFilterMatch)]).filter(([k,rows])=>deckCharacterRarity==="all"&&deckCharacterLevel==="all"?rows.some(deckCharacterAvailable):rows.length>0).sort(([a],[b])=>a==='items'?1:b==='items'?-1:roster[Number(a)].lv-roster[Number(b)].lv||Number(a)-Number(b)).map(([k,rows])=>{
    const name=k==='items'?t[12]:roster[Number(k)].name;
    return '<button type="button" class="deck-character-card" data-deck-character="'+k+'"><span class="deck-character-face">'+deckCharacterPortrait(k)+'</span><b>'+name+'</b><small>'+t[10]+' '+rows.reduce((sum,g)=>sum+g.qty,0)+'</small></button>';
   });
  }else{
   const order={normal:0,black:1,rare:2,item:3};
-  entries=(groups.get(deckCharacterView)||[]).filter(deckCharacterRarityMatch).sort((a,b)=>order[a.d.kind]-order[b.d.kind]||a.d.id-b.d.id).map(g=>{
+  entries=(groups.get(deckCharacterView)||[]).filter(deckCharacterFilterMatch).sort((a,b)=>order[a.d.kind]-order[b.d.kind]||a.d.id-b.d.id).map(g=>{
    const d=g.d,ok=deckCharacterAvailable(g);
    return '<button type="button" class="deck-character-die" data-deck-choice="'+d.id+'" data-kind="'+d.kind+'"'+(ok?'':' disabled')+'><b>'+typeLabel(d)+(d.kind==='item'?' · '+d.name:'')+'</b><small>Lv'+d.lv+(d.kind==='item'?'':'　HP '+d.hp+' / ATK '+d.atk+' / DEF '+d.def)+'</small>'+faceStrip(d.id)+'<small>'+t[10]+' '+g.qty+(ok?'':' · '+t[11])+'</small></button>';
   });
@@ -3688,7 +3691,7 @@ function renderDeckCharacterPicker(){
  const empty=$('deckCharacterEmpty');empty.hidden=entries.length>0;empty.textContent=t[9];
  if(!dialog.open)return;
  const width=grid.clientWidth,available=grid.clientHeight;
- const cols=Math.max(1,Math.floor((width+6)/(isDice?164:99)));
+ const cols=Math.max(1,Math.floor((width+6)/(isDice?164:window.innerHeight<=300?123:99)));
  const rows=Math.max(1,Math.floor((available+6)/(isDice?100:(window.innerHeight<=360?77:100))));
  const pageSize=cols*rows,maxPage=Math.max(0,Math.ceil(entries.length/pageSize)-1);
  deckCharacterPage=Math.min(maxPage,Math.max(0,deckCharacterPage));
@@ -3702,7 +3705,7 @@ function openDeckCharacterPicker(i=-1){
  if(typeof dialog.showModal!=='function')return;
  deckCharacterSlot=i>=0&&i<deck.length?i:-1;
  if(deck.length>=15&&deckCharacterSlot<0)return;
- deckCharacterView=null;deckCharacterPage=0;deckCharacterRarity="all";
+ deckCharacterView=null;deckCharacterPage=0;deckCharacterRarity="all";deckCharacterLevel="all";
  if(!dialog.open)dialog.showModal();
  renderDeckCharacterPicker();$('deckCharacterTitle').focus({preventScroll:true});
 }
@@ -3720,6 +3723,7 @@ $('deckCharacterChoices').onclick=e=>{
  $('deckRows').querySelector?.('[data-slot="'+target+'"]')?.focus({preventScroll:true});
 };
 $('deckCharacterRarity').onclick=e=>{const b=e.target.closest('[data-deck-rarity]');if(!b)return;deckCharacterRarity=b.dataset.deckRarity;deckCharacterPage=0;renderDeckCharacterPicker()};
+$('deckCharacterLevel').onclick=e=>{const b=e.target.closest('[data-deck-level]');if(!b)return;deckCharacterLevel=b.dataset.deckLevel;deckCharacterPage=0;renderDeckCharacterPicker()};
 $('deckCharacterCancel').onclick=()=>$('deckCharacterPicker').close();
 $('deckCharacterBack').onclick=()=>{deckCharacterView=null;deckCharacterPage=0;renderDeckCharacterPicker();$('deckCharacterTitle').focus({preventScroll:true})};
 $('deckCharacterDetails').onclick=()=>{const slot=deckCharacterSlot;$('deckCharacterPicker').close();inspectDeckSlot(slot)};
@@ -3748,13 +3752,22 @@ $('deckSlotRemove').onclick=()=>{
  $('deckRows').querySelector?.('[data-slot="'+deckInspectSlot+'"]')?.focus({preventScroll:true});
 };
 $('deckSlotReplace').onclick=()=>{$('deckSlotInfo').close();openDeckCharacterPicker(deckInspectSlot)};
+function deckUnavailableReason(){
+ const cap=deckLevel4Cap();
+ if(campaignChoice!==null&&deck.includes(32))return ['大会ではグラビティウェーブを外してください。','大会禁止ダイス'];
+ if(!withinLevel4Cap(deck,cap))return ['レベル4を3個以下にしてください。','Lv4上限'];
+ if(rareCount(deck)>RARE_DECK_LIMIT)return ['レアブラックを2個以下にしてください。','レア上限'];
+ if(deck.length===15&&!validDeckComposition(deck))return ['ダイスの重複・無効な編成を確認してください。','編成を確認'];
+ if(!isPresetDeck()&&deck.some(id=>!owned(id)))return ['未所持のダイスを交換してください。','未所持あり'];
+ return null;
+}
 function renderDeck(){
  renderSavedDeck();
  $('presets').innerHTML=loanPresets().map((v,i)=>'<button data-preset="'+i+'" class="'+(activePreset===i?'on':'')+'"><b>'+v.name+'</b><small>'+v.desc+'</small></button>').join('');
  const available=deckEditorGroups().filter(g=>(g.qty||g.equipped.length)&&(deckPickSlot<0||g.addId!==undefined&&mayAddDeckDie(g.d,deck.filter((_,i)=>i!==deckPickSlot))));
  $('deckInventoryEmpty').hidden=deckPickSlot<0||available.length>0;
  $('deckGrid').innerHTML=available.sort((a,b)=>isPresetDeck()?Number(!!b.equipped.length)-Number(!!a.equipped.length):0).map(deckGroupCard).join('');
- $('deckCount').textContent='編成 '+deck.length+' / 15';$('rareDeckCount').textContent='レアブラック '+rareCount(deck)+' / '+RARE_DECK_LIMIT;$('deckNext').disabled=!deckReady();const cap=deckLevel4Cap(),levels=level4Count(deck);$('level4DeckCount').textContent=cap?'Lv4 '+levels+' / '+cap:'Lv4 '+levels+'（制限なし）';$('level4DeckCount').classList.toggle('over',!withinLevel4Cap(deck,cap));$('deckHint').textContent=campaignChoice!==null&&deck.includes(32)?'大会ではグラビティウェーブを外してください。':!withinLevel4Cap(deck,cap)?'レベル4を3個以下にしてください。':deck.length===15?(isPresetDeck()?'対戦開始時、1個がランダムなレアブラックと入れ替わります。':'編成完了'):deck.length<15?'あと '+(15-deck.length)+' 個選択':'15個まで選択できます';
+ $('deckCount').textContent='編成 '+deck.length+' / 15';$('rareDeckCount').textContent='レアブラック '+rareCount(deck)+' / '+RARE_DECK_LIMIT;$('deckNext').disabled=!deckReady();const cap=deckLevel4Cap(),levels=level4Count(deck);$('level4DeckCount').textContent=cap?'Lv4 '+levels+' / '+cap:'Lv4 '+levels+'（制限なし）';$('level4DeckCount').classList.toggle('over',!withinLevel4Cap(deck,cap));$('deckHint').textContent=(deckUnavailableReason()||[])[0]|| (deck.length===15?(isPresetDeck()?'対戦開始時、1個がランダムなレアブラックと入れ替わります。':'編成完了'):deck.length<15?'あと '+(15-deck.length)+' 個選択':'15個まで選択できます');const reason=deckUnavailableReason();$('deckNext').textContent=reason?reason[1]:'デッキ決定';$('deckNext').title=reason?reason[0]:'';
 }
 $('deckLevel4Cap').onchange=()=>{saveDeckLibrary();renderDeck()};
 function restoreCampaignDeck(){
@@ -4016,7 +4029,7 @@ window.GDDRewardPack=(()=>{let active=false;const cutinArtMap=/* GDD_CUTIN_ART_S
    '作成ルーム：レベル4は各3個まで':['Host rule: Up to 3 Level 4 dice per deck','房主规则：每副卡组最多3枚等级4骰子'],
    '作成ルーム：レベル4の制限なし':['Host rule: No Level 4 limit','房主规则：等级4不限'],
    '作成者のルールではレベル4は各3個までです。':['The host allows up to 3 Level 4 dice per deck.','房主规则：每副卡组最多3枚等级4骰子。'],
-   '現在の編成を確認してください。':['Check your current deck.','请检查当前编成。'],
+   '現在の編成を確認してください。':['Check your current deck.','请检查当前编成。'],'未所持':['Unowned','未持有'],'未所持あり':['Unowned dice','有未持有骰子'],'未所持のダイスを交換してください。':['Replace unowned dice.','请替换未持有的骰子。'],'Lv4上限':['Lv4 limit','等级4上限'],'レア上限':['Rare limit','稀有上限'],'大会禁止ダイス':['Forbidden die','赛事禁用骰子'],'編成を確認':['Check deck','检查编成'],'レアブラックを2個以下にしてください。':['Use at most 2 rare black dice.','稀有黑骰子最多2枚。'],'ダイスの重複・無効な編成を確認してください。':['Check duplicate or invalid dice.','请检查重复或无效骰子。'],
    'HOW TO PLAY':['How to Play','玩法说明'],'GAME MODE':['Game Mode','游戏模式'],
    'COLLECTION':['Collection','收藏'],'CPU LEVEL':['CPU Difficulty','电脑难度'],
    'ONLINE ROOM':['Online Room','在线房间'],'SPECTATOR MODE':['Spectator Mode','观战模式'],
@@ -4326,6 +4339,7 @@ body{height:100svh}
 .deck-slot-index{font-size:10px;color:#a7bad1;font-variant-numeric:tabular-nums}
 .deck-slot-icon,.deck-slot-plus{display:grid;place-items:center;min-width:0;height:100%;overflow:hidden}
 #deckRows .deck-slot-icon .model-art{width:24px;height:min(24px,100%);margin:0;align-self:center}
+#deckRows>li[data-unowned=true]>button{border-color:#e17a88;background:#392534}.deck-unowned-label{color:#ffb6c0;font-size:0.85em;margin-inline-end:2px}
 .deck-slot-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:13px}
 #deckRows .face-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:0}
 #deckRows .die-face{height:19px;width:19px;padding:0;margin:0;font-size:12px;border-radius:3px}
@@ -4396,13 +4410,16 @@ body{height:100svh}
 #deckCharacterPages button:first-child{justify-self:end}#deckCharacterPages button:last-child{justify-self:start}
 #deckCharacterPages output{font-size:14px;font-variant-numeric:tabular-nums}
 #deckCharacterEmpty{margin:0;font-size:15px}
+#deckCharacterLevel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:none}#deckCharacterLevel button{font-size:13px;padding:3px 4px;min-width:0;min-height:31px}#deckCharacterLevel button[aria-pressed="true"]{border-color:#f1cc78;background:#5a4430;color:#fff5dc;box-shadow:inset 0 0 0 1px #eac46e}
 #deckCharacterPicker *{-webkit-tap-highlight-color:transparent}
+@media(max-height:300px){#deckCharacterPicker[open]{gap:3px;padding:6px}#deckCharacterPicker button{min-height:28px}#deckCharacterPicker .phase-title h2{font-size:16px}#deckCharacterPicker .deck-choice-context{min-height:25px}#deckCharacterRarity button,#deckCharacterLevel button{min-height:25px;padding:2px 3px}#deckCharacterPages button{min-height:28px}}
 @media(max-height:360px){
  #deckCharacterChoices .deck-character-card{height:71px;padding:3px;gap:1px}
  #deckCharacterChoices .deck-character-face,#deckCharacterChoices .deck-character-face img,#deckCharacterChoices .deck-character-face .model-art{width:33px;height:33px}
  #deckCharacterChoices .deck-character-card b{font-size:13px}
  #deckCharacterChoices .deck-character-card small{font-size:12px}
 }
+@media(max-height:300px){#deckCharacterChoices .deck-character-face,#deckCharacterChoices .deck-character-face img,#deckCharacterChoices .deck-character-face .model-art{width:26px;height:26px}#deckCharacterChoices .deck-character-card{padding:2px;gap:1px}#deckCharacterChoices .deck-character-card b{font-size:12px;line-height:1.05}#deckCharacterChoices .deck-character-card small{font-size:11px;line-height:1.05}}
 </style><script id="gdd-fit-ui">(()=>{
  const by=(id)=>document.getElementById(id);
  const lang=()=>document.documentElement.lang.toLowerCase().startsWith('zh')?2:document.documentElement.lang.toLowerCase().startsWith('en')?1:0;
