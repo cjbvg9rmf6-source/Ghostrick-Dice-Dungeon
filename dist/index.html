@@ -862,6 +862,46 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 #titleScreen .release-version{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;margin-inline-start:0;text-align:center}
 @media(orientation:portrait){#titleScreen{grid-template-columns:minmax(0,1fr)}#titleScreen .gdd-logo,#titleScreen button{min-width:0;max-width:100%}#titleScreen h1{overflow-wrap:anywhere;text-wrap:balance}#titleScreen .gdd-break{display:inline}}
 </style>
+
+<style id="watch-fit-v119">
+#gameScreen:has(#watchStock:not([hidden])) .score-meta{flex-wrap:nowrap}
+#gameScreen:has(#watchStock:not([hidden])) #cpuCount,#gameScreen:has(#watchStock:not([hidden])) #meCount{display:none}
+#gameScreen:has(#watchStock:not([hidden])) .board-head>.score{min-width:0}
+#gameScreen #watchStock{flex:none;gap:3px;padding:4px;margin-bottom:0;min-width:0}
+#gameScreen #watchStock .watch-stock-row{grid-template-columns:42px repeat(5,minmax(0,1fr));gap:2px}
+#gameScreen #watchStock .watch-stock-owner{display:flex;flex-direction:column;align-items:center;line-height:1.2;min-width:0}
+#gameScreen #watchStock .watch-stock-owner small{font-size:10px;white-space:nowrap;color:var(--muted)}
+#gameScreen #watchStock .watch-stock-row .crest{min-width:0;padding:3px 1px;gap:1px}
+#gameScreen #watchStock .watch-stock-row .crest .crest-symbol{width:13px;height:13px;flex:none}
+#gameScreen #watchStock .watch-stock-row .crest b{font-size:12px;white-space:nowrap}
+#gameScreen:has(#watchStock:not([hidden])) #control{display:flex;flex-direction:column}
+#gameScreen:has(#watchStock:not([hidden])) #control>.phase-title,#gameScreen:has(#watchStock:not([hidden])) #control>.match-counts,#gameScreen:has(#watchStock:not([hidden])) #control>#hint{flex:none}
+#gameScreen #watchPanel:not([hidden]){display:flex;flex:1 1 0;flex-direction:column;min-height:0;min-width:0;gap:2px}
+/* Spectators already have their dedicated details; the general detail block is a duplicate. */
+#gameScreen:has(#watchStock:not([hidden])) #control>#detail{display:none!important}
+#gameScreen:has(#watchStock:not([hidden])) #control.with-unit-detail > #watchPanel{flex:1 1 0;min-height:0}
+#gameScreen:has(#watchAgain:not([hidden])) #control>#rolls,#gameScreen:has(#watchAgain:not([hidden])) #control>#tripleNotice{display:none}
+#gameScreen:has(#watchAgain:not([hidden])) #control>#rewardPanel:not([hidden]){flex:0 0 auto;margin:2px 0;padding:3px;min-height:0}
+#gameScreen:has(#watchAgain:not([hidden])) #control>#rewardPanel button{min-height:34px;padding:3px 8px;margin:0}
+#gameScreen:has(#watchStock:not([hidden])) #watchPanel #watchEvent{flex:0 1 auto}
+#gameScreen:has(#watchStock:not([hidden])) #watchPanel #watchDetail:not([hidden]){padding:2px}
+
+
+#gameScreen #watchPanel #watchEvent{display:block;flex:none;overflow-wrap:anywhere;min-height:0;margin:1px 0;line-height:1.2;font-size:12px}
+#gameScreen #watchPanel #watchDetail:not([hidden]){display:block;flex:1 1 0;min-height:0;margin:0;overflow:auto;overscroll-behavior:contain;line-height:1.2;overflow-wrap:anywhere;font-size:12px}
+#gameScreen #watchPanel #watchDetail .model-detail{width:30px;height:30px}
+#gameScreen #control .watch-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+#gameScreen #control .watch-controls #watchAgain{grid-column:1/-1}
+@media(max-height:420px) and (orientation:landscape){
+#gameScreen:has(#watchStock:not([hidden])) .board-head{grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr)}
+#gameScreen:has(#watchStock:not([hidden])) .score{padding-inline:3px;gap:2px}
+#gameScreen:has(#watchStock:not([hidden])) .score-meta{gap:2px}
+#gameScreen:has(#watchStock:not([hidden])) .score-meta>b{font-size:10px}
+#gameScreen:has(#watchStock:not([hidden])) .score .deck-remain{font-size:10px;padding:1px 2px}
+#gameScreen:has(#watchStock:not([hidden])) .score .hearts{font-size:12px;letter-spacing:0}
+#gameScreen #watchStock .watch-stock-row .crest .crest-symbol{width:11px;height:11px}
+}
+</style>
 </head><body>
 <section id="setup" class="setup" hidden><div class="setup-shell">
 <div id="titleScreen" class="menu-card title-card"><div class="gdd-logo"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="gddLogoTitle" viewBox="0 0 720 310" fill="none">
@@ -905,7 +945,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <path d="M106 288H326L360 301 394 288H614" stroke="url(#gddGold)" stroke-width="2"/>
 <path d="M360 287 367 294 360 301 353 294Z" fill="#f1d490"/>
 <g fill="#9d7bc4"><path d="M89 286 95 288 89 290 83 288Z"/><path d="M631 286 637 288 631 290 625 288Z"/></g>
-</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL">v119 · CUPFINAL</span></p></div>
+</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT">v120 · WATCHFIT</span></p></div>
 <div id="starterScreen" class="menu-card starter-packs" hidden>
  <div class="menu-nav"><button id="starterBack" type="button">戻る</button><span>WELCOME PACKS</span></div>
  <h2 id="starterTitle" tabindex="-1">初回特典：15パック</h2>
@@ -946,7 +986,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 </dialog><div class="deck-footer"><button id="deckAdd" type="button">ダイスを追加</button><p id="deckHint"></p><button id="deckNext" class="primary">デッキ決定</button></div></div>
 <div id="difficultyScreen" class="menu-card" hidden><div class="menu-nav"><button id="difficultyBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">CPU LEVEL</div><h2>CPUの強さ</h2><div class="watch-team"><div><label for="cpuDeck">相手のデッキタイプ</label><select id="cpuDeck"></select></div></div><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="offlineDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="offlineOpeningRolls"><span>先攻の初手</span><select id="offlineOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="offlineTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="offlineDeployCap">展開上限<select id="offlineDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><button class="menu-choice" data-level="easy"><b>初級</b><small>ゆっくり攻める。召喚と進行の練習向け。</small></button><button class="menu-choice" data-level="normal"><b>中級</b><small>進軍と防衛を判断し、敵の侵入を阻止する。</small></button><button class="menu-choice" data-level="hard"><b>上級</b><small>より遠くの脅威を察知し、先回りしてコアを守る。</small></button><p>難易度によるLP・ダイス出目の補正はありません。</p></div>
 <div id="roomScreen" class="menu-card" hidden><div class="menu-nav"><button id="roomBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">ONLINE ROOM</div><h2>オンライン対戦</h2><div id="roomEntry"><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="roomDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="roomOpeningRolls"><span>先攻の初手</span><select id="roomOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="roomTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="roomDeployCap">展開上限<select id="roomDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><p id="roomLevel4Summary" class="muted"></p><p class="muted">ルーム参加時は作成者の設定が適用されます。</p><button id="createRoom" class="primary menu-primary">ルームを作成</button><p>または相手のルームコードを入力</p><input id="joinCode" class="room-input" maxlength="8" placeholder="コード" autocomplete="off" aria-label="ルームコード"><button id="joinRoom" class="menu-primary">ルームに参加</button></div><div id="roomWaiting" hidden><p>相手が参加するまでお待ちください。</p><div id="roomCode" class="room-code"></div><button id="copyRoom" class="secondary">コードをコピー</button></div><p id="roomStatus" class="setup-error" role="status"></p><p class="muted">同じゲームにアクセスできる相手とのフレンド対戦。</p></div>
-</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL">v119 · CUPFINAL</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
+</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT">v120 · WATCHFIT</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
 <main class="layout" id="gameScreen">
 <div class="boardwrap">
 <div class="board-head"><div class="score cpu"><div class="score-meta"><b id="opponentName">CPU</b><span class="deck-remain" title="残りダイス数 / 総ダイス数"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.3" y="1.3" width="13.4" height="13.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor"><circle cx="4.7" cy="4.7" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.3" cy="11.3" r="1.2"/></g></svg><span id="deckRemain1" aria-label="残りダイス数"></span></span><small id="cpuCount"></small></div><span class="hearts" id="hp1"></span></div><div class="status" id="status" role="status" aria-live="polite"></div></div>
@@ -3942,7 +3982,7 @@ function watchEnd(side){
 }
 function renderWatch(){
  $('watchPanel').hidden=!watching;$('watchStock').hidden=!watching;$('playerStock').hidden=watching;if(!watching)return;
- $('waitPanel').hidden=true;$('watchStock').innerHTML=S.players.map((p,i)=>'<div class="watch-stock-row"><b>'+cpuLabel(i)+'</b><small>'+deploymentRemaining(p)+'</small>'+Object.entries(p.crest).map(([k,v])=>'<span class="crest" title="'+names[k]+'">'+crestIcon(k)+'<b>'+v+'</b></span>').join('')+'</div>').join('');
+ $('waitPanel').hidden=true;$('watchStock').innerHTML=S.players.map((p,i)=>'<div class="watch-stock-row"><div class="watch-stock-owner"><b>'+cpuLabel(i)+'</b><small title="'+deploymentRemaining(p)+'">'+Math.max(0,deployCap()-p.summons)+'/'+deployCap()+'</small></div>'+Object.entries(p.crest).map(([k,v])=>'<span class="crest" title="'+names[k]+'">'+crestIcon(k)+'<b>'+v+'</b></span>').join('')+'</div>').join('');
  const over=S.phase==='over';$('status').textContent=over?(watchDraw?'引き分け':cpuLabel(S.winner)+'の勝利！'):'ROUND '+S.round+' · '+cpuLabel(S.turn)+(watchPaused?' · 一時停止':'の手番');
  $('phaseTitle').textContent=over?'観戦終了':'フルオート観戦';$('hint').textContent=over?'':cpuLabel(S.turn)+' · '+({easy:'初級',normal:'中級',hard:'上級'}[watchLevels[S.turn]]);
  $('watchEvent').textContent=watchEvent;$('watchPause').textContent=watchPaused?'再開':'一時停止';$('watchSpeed').textContent=speedLabel();$('watchPause').hidden=over;$('watchSpeed').hidden=over;$('watchAgain').hidden=!over;
