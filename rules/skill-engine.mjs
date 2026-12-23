@@ -3,13 +3,13 @@ import {skillCatalog} from './skill-catalog.mjs';
 // Side numbers are local to the supplied board. ply is absolute (host/first side = even).
 // Only integer stat/status values are stored so board state can make a round trip.
 const hasSteinSquare=rules=>rules===undefined||rules>=78;
-const hasMummyRange=rules=>rules===undefined||[82,83,86,87,88,91,93].includes(rules);
-const hasFrostGuard=rules=>rules===undefined||[84,85,86,87,88,91,93].includes(rules);
+const hasMummyRange=rules=>rules===undefined||[82,83,86,87,88,91,93,95].includes(rules);
+const hasFrostGuard=rules=>rules===undefined||[84,85,86,87,88,91,93,95].includes(rules);
 function skillForRules(id,rules){
  let skill=skillCatalog[id]?.skill;
- if((id===60||id===67)&&(rules===undefined||rules===93))return {...skill,name:'効果無効',op:'negateActivation',trigger:'reaction',desc:'相手ターンに相手が行動効果を発動した時、防御クレスト2個を消費して自動で無効（各相手ターン1回）'};
- if(id===39&&(rules===undefined||(rules===88||[91,93].includes(rules))))return {name:'クレスト交換',op:'crestExchange',desc:'同じ種類のクレスト2個を消費し、異なる種類のクレスト1個を得る',trigger:'action'};
- if((id===49||id===65)&&(rules===undefined||[91,93].includes(rules))){const amount=id===49?5:10;return {...skill,fixedHeal:amount,desc:'相手モンスターにダメージを与えるたびHPを'+amount+'回復'};}
+ if((id===60||id===67)&&(rules===undefined||[93,95].includes(rules)))return {...skill,name:'効果無効',op:'negateActivation',trigger:'reaction',desc:'相手ターンに相手が行動効果を発動した時、防御クレスト2個を消費して自動で無効（各相手ターン1回）'};
+ if(id===39&&(rules===undefined||(rules===88||[91,93,95].includes(rules))))return {name:'クレスト交換',op:'crestExchange',desc:'同じ種類のクレスト2個を消費し、異なる種類のクレスト1個を得る',trigger:'action'};
+ if((id===49||id===65)&&(rules===undefined||[91,93,95].includes(rules))){const amount=id===49?5:10;return {...skill,fixedHeal:amount,desc:'相手モンスターにダメージを与えるたびHPを'+amount+'回復'};}
  if(id===38&&hasFrostGuard(rules))return {name:'雪の城壁',op:'frostGuard',desc:'通常攻撃を受ける時、防御クレストを任意の数だけ消費し、1個につき10ダメージ軽減。0ダメージになる分まで使用可能',trigger:'defense'};
  if(rules!==undefined&&rules<80){
   if(id===50)skill={...skill,op:'randomItem',desc:skill.desc.replace('選んだ','ランダムな')};
@@ -73,7 +73,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   return x>=0&&x<W&&y>=0&&y<H?y*W+x:-1;
  }
  const capHp=u=>u.max??u.hp;
- const canOverheal=state.skillRules===undefined||[81,83,85,87,88,91,93].includes(state.skillRules);
+ const canOverheal=state.skillRules===undefined||[81,83,85,87,88,91,93,95].includes(state.skillRules);
  const heal=(u,n)=>{const prev=u.hp;u.hp=canOverheal?u.hp+n:Math.min(capHp(u),u.hp+n);if(u.hp>prev)mark(u,'heal');return u.hp-prev};
  const effectiveAttack=u=>Math.max(0,u.atk+(u.skillAtk??0)+((sk(u)?.op==='dance'||copied(u)?.op==='dance')&&!u.skillFrozen?units().filter(v=>v!==u&&v.hp>0&&Math.abs(u.pos%W-v.pos%W)+Math.abs(Math.floor(u.pos/W)-Math.floor(v.pos/W))<=(hasMummyRange(state.skillRules)?2:1)).length*10:0));
  const effectiveDefense=u=>Math.max(0,u.def+(u.skillDef??0)+(status(u,'frost')?10:0));

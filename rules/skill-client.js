@@ -56,7 +56,7 @@ function rankSkillChoice(u,k,opts){
   if(k.op==='chosenItem')return o.id===26?5:o.id===27?4:1;
   if(k.op==='copy'||k.op==='copyFree')return ({damageArmy:8,silence:7,double:6,damage20:5,thread:4,gain:3})[currentSkill(o.id)?.op]??0;
   if(!t)return 0;
-  if(o.kind==='heal')return S.skillRules===undefined||[81,83,85,87,88,91,93].includes(S.skillRules)?10+Math.min(10,Math.max(0,t.max-t.hp)):Math.min(10,t.max-t.hp);
+  if(o.kind==='heal')return S.skillRules===undefined||[81,83,85,87,88,91,93,95].includes(S.skillRules)?10+Math.min(10,Math.max(0,t.max-t.hp)):Math.min(10,t.max-t.hp);
   if(o.kind==='damage'||k.op.startsWith('damage'))return t.p===u.p?-100:t.hp<=10?20:12;
   if(k.op==='root'||k.op==='surcharge')return engine.effectiveAttack(t)+Math.max(0,12-dist(t.pos,masters[u.p]));
   if(k.op==='ghoul'||k.op==='yeti')return t.hp+engine.effectiveAttack(t)-dist(t.pos,masters[1-u.p]);

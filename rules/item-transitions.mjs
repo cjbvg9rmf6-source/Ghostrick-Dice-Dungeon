@@ -80,7 +80,7 @@ export function landed(state,{uid,from},getRoster){
   return notice(state,id,u,'choosing');
  }
  if(id===26){u.atk+=20;return notice(state,id,u,'power',{amount:20})}
- if(id===27){const old=u.hp;u.hp=state.skillRules===undefined||[81,83,85,87,88,91,93].includes(state.skillRules)?u.hp+20:Math.min(u.max,u.hp+20);return notice(state,id,u,'healed',{amount:u.hp-old})}
+ if(id===27){const old=u.hp;u.hp=state.skillRules===undefined||[81,83,85,87,88,91,93,95].includes(state.skillRules)?u.hp+20:Math.min(u.max,u.hp+20);return notice(state,id,u,'healed',{amount:u.hp-old})}
  if(id===28){if(from!==n&&free(state,from)){u.pos=from;return notice(state,id,u,'rewound',{from:n,to:from})}return notice(state,id,u,'no-return')}
  const damage=v=>{v.hp-=20;if(v.hp<=0){state.grave.push({p:v.p,id:v.id,uid:v.uid});state.units=state.units.filter(x=>x.uid!==v.uid)}};
  if(id===29){damage(u);return notice(state,id,u,'damage',{amount:20})}
