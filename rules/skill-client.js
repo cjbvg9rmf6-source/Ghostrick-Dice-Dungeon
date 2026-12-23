@@ -14,7 +14,28 @@ function cpuMirrorUseful(caster){
   return false;
  });
 }
+function cpuYetiTarget(u,opts){
+ const engine=skillEngine(),nextPly=absoluteSkillPly()+1;
+ const enemies=S.units.filter(e=>e.p!==u.p&&e.hp>0);
+ const reach=new Map(enemies.map(e=>[e,reachable(e)]));
+ let best=null,bestScore=0;
+ for(const o of opts){
+  const t=S.units.find(v=>v.uid===o.uid);if(!t||t.hp<=0||(t.skillStatus?.yeti??-1)>=nextPly)continue;
+  const threat=enemies.map(e=>{
+   if(!canAttackMovement(e,t))return 0;
+   let adj=dist(e.pos,t.pos)===1;
+   if(!adj&&!near(t.pos).some(p=>reach.get(e).has(p)))return 0;
+   const power=cpuDamage(e,t);
+   return Math.min(30,power)*(adj?1:.6)+(power>=t.hp&&power-30<t.hp?30:0);
+  });
+  const score=threat.reduce((a,b)=>a+b,0);
+  if(score>bestScore){best=o;bestScore=score;}
+ }
+ return best;
+}
+
 function rankSkillChoice(u,k,opts){
+ if(k.op==='yeti')return cpuYetiTarget(u,opts);
  if(k.op==='crestExchange'){
   const p=S.players[u.p].crest,allies=S.units.filter(v=>v.p===u.p&&v.hp>0),ready=allies.some(v=>targets(v).length>0&&!S.attacked.includes(v.uid)),need=ready?'attack':'move';
   const wanted=p[need]===0?need:p.attack===0?'attack':p.def===0?'def':null;
