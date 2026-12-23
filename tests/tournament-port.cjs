@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const script=fs.readFileSync('dist/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const save=new Map();
 function game(){
- const nodes={},ctx=vm.createContext({document:{getElementById:id=>nodes[id]??={style:{},classList:{toggle(){}}}},window:{},localStorage:{getItem:k=>save.get(k)??null,setItem:(k,v)=>save.set(k,v)},assert,console,setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
+ const mk=()=>({style:{},classList:{toggle(){}},children:[],append(...nodes){this.children.push(...nodes)},replaceChildren(...nodes){this.children=nodes},setAttribute(){},showModal(){this.open=true},close(){this.open=false},focus(){}});const nodes={},ctx=vm.createContext({document:{documentElement:{lang:'ja'},createElement:mk,getElementById:id=>nodes[id]??=mk()},queueMicrotask:()=>{},window:{},localStorage:{getItem:k=>save.get(k)??null,setItem:(k,v)=>save.set(k,v)},assert,console,setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
  const run=s=>vm.runInContext(s,ctx);run(script);return run;
 }
 const first=game();

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const nodes={},storage=new Map();
-const ctx=vm.createContext({assert,console,document:{documentElement:{lang:'ja'},getElementById:id=>nodes[id]??={style:{},classList:{toggle(){}}}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},window:{},setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
+const ctx=vm.createContext({assert,console,document:{documentElement:{lang:'ja'},getElementById:id=>nodes[id]??={style:{},classList:{toggle(){}},showModal(){this.open=true},close(){this.open=false},focus(){}}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},queueMicrotask:()=>{},window:{},setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
 vm.runInContext(fs.readFileSync('dist/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
 vm.runInContext(`
 assert.ok(selectTournament(0));assert.ok(startCampaign());

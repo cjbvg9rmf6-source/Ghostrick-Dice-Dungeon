@@ -200,6 +200,7 @@ CPUの強さ|CPU Difficulty|电脑难度
 の勝利| wins|获胜
 が消滅| vanishes|消失
 が進軍| advances|推进
+が鏡界の通路を通過| passes through the Mirror Passage|穿过镜界通道
 が行動中| is acting|正在行动
 を召喚| summoned|已召唤
 を展開| unfolded|已展开
@@ -461,3 +462,7 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 入れ替え可能なダイスがありません|No eligible replacement dice|没有可以换入的骰子
 超突撃|Super Charge|超突击
 向きに関係なく、選んだ進行方向（上下左右）へ最大5マス直進。敵モンスターに当たって止まると20ダメージ|Move straight up to 5 tiles in the chosen cardinal direction, regardless of facing. If stopped by an enemy monster, deal 20 damage to it.|不受当前朝向限制，沿选定的上、下、左、右方向直行最多5格。若因撞到敌方怪兽而停下，对其造成20点伤害。
+隣接するモンスター1体につき自身の攻撃力＋10|ATK +10 for each adjacent monster.|每有1只相邻怪兽，自身攻击力＋10
+縦横に数えて2マス以内にいる他のモンスター1体につき、自分の攻撃力＋10。敵・味方ともに数える|ATK +10 for each other monster within two orthogonal steps. Both allies and enemies count.|每有1只横纵距离合计2格以内的其他怪兽，自身攻击力＋10。双方怪兽均计入
+雪の城壁|Snow Rampart|雪之城壁
+通常攻撃を受ける時、防御クレストを任意の数だけ消費し、1個につき10ダメージ軽減。0ダメージになる分まで使用可能|When hit by a normal attack, spend any number of defense crests to reduce damage by 10 each, up to zero damage.|受到普通攻击时，可消耗任意数量防御纹章，每枚减少10点伤害，最多减至0。

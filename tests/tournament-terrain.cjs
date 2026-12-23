@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const script=fs.readFileSync(process.argv[2]??'dist/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
-const save=new Map(),nodes={},ctx=vm.createContext({document:{documentElement:{lang:'ja'},getElementById:id=>nodes[id]??={style:{},classList:{toggle(){}}}},window:{},localStorage:{getItem:k=>save.get(k)??null,setItem:(k,v)=>save.set(k,v)},assert,console,setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
+const save=new Map(),nodes={},ctx=vm.createContext({document:{documentElement:{lang:'ja'},getElementById:id=>nodes[id]??={style:{},classList:{toggle(){}},showModal(){this.open=true},close(){this.open=false},focus(){}}},queueMicrotask:()=>{},window:{},localStorage:{getItem:k=>save.get(k)??null,setItem:(k,v)=>save.set(k,v)},assert,console,setTimeout:()=>0,clearTimeout(){},confirm:()=>true});
 vm.runInContext(script,ctx);
 vm.runInContext(`
 assert.equal(TOURNAMENT_WALLS.length,18);

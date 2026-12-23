@@ -3,12 +3,16 @@ import {skillCatalog} from './skill-catalog.mjs';
 // Side numbers are local to the supplied board. ply is absolute (host/first side = even).
 // Only integer stat/status values are stored so board state can make a round trip.
 const hasSteinSquare=rules=>rules===undefined||rules>=78;
+const hasMummyRange=rules=>rules===undefined||[82,83,86,87].includes(rules);
+const hasFrostGuard=rules=>rules===undefined||[84,85,86,87].includes(rules);
 function skillForRules(id,rules){
  let skill=skillCatalog[id]?.skill;
+ if(id===38&&hasFrostGuard(rules))return {name:'雪の城壁',op:'frostGuard',desc:'通常攻撃を受ける時、防御クレストを任意の数だけ消費し、1個につき10ダメージ軽減。0ダメージになる分まで使用可能',trigger:'defense'};
  if(rules!==undefined&&rules<80){
   if(id===50)skill={...skill,op:'randomItem',desc:skill.desc.replace('選んだ','ランダムな')};
   if(id===66)skill={...skill,trigger:'action',name:'魅惑の謀略',type:'magic',cost:2,op:'chosenItem',desc:skillCatalog[50].skill.desc};
  }
+ if(id===46&&!hasMummyRange(rules))return {...skill,desc:'隣接するモンスター1体につき自身の攻撃力＋10'};
  if(skill?.op==='area'&&!hasSteinSquare(rules))return {...skill,desc:'自身の周囲'+(rules===70?'9×9':'7×7')+'マスに10ダメージ'};
  if(skill&&rules!==undefined&&!(rules>=76)&&['randomItem','chosenItem'].includes(skill.op))return {...skill,desc:skill.desc.replace('上下左右の空いている通路マス','自身の正面')};
  return skill&&[36,44,51,64].includes(id)&&(rules==null||rules>=73)?{...skill,type:'trap'}:skill;
@@ -66,10 +70,24 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   return x>=0&&x<W&&y>=0&&y<H?y*W+x:-1;
  }
  const capHp=u=>u.max??u.hp;
- const heal=(u,n)=>{const prev=u.hp;u.hp=Math.min(capHp(u),u.hp+n);if(u.hp>prev)mark(u,'heal');return u.hp-prev};
- const effectiveAttack=u=>Math.max(0,u.atk+(u.skillAtk??0)+((sk(u)?.op==='dance'||copied(u)?.op==='dance')&&!u.skillFrozen?units().filter(v=>v!==u&&v.hp>0&&adjacent(u.pos,v.pos)).length*10:0));
+ const canOverheal=state.skillRules===undefined||[81,83,85,87].includes(state.skillRules);
+ const heal=(u,n)=>{const prev=u.hp;u.hp=canOverheal?u.hp+n:Math.min(capHp(u),u.hp+n);if(u.hp>prev)mark(u,'heal');return u.hp-prev};
+ const effectiveAttack=u=>Math.max(0,u.atk+(u.skillAtk??0)+((sk(u)?.op==='dance'||copied(u)?.op==='dance')&&!u.skillFrozen?units().filter(v=>v!==u&&v.hp>0&&Math.abs(u.pos%W-v.pos%W)+Math.abs(Math.floor(u.pos/W)-Math.floor(v.pos/W))<=(hasMummyRange(state.skillRules)?2:1)).length*10:0));
  const effectiveDefense=u=>Math.max(0,u.def+(u.skillDef??0)+(status(u,'frost')?10:0));
  const adjustedDamage=(u,n)=>Math.max(0,n-(status(u,'yeti')?30:0));
+ // A Frost guard replaces the ordinary DEF subtraction on this normal attack.
+ function guardPlan(u,power){
+  const stock=Math.max(0,pool(u).def??0);
+  const frost=!silenced(u)&&[sk(u)?.op,copied(u)?.op].includes('frostGuard');
+  const max=frost?Math.min(stock,Math.ceil(adjustedDamage(u,power)/10)):stock>=scale(u)?scale(u):0;
+  return {frost,max};
+ }
+ function guardOutcome(u,power,selection){
+  const {frost,max}=guardPlan(u,power);
+  const spent=selection===true?max:selection===false?0:selection;
+  if(!Number.isInteger(spent)||spent<0||spent>max||!frost&&spent!==0&&spent!==max)return null;
+  return {spent,frost,power:Math.max(0,power-(spent?(frost?spent*10:effectiveDefense(u)):0))};
+ }
  const moveBundle=u=>status(u,'rush')?3:state.players[u.p].skillHorde?.source!==u.uid&&playerStatus(u.p,'horde')?2:1;
  const moveCost=(u,steps,tileMultiplier=1)=>stopped(u)?Infinity:(Math.ceil(steps/moveBundle(u))*tileMultiplier+(status(u,'surcharge')?1:0))*scale(u);
  function remove(u){
@@ -156,7 +174,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'damage5':return es.filter(v=>canDamage(u,v)).map(v=>({uid:v.uid}));
    case 'damage20':case 'damageArmy':return units().filter(v=>v.hp>0&&adjacent(u.pos,v.pos)&&canDamage(u,v)).map(v=>({uid:v.uid}));
    case 'mirror':return u.skillMirror?[]:[{}];
-   case 'fairy':return [...allies(u).filter(v=>v.hp<capHp(v)&&(v===u||adjacent(u.pos,v.pos))).map(v=>({uid:v.uid,kind:'heal'})),...es.filter(v=>canDamage(u,v)).map(v=>({uid:v.uid,kind:'damage'}))];
+   case 'fairy':return [...allies(u).filter(v=>(canOverheal||v.hp<capHp(v))&&(v===u||adjacent(u.pos,v.pos))).map(v=>({uid:v.uid,kind:'heal'})),...es.filter(v=>canDamage(u,v)).map(v=>({uid:v.uid,kind:'damage'}))];
    case 'sickle':return kinds.filter(k=>enemyPool(u)[k]>0).map(crest=>({crest}));
    case 'area':return hasSteinSquare(state.skillRules)?square(u):[{}];
    case 'roar':{const limit=Math.floor(pool(u).trap/scale(u));return limit>0&&units().some(v=>v.p!==u.p&&around(u.pos,v.pos))?[{min:1,max:limit}]:[];}
@@ -228,7 +246,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   return true;
  }
  function regeneration(side){
-  for(const u of units())if(alive(u)&&!silenced(u)&&(sk(u)?.ongoing?.op==='regen'||copied(u)?.ongoing?.op==='regen')&&u.skillRegenPly!==ply){u.skillRegenPly=ply;heal(u,sk(u).ongoing.n);}
+  for(const u of units()){const regen=sk(u)?.ongoing??copied(u)?.ongoing;if(alive(u)&&!silenced(u)&&regen?.op==='regen'&&u.skillRegenPly!==ply){u.skillRegenPly=ply;heal(u,regen.n);}}
  }
  function tenNamesWinner(){
   if(state.winner!=null)return null;
@@ -238,5 +256,5 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   }
   return null;
  }
- return {tenNamesWinner,choices,areaTiles,perform,itemLockPos,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,silenced,stopped,scale,hurt,dealt,remove,copied};
+ return {tenNamesWinner,choices,areaTiles,perform,itemLockPos,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,guardPlan,guardOutcome,silenced,stopped,scale,hurt,dealt,remove,copied};
 }
