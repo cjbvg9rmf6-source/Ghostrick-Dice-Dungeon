@@ -855,6 +855,13 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){#starterGrid[data-opening=true] .starter-crimp,#starterGrid[data-opening=true] .starter-mouth{animation:none}}
 @media(prefers-reduced-motion:reduce){#starterGrid[data-opening=true] .starter-seal{animation:none}}
 </style>
+<style>
+/* Keep title contents inside the card even when a release marker grows. */
+#titleScreen{min-width:0}
+#titleScreen>*{min-width:0;max-width:100%;box-sizing:border-box}
+#titleScreen .release-version{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;margin-inline-start:0;text-align:center}
+@media(orientation:portrait){#titleScreen{grid-template-columns:minmax(0,1fr)}#titleScreen .gdd-logo,#titleScreen button{min-width:0;max-width:100%}#titleScreen h1{overflow-wrap:anywhere;text-wrap:balance}#titleScreen .gdd-break{display:inline}}
+</style>
 </head><body>
 <section id="setup" class="setup" hidden><div class="setup-shell">
 <div id="titleScreen" class="menu-card title-card"><div class="gdd-logo"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="gddLogoTitle" viewBox="0 0 720 310" fill="none">
@@ -898,7 +905,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <path d="M106 288H326L360 301 394 288H614" stroke="url(#gddGold)" stroke-width="2"/>
 <path d="M360 287 367 294 360 301 353 294Z" fill="#f1d490"/>
 <g fill="#9d7bc4"><path d="M89 286 95 288 89 290 83 288Z"/><path d="M631 286 637 288 631 290 625 288Z"/></g>
-</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE">v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE</span></p></div>
+</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS">v113 · TOURNEYICONS</span></p></div>
 <div id="starterScreen" class="menu-card starter-packs" hidden>
  <div class="menu-nav"><button id="starterBack" type="button">戻る</button><span>WELCOME PACKS</span></div>
  <h2 id="starterTitle" tabindex="-1">初回特典：15パック</h2>
@@ -933,7 +940,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 </dialog><div class="deck-footer"><button id="deckAdd" type="button">ダイスを追加</button><p id="deckHint"></p><button id="deckNext" class="primary">デッキ決定</button></div></div>
 <div id="difficultyScreen" class="menu-card" hidden><div class="menu-nav"><button id="difficultyBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">CPU LEVEL</div><h2>CPUの強さ</h2><div class="watch-team"><div><label for="cpuDeck">相手のデッキタイプ</label><select id="cpuDeck"></select></div></div><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="offlineDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="offlineOpeningRolls"><span>先攻の初手</span><select id="offlineOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="offlineTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="offlineDeployCap">展開上限<select id="offlineDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><button class="menu-choice" data-level="easy"><b>初級</b><small>ゆっくり攻める。召喚と進行の練習向け。</small></button><button class="menu-choice" data-level="normal"><b>中級</b><small>進軍と防衛を判断し、敵の侵入を阻止する。</small></button><button class="menu-choice" data-level="hard"><b>上級</b><small>より遠くの脅威を察知し、先回りしてコアを守る。</small></button><p>難易度によるLP・ダイス出目の補正はありません。</p></div>
 <div id="roomScreen" class="menu-card" hidden><div class="menu-nav"><button id="roomBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">ONLINE ROOM</div><h2>オンライン対戦</h2><div id="roomEntry"><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="roomDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="roomOpeningRolls"><span>先攻の初手</span><select id="roomOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="roomTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="roomDeployCap">展開上限<select id="roomDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><p id="roomLevel4Summary" class="muted"></p><p class="muted">ルーム参加時は作成者の設定が適用されます。</p><button id="createRoom" class="primary menu-primary">ルームを作成</button><p>または相手のルームコードを入力</p><input id="joinCode" class="room-input" maxlength="8" placeholder="コード" autocomplete="off" aria-label="ルームコード"><button id="joinRoom" class="menu-primary">ルームに参加</button></div><div id="roomWaiting" hidden><p>相手が参加するまでお待ちください。</p><div id="roomCode" class="room-code"></div><button id="copyRoom" class="secondary">コードをコピー</button></div><p id="roomStatus" class="setup-error" role="status"></p><p class="muted">同じゲームにアクセスできる相手とのフレンド対戦。</p></div>
-</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE">v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
+</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS">v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
 <main class="layout" id="gameScreen">
 <div class="boardwrap">
 <div class="board-head"><div class="score cpu"><div class="score-meta"><b id="opponentName">CPU</b><span class="deck-remain" title="残りダイス数 / 総ダイス数"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.3" y="1.3" width="13.4" height="13.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor"><circle cx="4.7" cy="4.7" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.3" cy="11.3" r="1.2"/></g></svg><span id="deckRemain1" aria-label="残りダイス数"></span></span><small id="cpuCount"></small></div><span class="hearts" id="hp1"></span></div><div class="status" id="status" role="status" aria-live="polite"></div></div>
@@ -966,6 +973,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 #tourneyScenePortrait .model-art{position:relative;inset:auto;width:100%;height:100%;max-width:none;transform:none}
 #tourneyScenePortrait{aspect-ratio:1}
 #tourneyScenePortrait .tourney-face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tourneyScenePortrait .tourney-dialogue-icon{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#332746;border:1px solid #705690;box-sizing:border-box}
 .tourney-speech{background:#302443;border:1px solid #705690;border-radius:9px;padding:10px;overflow-wrap:anywhere}
 #tourneySceneSpeaker{color:#ffdb91}
 #tourneySceneMatch{overflow-wrap:anywhere;color:#f0d6ff}
@@ -1670,8 +1678,8 @@ function showTourneyDialogue(run,kind,next=null){
  tourneyScene={run,kind,next,step:'dialogue'};
  $('tourneySceneTitle').textContent=tournamentAll[run.id].name+' · '+t.rounds[run.round]+' · '+(kind==='before'?t.beforeLabel:t.afterLabel);
  const portrait=$('tourneyScenePortrait');
- portrait.innerHTML=modelArt(roster[opponent])+tourneyExpressionLayer(opponent,kind);
- $('tourneySceneSpeaker').textContent=tourneyName(opponent);
+ const face=document.createElement('img');face.className='tourney-dialogue-icon';face.src=tourneyFace(opponent);face.alt=tourneyName(opponent);portrait.replaceChildren(face);
+ $('tourneySceneSpeaker').textContent='';$('tourneySceneSpeaker').hidden=true;
  $('tourneySceneSpeech').textContent=tourneyCharacterLine(opponent,kind==='before'&&run.attempt?'retry':kind);
  $('tourneySceneLines').hidden=false;$('tourneySceneBracket').hidden=true;
  $('tourneySceneNext').textContent=kind==='before'?t.start:t.view;
@@ -1694,23 +1702,18 @@ function showTourneyRise(run,kind,nextRow){
   }
  }
  for(let r=0;r<4;r++)node('text',{x:2,y:pos(r,0).y+4,fill:'#d7c6e6','font-size':9},t.rounds[r]);
- run.rows[0].forEach((id,j)=>{const p=pos(0,j),name=tourneyName(id);
-  node('image',{href:tourneyFace(id),x:p.x-8,y:140,width:16,height:16,'data-bracket-avatar':id});
-  const label=node('text',{x:p.x,y:168,'text-anchor':'middle',fill:id===TOURNEY_PLAYER?'#ffdc83':'#ede3f6','font-size':9},Array.from(name).slice(0,3).join(''));
-  const title=document.createElementNS(ns,'title');title.textContent=name;label.append(title);
- });
-
- nextRow.forEach((id,j)=>{const p=pos(run.round+1,j),name=tourneyName(id);
-  const label=node('text',{x:p.x,y:p.y-3,'text-anchor':'middle',fill:id===TOURNEY_PLAYER?'#ffda83':'#f9f0ff','font-size':9,'data-advancing-name':id},Array.from(name).slice(0,7).join(''));
-  const title=document.createElementNS(ns,'title');title.textContent=name;label.append(title);
- });
- const summary=(kind==='champion'?t.champ:kind==='lost'?t.ended:t.won)+'：'+tourneyName(winner)+(kind==='advance'?' → '+t.rounds[run.round+1]:'');
- const copy=tourneyMatchCopy[document.documentElement.lang]??tourneyMatchCopy.ja;
- const opponent=tourneyName(run.rows.at(-1)[1]);
- const next=kind==='advance'?tourneyName(shown.at(-1)[1]):null;
+ // Display the full progression with portraits only; names remain available as accessible titles.
+ shown.forEach((row,r)=>{row.forEach((id,j)=>{
+  const p=pos(r,j),name=tourneyName(id),size=r===0?24:20;
+  const y=r===0?p.y+3:p.y-size/2;
+  if(id===TOURNEY_PLAYER)node('rect',{x:p.x-size/2-1.5,y:y-1.5,width:size+3,height:size+3,rx:3,fill:'#32203c',stroke:'#ffda83','stroke-width':1.5,'data-bracket-player':r});
+  const avatar=node('image',{href:tourneyFace(id),x:p.x-size/2,y,width:size,height:size,'data-bracket-avatar':id,'data-bracket-round':r,'aria-label':name,...(r===run.round+1?{'data-advancing-name':id}:{})});
+  const title=document.createElementNS(ns,'title');title.textContent=name;avatar.append(title);
+ });});
+ const summary=(kind==='champion'?t.champ:kind==='lost'?t.ended:t.won)+(kind==='advance'?' → '+t.rounds[run.round+1]:'');
  svg.setAttribute('aria-label',summary);$('tourneySceneSummary').textContent=summary;
- $('tourneyScenePlayer').textContent=(tourneyProfileLabels[document.documentElement.lang]??tourneyProfileLabels.ja)[1]+'：'+tourneyName(TOURNEY_PLAYER);
- $('tourneySceneMatch').textContent=copy.played+'：'+opponent+(next?'　／　'+copy.next+'：'+next:'');
+ $('tourneyScenePlayer').textContent='';$('tourneyScenePlayer').hidden=true;
+ $('tourneySceneMatch').textContent='';$('tourneySceneMatch').hidden=true;
  $('tourneySceneLines').hidden=true;$('tourneySceneBracket').hidden=false;$('tourneySceneNext').textContent=t.done;
 }
 function nextTourneyScene(){
