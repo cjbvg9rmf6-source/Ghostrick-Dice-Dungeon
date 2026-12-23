@@ -905,7 +905,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <path d="M106 288H326L360 301 394 288H614" stroke="url(#gddGold)" stroke-width="2"/>
 <path d="M360 287 367 294 360 301 353 294Z" fill="#f1d490"/>
 <g fill="#9d7bc4"><path d="M89 286 95 288 89 290 83 288Z"/><path d="M631 286 637 288 631 290 625 288Z"/></g>
-</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER">v116 · RARITYFILTER</span></p></div>
+</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU">v117 · NOVICECPU</span></p></div>
 <div id="starterScreen" class="menu-card starter-packs" hidden>
  <div class="menu-nav"><button id="starterBack" type="button">戻る</button><span>WELCOME PACKS</span></div>
  <h2 id="starterTitle" tabindex="-1">初回特典：15パック</h2>
@@ -946,7 +946,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 </dialog><div class="deck-footer"><button id="deckAdd" type="button">ダイスを追加</button><p id="deckHint"></p><button id="deckNext" class="primary">デッキ決定</button></div></div>
 <div id="difficultyScreen" class="menu-card" hidden><div class="menu-nav"><button id="difficultyBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">CPU LEVEL</div><h2>CPUの強さ</h2><div class="watch-team"><div><label for="cpuDeck">相手のデッキタイプ</label><select id="cpuDeck"></select></div></div><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="offlineDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="offlineOpeningRolls"><span>先攻の初手</span><select id="offlineOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="offlineTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="offlineDeployCap">展開上限<select id="offlineDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><button class="menu-choice" data-level="easy"><b>初級</b><small>ゆっくり攻める。召喚と進行の練習向け。</small></button><button class="menu-choice" data-level="normal"><b>中級</b><small>進軍と防衛を判断し、敵の侵入を阻止する。</small></button><button class="menu-choice" data-level="hard"><b>上級</b><small>より遠くの脅威を察知し、先回りしてコアを守る。</small></button><p>難易度によるLP・ダイス出目の補正はありません。</p></div>
 <div id="roomScreen" class="menu-card" hidden><div class="menu-nav"><button id="roomBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">ONLINE ROOM</div><h2>オンライン対戦</h2><div id="roomEntry"><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="roomDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="roomOpeningRolls"><span>先攻の初手</span><select id="roomOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="roomTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="roomDeployCap">展開上限<select id="roomDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><p id="roomLevel4Summary" class="muted"></p><p class="muted">ルーム参加時は作成者の設定が適用されます。</p><button id="createRoom" class="primary menu-primary">ルームを作成</button><p>または相手のルームコードを入力</p><input id="joinCode" class="room-input" maxlength="8" placeholder="コード" autocomplete="off" aria-label="ルームコード"><button id="joinRoom" class="menu-primary">ルームに参加</button></div><div id="roomWaiting" hidden><p>相手が参加するまでお待ちください。</p><div id="roomCode" class="room-code"></div><button id="copyRoom" class="secondary">コードをコピー</button></div><p id="roomStatus" class="setup-error" role="status"></p><p class="muted">同じゲームにアクセスできる相手とのフレンド対戦。</p></div>
-</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER">v116 · RARITYFILTER</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
+</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU">v117 · NOVICECPU</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
 <main class="layout" id="gameScreen">
 <div class="boardwrap">
 <div class="board-head"><div class="score cpu"><div class="score-meta"><b id="opponentName">CPU</b><span class="deck-remain" title="残りダイス数 / 総ダイス数"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.3" y="1.3" width="13.4" height="13.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor"><circle cx="4.7" cy="4.7" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.3" cy="11.3" r="1.2"/></g></svg><span id="deckRemain1" aria-label="残りダイス数"></span></span><small id="cpuCount"></small></div><span class="hearts" id="hp1"></span></div><div class="status" id="status" role="status" aria-live="polite"></div></div>
@@ -1785,7 +1785,8 @@ function loanPresets(){return campaignChoice===null?presets:presets.map((p,i)=>(
 let deck=[...presets[0].ids],difficulty='normal',gameMode='offline',activePreset=0,onlineSession=null;
 let watching=false,watchPaused=false,watchFast=false,watchPending=null,watchEpoch=0,watchTimer=null,watchEvent='',watchMark=null,watchDecks=[[],[]],watchPresetFlags=[false,false],watchLevels=['normal','normal'],watchDraw=false;
 const cpuLabel=p=>watching?'CPU '+(p===0?'A':'B'):p?'CPU':'あなた';
-const cpuLevel=p=>watching?watchLevels[p]:difficulty;
+const noviceTournamentCpu=side=>side===1&&campaignBattle===0&&!!tourneyLive&&!onlineSession&&!watching;
+const cpuLevel=p=>watching?watchLevels[p]:noviceTournamentCpu(p)?'easy':p===0&&campaignBattle===0&&tourneyLive?.round>0?'normal':difficulty;
 
 const baseShapes=[[[0,-1],[0,0],[1,0],[1,1],[1,2],[2,1]],[[0,-1],[0,0],[1,0],[1,1],[1,2],[2,2]],[[0,-1],[0,0],[1,0],[1,1],[1,2],[2,0]],[[0,-1],[0,0],[1,0],[1,1],[2,0],[3,0]],[[0,-1],[0,0],[1,0],[2,0],[2,1],[3,0]]];
 const extraShapes=[[[0,-1],[0,0],[0,1],[1,0],[2,0],[3,0]],[[0,-2],[0,-1],[0,0],[1,0],[1,1],[1,2]],[[-1,-1],[-1,0],[0,0],[0,1],[1,1],[1,2]],[[-1,-1],[-1,0],[0,0],[1,0],[2,0],[2,1]],[[-1,0],[0,-1],[0,0],[0,1],[0,2],[1,0]],[[-1,0],[0,-1],[0,0],[0,1],[0,2],[1,1]]];
@@ -2059,6 +2060,15 @@ function valid(c,p){return new Set(c).size===6&&c.every(i=>i>=0&&S.board[i]===-1
 const geometryCache=[];
 function candidates(p){if(!geometryCache.length){for(let a=0;a<N;a++)if(!masters.includes(a))for(let s=0;s<shapes.length;s++)for(let r=0;r<4;r++){const c=coords(a,s,r);if(new Set(c).size===6&&c.every(i=>i>=0&&!masters.includes(i)))geometryCache.push({a,s,r,c,key:[...c].sort((a,b)=>a-b).join(',')})}}
  const out=[];for(const v of geometryCache)if(v.c.every(i=>S.board[i]===-1)&&v.c.some(i=>near(i).some(n=>own(n,p))))out.push(v);return out}
+function noviceTournamentPlace(p){
+ const options=candidates(p);if(!options.length)return null;
+ // Beginners encounter legal, occasionally imperfect routes, not a pathfinding opponent.
+ if(Math.random()<.25)return bestPlace(p);
+ const ds=options.map(v=>Math.min(...v.c.map(i=>dist(i,masters[1-p])))),best=Math.min(...ds);
+ const relaxed=options.filter((_,i)=>ds[i]>=best+2&&ds[i]<=best+4);
+ const choices=relaxed.length?relaxed:options;
+ return choices[Math.floor(Math.random()*choices.length)];
+}
 function bestPlace(p){let best=null,bestScore=-Infinity;for(const v of candidates(p)){const d=v.c.map(i=>dist(i,masters[1-p]));const score=-Math.min(...d)*4-d.reduce((a,b)=>a+b,0)/6-dist(v.a,masters[1-p])*.5+Math.random()*.25;if(score>bestScore){best=v;bestScore=score}}return best}
 const emptyItems=()=>Array(N).fill(null);
 // Diegetic tabletop objects; the concealed model is intentionally identity-neutral.
@@ -3276,7 +3286,7 @@ function chooseCpuDice(side=1){
  if(S.players[side].pool.length<3)return [...S.players[side].pool];
  if(cpuLevel(side)==='easy'){
   const sorted=[...S.players[side].pool].sort((a,b)=>roster[a].lv-roster[b].lv);
-  if(side===1&&campaignBattle===0&&tourneyLive?.round===0){
+  if(noviceTournamentCpu(side)){
    // The novice mixes one different level. Actual face generation stays unchanged.
    const other=sorted.find(id=>roster[id].lv!==roster[sorted[0]].lv);
    if(other!==undefined){const pair=sorted.filter(id=>roster[id].lv===roster[sorted[0]].lv).slice(0,2);if(pair.length===2)return [...pair,other];}
@@ -3308,7 +3318,7 @@ function cpuSummonPlan(side,opts,upgrades=[]){
  };
  const eligible=upgrades.filter(id=>pl.pool.includes(id));const ids=(eligible.length?eligible:opts).filter(id=>pl.pool.includes(id)).sort((a,b)=>rank(b)-rank(a));
  if(!ids.length)return null;
- const v=cpuLevel(side)==='easy'?bestPlace(side):cpuBestPlace(side);
+ const v=noviceTournamentCpu(side)?noviceTournamentPlace(side):cpuLevel(side)==='easy'?bestPlace(side):cpuBestPlace(side);
  return v?{id:ids[0],v}:null
 }
 function finishCpuRoll(result,opts,upgrades=[],triple=false){recordRoll(1,result,triple);render();const plan=cpuSummonPlan(1,opts,upgrades);const next=()=>{if(S.winner!==null)return;bankCrests(1,result);if(rollsRemaining()&&S.players[1].pool.length)cpuTurn();else{S.rollsUsed=ruleLimit();cpuActions()}};if(plan){const {id,v}=plan;animateDeployment(1,id,v,()=>{if(upgrades.includes(id))addLog('CPU：レベルアップ召喚');summon(1,id,v);render();afterFx(next)});return}next()}
@@ -3752,7 +3762,7 @@ function startCampaign(){
 function launchTournamentMatch(id){
  const run=tournamentSave.runs[id];if(!tournamentUnlocked(id,tournamentSave.cups)||!validTournamentRun(run,id)||run.lost)return false;
  const item=tournamentAll[id],opponent=run.rows.at(-1)[1],tier=item.tier;
- stopWatch();stopOnline();difficulty=tier===2||tier===1&&run.round===3?'hard':tier===0&&run.round===0?'easy':'normal';
+ stopWatch();stopOnline();difficulty=tier===2||tier===1&&run.round===3?'hard':tier===0?'easy':'normal';
  matchRules={level4Cap:run.cap,doubleDice:true,openingRolls:1,tripleCrest:true};reset();campaignBattle=tier;tourneyLive=run;tourneyViewed=id;
  applyTournamentWalls(id);
  S.players=[player(run.ally),player(tournamentEnemyDeck(id,opponent,run.round))];S.dice=run.ally.slice(0,3);offlineCpuMatch=true;rewardEligible=true;
