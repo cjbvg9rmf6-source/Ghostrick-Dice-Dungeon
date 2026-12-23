@@ -3,11 +3,13 @@ import {skillCatalog} from './skill-catalog.mjs';
 // Side numbers are local to the supplied board. ply is absolute (host/first side = even).
 // Only integer stat/status values are stored so board state can make a round trip.
 const hasSteinSquare=rules=>rules===undefined||rules>=78;
-const hasMummyRange=rules=>rules===undefined||[82,83,86,87,88].includes(rules);
-const hasFrostGuard=rules=>rules===undefined||[84,85,86,87,88].includes(rules);
+const hasMummyRange=rules=>rules===undefined||[82,83,86,87,88,91,93].includes(rules);
+const hasFrostGuard=rules=>rules===undefined||[84,85,86,87,88,91,93].includes(rules);
 function skillForRules(id,rules){
  let skill=skillCatalog[id]?.skill;
- if(id===39&&(rules===undefined||rules===88))return {name:'クレスト交換',op:'crestExchange',desc:'同じ種類のクレスト2個を消費し、異なる種類のクレスト1個を得る',trigger:'action'};
+ if((id===60||id===67)&&(rules===undefined||rules===93))return {...skill,name:'効果無効',op:'negateActivation',trigger:'reaction',desc:'相手ターンに相手が行動効果を発動した時、防御クレスト2個を消費して自動で無効（各相手ターン1回）'};
+ if(id===39&&(rules===undefined||(rules===88||[91,93].includes(rules))))return {name:'クレスト交換',op:'crestExchange',desc:'同じ種類のクレスト2個を消費し、異なる種類のクレスト1個を得る',trigger:'action'};
+ if((id===49||id===65)&&(rules===undefined||[91,93].includes(rules))){const amount=id===49?5:10;return {...skill,fixedHeal:amount,desc:'相手モンスターにダメージを与えるたびHPを'+amount+'回復'};}
  if(id===38&&hasFrostGuard(rules))return {name:'雪の城壁',op:'frostGuard',desc:'通常攻撃を受ける時、防御クレストを任意の数だけ消費し、1個につき10ダメージ軽減。0ダメージになる分まで使用可能',trigger:'defense'};
  if(rules!==undefined&&rules<80){
   if(id===50)skill={...skill,op:'randomItem',desc:skill.desc.replace('選んだ','ランダムな')};
@@ -71,7 +73,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   return x>=0&&x<W&&y>=0&&y<H?y*W+x:-1;
  }
  const capHp=u=>u.max??u.hp;
- const canOverheal=state.skillRules===undefined||[81,83,85,87,88].includes(state.skillRules);
+ const canOverheal=state.skillRules===undefined||[81,83,85,87,88,91,93].includes(state.skillRules);
  const heal=(u,n)=>{const prev=u.hp;u.hp=canOverheal?u.hp+n:Math.min(capHp(u),u.hp+n);if(u.hp>prev)mark(u,'heal');return u.hp-prev};
  const effectiveAttack=u=>Math.max(0,u.atk+(u.skillAtk??0)+((sk(u)?.op==='dance'||copied(u)?.op==='dance')&&!u.skillFrozen?units().filter(v=>v!==u&&v.hp>0&&Math.abs(u.pos%W-v.pos%W)+Math.abs(Math.floor(u.pos/W)-Math.floor(v.pos/W))<=(hasMummyRange(state.skillRules)?2:1)).length*10:0));
  const effectiveDefense=u=>Math.max(0,u.def+(u.skillDef??0)+(status(u,'frost')?10:0));
@@ -96,7 +98,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   if(!state.grave.some(v=>v.uid===u.uid))state.grave.push({id:u.id,uid:u.uid,p:u.p});
   state.units=units().filter(v=>v!==u);if(state.selected===u.uid)state.selected=null;
  }
- function dealt(u,n){if(!alive(u)||silenced(u)||n<=0)return;const ops=[sk(u)?.op,copied(u)?.op];if(ops.includes('leechFull'))heal(u,n);else if(ops.includes('leechHalf'))heal(u,n/2)}
+ function dealt(u,n){if(!alive(u)||silenced(u)||n<=0)return;const ks=[sk(u),copied(u)],full=ks.find(k=>k?.op==='leechFull'),half=ks.find(k=>k?.op==='leechHalf');if(full)heal(u,full.fixedHeal??n);else if(half)heal(u,half.fixedHeal??n/2)}
  function hurt(actor,v,n){
   if(!alive(v)||n<=0||!canDamage(actor,v))return 0;
   const dmg=adjustedDamage(v,n);
@@ -207,6 +209,16 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
   const p=pool(u),e=target(selected.uid);
   if(k.op==='crestExchange')p[selected.from]-=exchangeCost(u);else p[k.type]-=cost(u,k,isCopied);
   if(isCopied)u.skillCopy.used=true;else (state.skillUsed??=[]).push(u.uid);
+  // Counter only a committed, legal action. Costs and the action usage are not refunded.
+  if(k.op==='roar')p.trap-=choice.count*scale(u);
+  const counter=units().filter(v=>v.p!==u.p&&v.hp>0&&!silenced(v)&&sk(v)?.op==='negateActivation'&&!status(v,'negatedActivation')).sort((a,b)=>a.uid-b.uid).find(v=>pool(v).def>=cost(v,sk(v),false));
+  if(counter){
+   pool(counter).def-=cost(counter,sk(counter),false);
+   flag(counter,'negatedActivation',ply);
+   onSkillEffect?.([{pos:counter.pos,tone:'buff'},{pos:u.pos,tone:'debuff'}],counter.p,counter.pos);
+   notify('効果無効');
+   return true;
+  }
   batch=new Map();
   switch(k.op){
    case 'surcharge':flag(e,'surcharge',turnOnly(1),turnOnly(1));break;
@@ -223,7 +235,7 @@ export function createSkillEngine({state,ply,width=13,height=19,random=Math.rand
    case 'area':{const cells=new Set(areaTiles(u,k,selected));for(const v of [...units()])if(v!==u&&cells.has(v.pos))hurt(u,v,10);break;}
    case 'randomItem':case 'chosenItem':placeSkillItem(u,selected.id??pickRandomItem?.(random)??itemIds[Math.floor(random()*itemIds.length)],selected.pos??nextFront(u));break;
    case 'sickle':gain(enemyPool(u),selected.crest,-2);break;
-   case 'roar':p.trap-=choice.count*scale(u);for(const v of [...units()])if(v.p!==u.p&&around(u.pos,v.pos))hurt(u,v,choice.count*2);break;
+   case 'roar':for(const v of [...units()])if(v.p!==u.p&&around(u.pos,v.pos))hurt(u,v,choice.count*2);break;
    case 'yeti':flag(e,'yeti',turnOnly(2));break;
    case 'rush':if(isLegacy)flag(u,'rush',ply);else rushTo(u,selected);break;
    case 'damage5':hurt(u,e,5);break;

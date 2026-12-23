@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const els={},ctx=vm.createContext({document:{getElementById:id=>els[id]??={classList:{toggle(){}}}},console,assert,setTimeout:()=>1,clearTimeout(){},confirm:()=>true});
+const els={},ctx=vm.createContext({document:{getElementById:id=>els[id]??={classList:{toggle(){},remove(){},add(){}}}},console,assert,setTimeout:()=>1,clearTimeout(){},confirm:()=>true});
 vm.runInContext(fs.readFileSync('dist/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
 vm.runInContext(`
 for(const d of activeRoster){
@@ -9,7 +9,7 @@ for(const d of activeRoster){
   const black=roster[d.id+36];for(const stat of ['hp','atk','def'])assert.equal(d[stat],black[stat]+10);
  }else{
   assert.ok(d.ability);assert.ok(d.effect);const white=roster[d.baseId];
-  for(const stat of ['hp','atk','def'])assert.equal(d[stat],white[stat]-(d.kind==='black'?10:0));
+  for(const stat of ['hp','atk','def'])assert.equal(d[stat],white[stat]-(d.kind==='black'?10:0)-(d.id===65&&stat==='atk'?10:0));
  }
  for(const p of [0,1]){
   reset();S.players[p].pool=[d.id];const v=bestPlace(p);assert.ok(summon(p,d.id,v));

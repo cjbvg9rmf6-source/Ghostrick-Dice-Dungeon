@@ -491,3 +491,8 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 罠→防御|Trap→Defense|陷阱→防御
 罠→魔法|Trap→Magic|陷阱→魔法
 交換|Exchange|交换
+相手モンスターにダメージを与えるたびHPを5回復|Restore 5 HP whenever this monster deals damage to an enemy monster.|每次对敌方怪兽造成伤害时，恢复5点生命值。
+相手モンスターにダメージを与えるたびHPを10回復|Restore 10 HP whenever this monster deals damage to an enemy monster.|每次对敌方怪兽造成伤害时，恢复10点生命值。
+効果無効|Effect Negation|效果无效
+相手の効果発動時|When the opponent activates an effect|对手发动效果时
+相手ターンに相手が行動効果を発動した時、防御クレスト2個を消費して自動で無効（各相手ターン1回）|During the opponent’s turn, automatically spend 2 Defense Crests to negate their activated action skill (once per opponent turn).|对手回合中对手发动行动效果时，自动消耗2个防御纹章使其无效（每个对手回合一次）。

@@ -56,7 +56,7 @@ function rankSkillChoice(u,k,opts){
   if(k.op==='chosenItem')return o.id===26?5:o.id===27?4:1;
   if(k.op==='copy'||k.op==='copyFree')return ({damageArmy:8,silence:7,double:6,damage20:5,thread:4,gain:3})[currentSkill(o.id)?.op]??0;
   if(!t)return 0;
-  if(o.kind==='heal')return S.skillRules===undefined||[81,83,85,87,88].includes(S.skillRules)?10+Math.min(10,Math.max(0,t.max-t.hp)):Math.min(10,t.max-t.hp);
+  if(o.kind==='heal')return S.skillRules===undefined||[81,83,85,87,88,91,93].includes(S.skillRules)?10+Math.min(10,Math.max(0,t.max-t.hp)):Math.min(10,t.max-t.hp);
   if(o.kind==='damage'||k.op.startsWith('damage'))return t.p===u.p?-100:t.hp<=10?20:12;
   if(k.op==='root'||k.op==='surcharge')return engine.effectiveAttack(t)+Math.max(0,12-dist(t.pos,masters[u.p]));
   if(k.op==='ghoul'||k.op==='yeti')return t.hp+engine.effectiveAttack(t)-dist(t.pos,masters[1-u.p]);
@@ -263,7 +263,7 @@ function renderSkillButtons(sel,a){
 const effectText=d=>{
  const k=currentSkill(d.id);if(!k)return d.effect;
  const cost=k.op==='crestExchange'?'同種2個':k.type?names[k.type]+k.cost:'';
- const phase=k.trigger==='passive'?'永続':k.trigger==='defeat'?'撃破された時':k.trigger==='defense'?'通常攻撃を受ける時':'行動中';
+ const phase=k.trigger==='passive'?'永続':k.trigger==='defeat'?'撃破された時':k.trigger==='defense'?'通常攻撃を受ける時':k.trigger==='reaction'?'相手の効果発動時':'行動中';
  return [d.effect,phase+'：'+displaySkillName(k)+(cost?'［'+cost+'］':'')+'（'+k.desc+'）',k.ongoing?'永続：'+k.ongoing.desc:'',d.kind==='rare'?'特殊マス：ランダムアイテム':''].filter(Boolean).join(' ／ ');
 };
 // Server owns new online effects; client submits target choice, not effect deltas.
