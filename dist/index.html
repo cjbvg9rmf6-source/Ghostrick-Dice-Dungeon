@@ -905,7 +905,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <path d="M106 288H326L360 301 394 288H614" stroke="url(#gddGold)" stroke-width="2"/>
 <path d="M360 287 367 294 360 301 353 294Z" fill="#f1d490"/>
 <g fill="#9d7bc4"><path d="M89 286 95 288 89 290 83 288Z"/><path d="M631 286 637 288 631 290 625 288Z"/></g>
-</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS">v113 · TOURNEYICONS</span></p></div>
+</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER">v114 · DECKPICKER</span></p></div>
 <div id="starterScreen" class="menu-card starter-packs" hidden>
  <div class="menu-nav"><button id="starterBack" type="button">戻る</button><span>WELCOME PACKS</span></div>
  <h2 id="starterTitle" tabindex="-1">初回特典：15パック</h2>
@@ -934,13 +934,19 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <dialog id="deckInventory" class="fit-options-dialog fit-modal">
 <div class="phase-title"><h2 id="deckInventoryTitle">所持ダイス</h2><button id="deckInventoryClose" type="button">閉じる</button></div>
 <p id="deckInventoryEmpty" hidden>入れ替え可能なダイスがありません</p><div id="deckGrid" class="deck-grid"></div></dialog>
+<dialog id="deckCharacterPicker" class="fit-options-dialog" aria-labelledby="deckCharacterTitle">
+<div class="phase-title"><h2 id="deckCharacterTitle" tabindex="-1"></h2><button id="deckCharacterCancel" type="button">閉じる</button></div>
+<div class="deck-choice-context"><p id="deckCharacterContext"></p><button id="deckCharacterDetails" type="button" hidden>現在のダイス</button><button id="deckCharacterBack" type="button" hidden>キャラ一覧へ</button></div>
+<p id="deckCharacterEmpty" hidden></p><div id="deckCharacterChoices"></div>
+<nav id="deckCharacterPages" aria-label="ページ切替"><button id="deckCharacterPrev" type="button">前へ</button><output id="deckCharacterPage"></output><button id="deckCharacterNext" type="button">次へ</button></nav>
+</dialog>
 <dialog id="deckSlotInfo" class="fit-options-dialog">
 <div class="phase-title"><h2 id="deckSlotTitle"></h2><button id="deckSlotClose" type="button">閉じる</button></div>
 <article id="deckSlotBody"></article><div class="deck-slot-tools"><button id="deckSlotRemove" type="button">外す</button><button id="deckSlotReplace" type="button">入れ替える</button></div>
 </dialog><div class="deck-footer"><button id="deckAdd" type="button">ダイスを追加</button><p id="deckHint"></p><button id="deckNext" class="primary">デッキ決定</button></div></div>
 <div id="difficultyScreen" class="menu-card" hidden><div class="menu-nav"><button id="difficultyBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">CPU LEVEL</div><h2>CPUの強さ</h2><div class="watch-team"><div><label for="cpuDeck">相手のデッキタイプ</label><select id="cpuDeck"></select></div></div><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="offlineDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="offlineOpeningRolls"><span>先攻の初手</span><select id="offlineOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="offlineTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="offlineDeployCap">展開上限<select id="offlineDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><button class="menu-choice" data-level="easy"><b>初級</b><small>ゆっくり攻める。召喚と進行の練習向け。</small></button><button class="menu-choice" data-level="normal"><b>中級</b><small>進軍と防衛を判断し、敵の侵入を阻止する。</small></button><button class="menu-choice" data-level="hard"><b>上級</b><small>より遠くの脅威を察知し、先回りしてコアを守る。</small></button><p>難易度によるLP・ダイス出目の補正はありません。</p></div>
 <div id="roomScreen" class="menu-card" hidden><div class="menu-nav"><button id="roomBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">ONLINE ROOM</div><h2>オンライン対戦</h2><div id="roomEntry"><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="roomDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="roomOpeningRolls"><span>先攻の初手</span><select id="roomOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="roomTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="roomDeployCap">展開上限<select id="roomDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><p id="roomLevel4Summary" class="muted"></p><p class="muted">ルーム参加時は作成者の設定が適用されます。</p><button id="createRoom" class="primary menu-primary">ルームを作成</button><p>または相手のルームコードを入力</p><input id="joinCode" class="room-input" maxlength="8" placeholder="コード" autocomplete="off" aria-label="ルームコード"><button id="joinRoom" class="menu-primary">ルームに参加</button></div><div id="roomWaiting" hidden><p>相手が参加するまでお待ちください。</p><div id="roomCode" class="room-code"></div><button id="copyRoom" class="secondary">コードをコピー</button></div><p id="roomStatus" class="setup-error" role="status"></p><p class="muted">同じゲームにアクセスできる相手とのフレンド対戦。</p></div>
-</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS">v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
+</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER">v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
 <main class="layout" id="gameScreen">
 <div class="boardwrap">
 <div class="board-head"><div class="score cpu"><div class="score-meta"><b id="opponentName">CPU</b><span class="deck-remain" title="残りダイス数 / 総ダイス数"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.3" y="1.3" width="13.4" height="13.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor"><circle cx="4.7" cy="4.7" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.3" cy="11.3" r="1.2"/></g></svg><span id="deckRemain1" aria-label="残りダイス数"></span></span><small id="cpuCount"></small></div><span class="hearts" id="hp1"></span></div><div class="status" id="status" role="status" aria-live="polite"></div></div>
@@ -3550,9 +3556,97 @@ function openDeckPicker(i=-1){
  $('deckInventoryTitle').textContent=deckPickSlot>=0?'入れ替えるダイス':'所持ダイス';
  $('deckInventory').showModal();
 }
+let deckCharacterSlot=-1,deckCharacterView=null,deckCharacterPage=0;
+const deckCharacterText=()=>{
+ const lang=document.documentElement?.lang||'ja';
+ return lang.startsWith('zh')?['选择角色','选择骰子','替换','添加','当前骰子','返回角色','关闭','上一页','下一页','没有可用骰子','持有','无法选择','物品骰子']:lang.startsWith('en')?['Choose character','Choose die','Replace','Add','Current die','Characters','Close','Previous','Next','No eligible dice','Owned','Unavailable','Item dice']:['キャラクターを選ぶ','ダイスを選ぶ','入れ替え','追加','現在のダイス','キャラ一覧へ','閉じる','前へ','次へ','選べるダイスがありません','所持','選択不可','アイテムダイス'];
+};
+const deckCharacterKey=d=>d.kind==='item'?'items':String(d.baseId??d.id);
+const deckCharacterOther=()=>deck.filter((_,i)=>i!==deckCharacterSlot);
+const deckCharacterAvailable=g=>g.addId!==undefined&&mayAddDeckDie(g.d,deckCharacterOther());
+function deckCharacterGroups(){
+ const map=new Map();
+ for(const g of deckEditorGroups()){
+  if(!g.qty)continue;
+  const k=deckCharacterKey(g.d);
+  if(!map.has(k))map.set(k,[]);
+  map.get(k).push(g);
+ }
+ return map;
+}
+function deckCharacterPortrait(key){
+ if(key==='items')return '<span class="deck-character-item" aria-hidden="true">◆</span>';
+ const id=Number(key),d=roster[id];
+ const icon=tournamentFaceIcons[id];
+ return icon?'<img alt="" src="'+icon+'">':directionalModelArt({...d,facing:'front'})||d.symbol;
+}
+function renderDeckCharacterPicker(){
+ const dialog=$('deckCharacterPicker'),title=$('deckCharacterTitle'),grid=$('deckCharacterChoices'),t=deckCharacterText(),groups=deckCharacterGroups(),isDice=deckCharacterView!==null;
+ const current=roster[deck[deckCharacterSlot]];
+ const heading=isDice?(deckCharacterView==='items'?t[12]:roster[Number(deckCharacterView)].name)+' · '+t[1]:t[0];
+ title.textContent=heading;
+ $('deckCharacterContext').textContent=current?t[2]+' #'+String(deckCharacterSlot+1).padStart(2,'0')+' · '+current.name+' · '+typeLabel(current):t[3]+' #'+String(deck.length+1).padStart(2,'0');
+ $('deckCharacterDetails').textContent=t[4];$('deckCharacterDetails').hidden=!current||isDice;
+ $('deckCharacterBack').textContent=t[5];$('deckCharacterBack').hidden=!isDice;
+ $('deckCharacterCancel').textContent=t[6];$('deckCharacterPrev').textContent=t[7];$('deckCharacterNext').textContent=t[8];
+ grid.classList.toggle('deck-character-variants',isDice);
+ grid.classList.toggle('deck-character-icons',!isDice);
+ let entries;
+ if(!isDice){
+  entries=[...groups].filter(([k,rows])=>rows.some(deckCharacterAvailable)).sort(([a],[b])=>a==='items'?1:b==='items'?-1:roster[Number(a)].lv-roster[Number(b)].lv||Number(a)-Number(b)).map(([k,rows])=>{
+   const name=k==='items'?t[12]:roster[Number(k)].name;
+   return '<button type="button" class="deck-character-card" data-deck-character="'+k+'"><span class="deck-character-face">'+deckCharacterPortrait(k)+'</span><b>'+name+'</b><small>'+t[10]+' '+rows.reduce((sum,g)=>sum+g.qty,0)+'</small></button>';
+  });
+ }else{
+  const order={normal:0,black:1,rare:2,item:3};
+  entries=(groups.get(deckCharacterView)||[]).slice().sort((a,b)=>order[a.d.kind]-order[b.d.kind]||a.d.id-b.d.id).map(g=>{
+   const d=g.d,ok=deckCharacterAvailable(g);
+   return '<button type="button" class="deck-character-die" data-deck-choice="'+d.id+'" data-kind="'+d.kind+'"'+(ok?'':' disabled')+'><b>'+typeLabel(d)+(d.kind==='item'?' · '+d.name:'')+'</b><small>Lv'+d.lv+(d.kind==='item'?'':'　HP '+d.hp+' / ATK '+d.atk+' / DEF '+d.def)+'</small>'+faceStrip(d.id)+'<small>'+t[10]+' '+g.qty+(ok?'':' · '+t[11])+'</small></button>';
+  });
+ }
+ const empty=$('deckCharacterEmpty');empty.hidden=entries.length>0;empty.textContent=t[9];
+ if(!dialog.open)return;
+ const width=grid.clientWidth,available=grid.clientHeight;
+ const cols=Math.max(1,Math.floor((width+6)/(isDice?164:99)));
+ const rows=Math.max(1,Math.floor((available+6)/(isDice?100:(window.innerHeight<=360?77:100))));
+ const pageSize=cols*rows,maxPage=Math.max(0,Math.ceil(entries.length/pageSize)-1);
+ deckCharacterPage=Math.min(maxPage,Math.max(0,deckCharacterPage));
+ grid.style.setProperty('--deck-picker-columns',String(cols));
+ grid.innerHTML=entries.slice(deckCharacterPage*pageSize,(deckCharacterPage+1)*pageSize).join('');
+ $('deckCharacterPrev').disabled=deckCharacterPage===0;$('deckCharacterNext').disabled=deckCharacterPage>=maxPage;
+ $('deckCharacterPage').textContent=(deckCharacterPage+1)+' / '+(maxPage+1);
+}
+function openDeckCharacterPicker(i=-1){
+ const dialog=$('deckCharacterPicker');
+ if(typeof dialog.showModal!=='function')return;
+ deckCharacterSlot=i>=0&&i<deck.length?i:-1;
+ if(deck.length>=15&&deckCharacterSlot<0)return;
+ deckCharacterView=null;deckCharacterPage=0;
+ if(!dialog.open)dialog.showModal();
+ renderDeckCharacterPicker();$('deckCharacterTitle').focus({preventScroll:true});
+}
+$('deckCharacterChoices').onclick=e=>{
+ const char=e.target.closest('[data-deck-character]');
+ if(char){deckCharacterView=char.dataset.deckCharacter;deckCharacterPage=0;renderDeckCharacterPicker();$('deckCharacterTitle').focus({preventScroll:true});return}
+ const choice=e.target.closest('[data-deck-choice]');
+ if(!choice||choice.disabled||deckCharacterView===null)return;
+ const g=(deckCharacterGroups().get(deckCharacterView)||[]).find(g=>g.d.id===Number(choice.dataset.deckChoice));
+ if(!g||!deckCharacterAvailable(g))return;
+ const slot=deckCharacterSlot;
+ if(!editDeckGroup(g.d.id,1,slot))return;
+ saveDeckLibrary();$('deckCharacterPicker').close();renderDeck();
+ const target=slot>=0?slot:deck.length-1;
+ $('deckRows').querySelector?.('[data-slot="'+target+'"]')?.focus({preventScroll:true});
+};
+$('deckCharacterCancel').onclick=()=>$('deckCharacterPicker').close();
+$('deckCharacterBack').onclick=()=>{deckCharacterView=null;deckCharacterPage=0;renderDeckCharacterPicker();$('deckCharacterTitle').focus({preventScroll:true})};
+$('deckCharacterDetails').onclick=()=>{const slot=deckCharacterSlot;$('deckCharacterPicker').close();inspectDeckSlot(slot)};
+$('deckCharacterPrev').onclick=()=>{deckCharacterPage--;renderDeckCharacterPicker()};
+$('deckCharacterNext').onclick=()=>{deckCharacterPage++;renderDeckCharacterPicker()};
+if(typeof window.addEventListener==='function')window.addEventListener('resize',()=>{if($('deckCharacterPicker').open)renderDeckCharacterPicker()},{passive:true});
 function inspectDeckSlot(i){
  const d=roster[deck[i]];
- if(!d){openDeckPicker();return}
+ if(!d){openDeckCharacterPicker();return}
  if(typeof $('deckSlotInfo').showModal!=='function')return;
  deckInspectSlot=i;$('deckSlotTitle').textContent=d.name;
  $('deckSlotBody').innerHTML='<div class="deck-detail-summary">'+(d.kind==='item'?'◆':directionalModelArt({...d,facing:'front'}))+
@@ -3561,8 +3655,8 @@ function inspectDeckSlot(i){
  $('deckSlotInfo').showModal();
 }
 $('deckTabs').onclick=e=>{const b=e.target.closest('[data-saved-deck]');if(b)switchSavedDeck(Number(b.dataset.savedDeck))};
-$('deckRows').onclick=e=>{const b=e.target.closest('[data-slot]');if(b)inspectDeckSlot(Number(b.dataset.slot))};
-$('deckAdd').onclick=()=>openDeckPicker();
+$('deckRows').onclick=e=>{const b=e.target.closest('[data-slot]');if(b)openDeckCharacterPicker(Number(b.dataset.slot))};
+$('deckAdd').onclick=()=>openDeckCharacterPicker();
 $('deckInventoryClose').onclick=()=>$('deckInventory').close();
 $('deckInventory').onclose=()=>{deckPickSlot=-1};
 $('deckSlotClose').onclick=()=>$('deckSlotInfo').close();
@@ -3571,7 +3665,7 @@ $('deckSlotRemove').onclick=()=>{
  deck.splice(deckInspectSlot,1);activePreset=-1;saveDeckLibrary();$('deckSlotInfo').close();renderDeck();
  $('deckRows').querySelector?.('[data-slot="'+deckInspectSlot+'"]')?.focus({preventScroll:true});
 };
-$('deckSlotReplace').onclick=()=>{$('deckSlotInfo').close();openDeckPicker(deckInspectSlot)};
+$('deckSlotReplace').onclick=()=>{$('deckSlotInfo').close();openDeckCharacterPicker(deckInspectSlot)};
 function renderDeck(){
  renderSavedDeck();
  $('presets').innerHTML=loanPresets().map((v,i)=>'<button data-preset="'+i+'" class="'+(activePreset===i?'on':'')+'"><b>'+v.name+'</b><small>'+v.desc+'</small></button>').join('');
@@ -4188,6 +4282,44 @@ body{height:100svh}
  #deckRows .die-face{width:16px}
 }
 
+</style><style id="gdd-character-picker-style">
+#deckCharacterPicker[open]{display:flex;flex-direction:column;gap:5px;width:min(760px,calc(100vw - 16px));height:min(96svh,500px);padding:8px;box-sizing:border-box;overflow:hidden}
+#deckCharacterPicker .phase-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;flex:none}
+#deckCharacterPicker .phase-title h2{min-width:0;font-size:17px;line-height:1.15;outline:none}
+#deckCharacterPicker button{margin:0;min-height:35px;line-height:1.2;white-space:normal}
+#deckCharacterPicker [hidden]{display:none!important}
+.deck-choice-context{display:flex;flex:none;align-items:center;gap:6px;justify-content:space-between;min-height:30px}
+.deck-choice-context p{font-size:14px;line-height:1.25;margin:0;min-width:0;overflow-wrap:anywhere}
+#deckCharacterChoices{display:grid;grid-template-columns:repeat(var(--deck-picker-columns,1),minmax(0,1fr));gap:6px;align-content:start;align-items:start;flex:1;min-height:0;overflow:hidden}
+#deckCharacterChoices button{box-sizing:border-box;min-width:0;background:#213047;color:#f4f4ff;border:1px solid #526581;border-radius:7px}
+#deckCharacterChoices button:focus-visible{outline:2px solid #e9c665}
+#deckCharacterChoices .deck-character-card{height:94px;padding:4px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.deck-character-face{width:45px;height:45px;display:grid;place-items:center;flex:none}
+.deck-character-face img,.deck-character-face .model-art{width:45px;height:45px;object-fit:contain;margin:0}
+.deck-character-item{font-size:33px;color:#72e0b0}
+.deck-character-card b{font-size:14px;line-height:1.1;overflow-wrap:anywhere;text-align:center}
+.deck-character-card small{font-size:12px;line-height:1.05}
+#deckCharacterChoices .deck-character-die{height:94px;padding:5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;--deck-rank:#a9c4df;border-color:var(--deck-rank)}
+#deckCharacterChoices .deck-character-die[data-kind="black"]{--deck-rank:#c6a7fa}
+#deckCharacterChoices .deck-character-die[data-kind="rare"]{--deck-rank:#ecc769}
+#deckCharacterChoices .deck-character-die[data-kind="item"]{--deck-rank:#64d6ae}
+.deck-character-die:disabled{opacity:.48}
+.deck-character-die b{font-size:14px;line-height:1.1;color:var(--deck-rank);text-align:center}
+.deck-character-die small{font-size:12px;line-height:1.1;text-align:center}
+.deck-character-die .face-strip{margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;width:min(100%,150px)}
+.deck-character-die .die-face{margin:0;width:100%;max-width:22px;height:22px}
+.deck-character-die .crest-symbol{width:18px;height:18px}
+#deckCharacterPages{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;flex:none;margin:0}
+#deckCharacterPages button:first-child{justify-self:end}#deckCharacterPages button:last-child{justify-self:start}
+#deckCharacterPages output{font-size:14px;font-variant-numeric:tabular-nums}
+#deckCharacterEmpty{margin:0;font-size:15px}
+#deckCharacterPicker *{-webkit-tap-highlight-color:transparent}
+@media(max-height:360px){
+ #deckCharacterChoices .deck-character-card{height:71px;padding:3px;gap:1px}
+ #deckCharacterChoices .deck-character-face,#deckCharacterChoices .deck-character-face img,#deckCharacterChoices .deck-character-face .model-art{width:33px;height:33px}
+ #deckCharacterChoices .deck-character-card b{font-size:13px}
+ #deckCharacterChoices .deck-character-card small{font-size:12px}
+}
 </style><script id="gdd-fit-ui">(()=>{
  const by=(id)=>document.getElementById(id);
  const lang=()=>document.documentElement.lang.toLowerCase().startsWith('zh')?2:document.documentElement.lang.toLowerCase().startsWith('en')?1:0;
