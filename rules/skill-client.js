@@ -246,11 +246,11 @@ function renderSkillButtons(sel,a){
  const copied=sel?.p===0?skillEngine().copied(sel):null;
  const btn=$('unitSkill'),cpy=$('unitCopiedSkill'),targeting=(pendingSkillChoice?.boardTap||pendingSkillChoice?.boardTarget||pendingSkillChoice?.fixedArea)&&pendingSkillChoice.uid===sel?.uid;
  btn.hidden=!a||k?.trigger!=='action';btn.disabled=targeting||onlineSkillSending||btn.hidden||!canUseSkill(sel)||defenseBlocked()||fxBusy();
- btn.textContent=k?.trigger==='action'?(k.op==='crestExchange'?'交換':displaySkillName(k)+'（'+names[k.type]+k.cost+'）'):'固有効果';
+ if(k?.trigger==='action'){const label=k.op==='crestExchange'?'交換':displaySkillName(k);btn.title=label;btn.innerHTML='<span class="skill-action-name">'+label+'</span><span class="skill-action-short">固有効果</span><span class="skill-action-cost">'+skillCostBadge(sel,k,false,true)+'</span>'}else btn.textContent='固有効果';
  const mine=sel?.p===0?skillEngine().itemLockPos(sel):-1;
  const lock=$('skillItemLock');lock.hidden=mine<0||!a;
  cpy.hidden=!a||copied?.trigger!=='action';cpy.disabled=targeting||onlineSkillSending||cpy.hidden||!canUseSkill(sel,true)||defenseBlocked()||fxBusy();
- cpy.textContent=copied?'コピー：'+displaySkillName(copied):'コピー効果';
+ if(copied){cpy.title='コピー：'+displaySkillName(copied);cpy.innerHTML='<span class="skill-action-name">コピー：'+displaySkillName(copied)+'</span><span class="skill-action-short">コピー効果</span><span class="skill-action-cost">'+skillCostBadge(sel,copied,true,true)+'</span>'}else cpy.textContent='コピー効果';
  if(!a||pendingSkillChoice?.uid!==sel?.uid||pendingSkillChoice?.boardTap&&!skillItemTapChoices(sel).length||pendingSkillChoice?.boardTarget&&!skillBoardTargets(sel).size)closeSkillOptions();
  const pick=pendingSkillChoice;
  if(pick?.boardTarget){

@@ -917,6 +917,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 
 #gameScreen #board .cell.reach::after{inset:0 0 auto auto;z-index:3;padding:0 1px}
 #gameScreen #board .model-unit .attack-spent{top:auto;bottom:3px;right:0}
+#matchEndingBanner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;z-index:80;pointer-events:none;background:rgba(7,9,20,.35);text-align:center;text-shadow:0 3px 7px #000;color:#ffe1a3}#matchEndingBanner strong{font-size:clamp(26px,9vmin,56px);letter-spacing:.06em;line-height:1.05}#matchEndingBanner small{font-size:clamp(13px,3.5vmin,20px);font-weight:bold;color:white}#matchEndingBanner[data-outcome=lose]{color:#d9deef}#matchEndingBanner[data-outcome=draw]{color:#e8d5ff}
 </style><style id="gdd-mode-portrait-fit">
 @media (orientation:portrait){#setup:has(#modeScreen:not([hidden])) .setup-shell{align-items:start}#setup:has(#modeScreen:not([hidden])) #modeScreen{margin-top:0}}
 @media (orientation:landscape) and (max-height:560px){#setup #modeScreen .fit-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -963,7 +964,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <path d="M106 288H326L360 301 394 288H614" stroke="url(#gddGold)" stroke-width="2"/>
 <path d="M360 287 367 294 360 301 353 294Z" fill="#f1d490"/>
 <g fill="#9d7bc4"><path d="M89 286 95 288 89 290 83 288Z"/><path d="M631 286 637 288 631 290 625 288Z"/></g>
-</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT">v124.1 · MODEFIT</span></p></div>
+</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleHelp" class="secondary">遊び方</button><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI">v124.2 · UI</span></p></div>
 <div id="starterScreen" class="menu-card starter-packs" hidden>
  <div class="menu-nav"><button id="starterBack" type="button">戻る</button><span>WELCOME PACKS</span></div>
  <h2 id="starterTitle" tabindex="-1">初回特典：15パック</h2>
@@ -1004,7 +1005,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 </dialog><div class="deck-footer"><button id="deckAdd" type="button">ダイスを追加</button><p id="deckHint"></p><button id="deckNext" class="primary">デッキ決定</button></div></div>
 <div id="difficultyScreen" class="menu-card" hidden><div class="menu-nav"><button id="difficultyBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">CPU LEVEL</div><h2>CPUの強さ</h2><div class="watch-team"><div><label for="cpuDeck">相手のデッキタイプ</label><select id="cpuDeck"></select></div></div><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="offlineDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="offlineOpeningRolls"><span>先攻の初手</span><select id="offlineOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="offlineTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="offlineDeployCap">展開上限<select id="offlineDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><button class="menu-choice" data-level="easy"><b>初級</b><small>ゆっくり攻める。召喚と進行の練習向け。</small></button><button class="menu-choice" data-level="normal"><b>中級</b><small>進軍と防衛を判断し、敵の侵入を阻止する。</small></button><button class="menu-choice" data-level="hard"><b>上級</b><small>より遠くの脅威を察知し、先回りしてコアを守る。</small></button><p>難易度によるLP・ダイス出目の補正はありません。</p></div>
 <div id="roomScreen" class="menu-card" hidden><div class="menu-nav"><button id="roomBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">ONLINE ROOM</div><h2>オンライン対戦</h2><div id="roomEntry"><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="roomDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="roomOpeningRolls"><span>先攻の初手</span><select id="roomOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="roomTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label for="roomDeployCap">展開上限<select id="roomDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><p id="roomLevel4Summary" class="muted"></p><p class="muted">ルーム参加時は作成者の設定が適用されます。</p><button id="createRoom" class="primary menu-primary">ルームを作成</button><p>または相手のルームコードを入力</p><input id="joinCode" class="room-input" maxlength="8" placeholder="コード" autocomplete="off" aria-label="ルームコード"><button id="joinRoom" class="menu-primary">ルームに参加</button></div><div id="roomWaiting" hidden><p>相手が参加するまでお待ちください。</p><div id="roomCode" class="room-code"></div><button id="copyRoom" class="secondary">コードをコピー</button></div><p id="roomStatus" class="setup-error" role="status"></p><p class="muted">同じゲームにアクセスできる相手とのフレンド対戦。</p></div>
-</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT">v124.1 · MODEFIT</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
+</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI">v124.2 · UI</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
 <main class="layout" id="gameScreen">
 <div class="boardwrap">
 <div class="board-head"><div class="score cpu"><div class="score-meta"><b id="opponentName">CPU</b><span class="deck-remain" title="残りダイス数 / 総ダイス数"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.3" y="1.3" width="13.4" height="13.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor"><circle cx="4.7" cy="4.7" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.3" cy="11.3" r="1.2"/></g></svg><span id="deckRemain1" aria-label="残りダイス数"></span></span><small id="cpuCount"></small></div><span class="hearts" id="hp1"></span></div><div class="status" id="status" role="status" aria-live="polite"></div></div>
@@ -1020,11 +1021,53 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <div class="rolls" id="rolls"></div>
 <div id="tripleNotice" class="triple-notice" hidden role="status"></div><div id="summonPanel" hidden><div class="match-summon-pickers"><button id="openSummonList" aria-haspopup="dialog" title="召喚候補を選択"></button><button id="chooseShape" class="shape-picker" aria-haspopup="dialog"></button></div><div class="actions placement-actions match-action-dock" aria-label="召喚操作"><button id="rotate">回転 90°</button><button id="mirrorShape" type="button" aria-pressed="false">左右反転</button><button id="autoPlace">おすすめ配置</button><button id="skip">見送る</button><button class="primary" id="confirm">召喚する</button></div><p id="placeHint" class="muted" aria-live="polite"></p></div>
 <div id="skillReactionBox" role="alertdialog" aria-label="氷の呪縛" hidden><p id="skillReactionText"></p><button id="skillReactionYes">発動する</button><button id="skillReactionNo">見送る</button></div><div id="actionPanel" hidden><p id="skillItemLock" class="muted" hidden>設置したスキルのアイテムが残っています。</p><div id="skillChoiceBox" hidden><label id="skillChoiceInputs">効果の対象・選択肢 <select id="skillChoiceList"></select><input id="skillTrapAmount" type="number" inputmode="numeric" aria-label="消費する罠クレスト数" hidden></label> <p id="skillPlaceHint" role="status" hidden></p> <button id="skillChoiceConfirm">発動</button> <button id="skillChoiceCancel">キャンセル</button></div><div class="actions action-row match-action-dock" aria-label="行動操作"><button id="unitSkill" hidden>固有能力</button><button id="unitCopiedSkill" hidden>コピー効果</button><button class="primary" id="end">ターン終了</button></div></div>
-<section id="detail" aria-label="ユニット詳細" hidden></section><div id="rewardPanel" class="reward-panel" hidden></div><div id="tourneyBonusPanel" class="reward-panel" hidden></div><div id="watchPanel" hidden><p id="watchEvent" class="watch-event"></p><div id="watchDetail" class="detail muted" hidden></div><div class="watch-controls match-action-dock" aria-label="観戦操作"><button id="watchPause">一時停止</button><button id="watchSpeed">速度：1倍</button><button id="watchAgain" class="primary" hidden>再観戦</button></div></div><div id="waitPanel" hidden><p id="waitMessage"></p><button id="replay" class="primary full" hidden>もう一度対戦</button><button id="tourneyRestartResult" class="full" hidden>大会を最初から</button></div>
+<div id="rewardPanel" class="reward-panel" hidden></div><div id="tourneyBonusPanel" class="reward-panel" hidden></div><div id="watchPanel" hidden><p id="watchEvent" class="watch-event"></p><div class="watch-controls match-action-dock" aria-label="観戦操作"><button id="watchPause">一時停止</button><button id="watchSpeed">速度：1倍</button><button id="watchAgain" class="primary" hidden>再観戦</button></div></div><div id="waitPanel" hidden><p id="waitMessage"></p><button id="replay" class="primary full" hidden>もう一度対戦</button><button id="tourneyRestartResult" class="full" hidden>大会を最初から</button></div>
 </section>
 <div class="desktop-log panel"><h2>バトルログ</h2><div id="log" class="log"></div></div>
 </aside>
 </main>
+<dialog id="unitInfoDialog" aria-labelledby="unitInfoTitle">
+ <header><h2 id="unitInfoTitle"></h2><button id="closeUnitInfo" type="button" autofocus>閉じる</button></header>
+ <div id="unitInfoStats"></div>
+ <div id="unitInfoBody"></div>
+</dialog>
+<style>
+#unitInfoDialog{box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 12px);margin:auto;padding:12px 16px;background:#211632;color:#f8efff;border:1px solid #c1a1df;border-radius:13px;overflow:hidden;text-align:left}
+#unitInfoDialog[open]{display:flex;flex-direction:column;gap:8px}
+#unitInfoDialog::backdrop{background:#10091bdc}
+#unitInfoDialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;position:static;padding:0;background:none;border:0}
+#unitInfoDialog h2{margin:0;font-size:clamp(18px,3.1vw,25px);line-height:1.18;color:#ffdb91;overflow-wrap:anywhere}
+#unitInfoDialog button{min-height:40px;padding:6px 18px;font-size:15px;white-space:nowrap;flex:none}
+#unitInfoStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:none}
+#unitInfoStats:empty{display:none}
+#unitInfoStats>div{display:flex;justify-content:center;align-items:baseline;gap:8px;min-width:0;padding:7px 4px;border:1px solid #66538b;border-radius:8px;background:#302448;color:#a8edff;font-size:16px;font-weight:700;white-space:nowrap}
+#unitInfoStats strong{font-size:clamp(20px,3.7vw,29px);color:#fff;line-height:1.12;font-variant-numeric:tabular-nums}
+#unitInfoBody{display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.35;min-height:0;overflow-wrap:anywhere}
+#unitInfoBody p{margin:0;font:inherit;color:inherit}
+#unitInfoBody .unit-info-status{display:flex;flex-wrap:wrap;gap:4px 10px;color:#ffe19d;font-size:14px;line-height:1.2}
+#unitInfoBody .unit-info-meta{color:#d7c6f2;font-weight:700;font-size:14px}
+#unitInfoBody .unit-info-effects{display:grid;gap:8px}
+.skill-cost-badge{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;vertical-align:middle;padding:0 3px;font-weight:700;color:#ffdd95;line-height:1.1}
+.skill-cost-badge .crest-symbol{width:1.1em;height:1.1em;vertical-align:middle}
+#unitSkill .skill-cost-badge,#unitCopiedSkill .skill-cost-badge{font-size:inherit;padding:0 2px}
+#gameScreen #control .action-row:has(#unitCopiedSkill[hidden]) #unitSkill{grid-column:1 / span 2}
+#gameScreen #control .action-row #unitSkill,#gameScreen #control .action-row #unitCopiedSkill{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px}
+.skill-action-short{display:none}
+.skill-action-cost{display:flex;justify-content:center;align-items:center;gap:0;white-space:nowrap;line-height:1;flex:none}
+.skill-action-cost .skill-cost-badge{font-size:inherit}
+@media(max-height:400px) and (orientation:landscape){
+ #gameScreen .action-row:has(#unitCopiedSkill:not([hidden])) .skill-action-short{display:inline}
+ #gameScreen .action-row:has(#unitCopiedSkill:not([hidden])) .skill-action-name{display:none}
+ #gameScreen .action-row .skill-action-name{font-size:11px;line-height:1.1}
+ #gameScreen .action-row .skill-action-short{font-size:11px;line-height:1.1}
+ #gameScreen .action-row .skill-action-cost{font-size:11px;line-height:1}
+}
+
+
+@media(orientation:landscape) and (max-height:400px){#unitInfoDialog{width:min(760px,calc(100vw - 12px));padding:8px 12px;gap:5px}#unitInfoDialog button{min-height:36px;padding:4px 16px}#unitInfoStats>div{padding:4px 6px}#unitInfoBody{font-size:15px;line-height:1.26;gap:4px}}
+@media(orientation:landscape){#unitInfoBody .unit-info-effects:has(>p:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(orientation:portrait){#unitInfoDialog{padding:14px;gap:10px}#unitInfoStats>div{flex-direction:column;align-items:center;gap:2px}}
+</style>
 <style>
 #gddTourneyScene{box-sizing:border-box;width:min(94vw,790px);max-height:92dvh;padding:10px 15px;color:#f9f0ff;background:#211632;border:1px solid #906cb1;border-radius:14px;text-align:left;overflow:auto}
 #gddTourneyScene::backdrop{background:#100a1ad9}
@@ -1430,7 +1473,7 @@ function renderReward(focusResult=false){const panel=$('rewardPanel');panel.hidd
  }
  const key=onlineSession?'room:'+onlineSession.code+':'+onlineSession.seat:tourneyLive?tournamentMatchKey(tourneyLive):null;
  if(rewardGranted===null){if(key&&Object.prototype.hasOwnProperty.call(collection.claims,key)){rewardGranted=collection.claims[key]}else{rewardGranted=rollReward();collection.counts[rewardGranted]++;if(key)collection.claims[key]=rewardGranted;saveCollection()}}
- const d=roster[rewardGranted];if(!isActiveDie(rewardGranted))return;
+ const d=roster[rewardGranted];if(!isActiveDie(rewardGranted)||endingPresentationPending())return;
  const seen=rewardPackState==='seen'||(key&&collection.openedPacks[key]===d.id);
  const opening=rewardPackState==='opening';
  const lang=document.documentElement?.lang||'ja';
@@ -1668,7 +1711,7 @@ function ensureTournamentBonus(key){
  return collection.claims[key];
 }
 function renderTournamentBonus(){
- const panel=$('tourneyBonusPanel');panel.hidden=!tourneyBonusPackKey||S.phase!=='over';if(panel.hidden)return;
+ const panel=$('tourneyBonusPanel');panel.hidden=!tourneyBonusPackKey||S.phase!=='over'||endingPresentationPending();if(panel.hidden)return;
  const key=tourneyBonusPackKey,d=roster[collection.claims[key]],seen=collection.openedPacks[key]===d?.id;
  if(!d){panel.hidden=true;return}
  const title=key.startsWith('tour:champion:')?'初優勝報酬':'再優勝報酬';
@@ -1837,7 +1880,9 @@ function campaignRecordWin(){
   }
  }
  if(!persistTournament())addLog('進行を保存できませんでした。');
- queueMicrotask(()=>{if(tourneyLive===run&&S.phase==='over')showTourneyDialogue(run,res.state,res.next)});
+ const dialogue=()=>{if(tourneyLive===run&&S.phase==='over')showTourneyDialogue(run,res.state,res.next)};
+ if(endingPresentationPending())endingPresentation.dialogue=dialogue;else queueMicrotask(dialogue);
+
  return true;
 }
 const loanLowSkill=[null,null,42,38,41,37,50];
@@ -1963,6 +2008,33 @@ $('playerAutoToggle').onclick=togglePlayerAuto;
 function player(ids=presets[0].ids){return {hp:3,pool:ids.filter(isActiveDie),crest:{move:0,attack:0,def:0,magic:0,trap:0},summons:0,autoDef:true}}
 
 let fxQueue=[],fxActive=null,fxTimer=null,fxLayer=null,fxGeneration=0,turnFx=[],fxWaiters=[];
+const MATCH_END_DWELL_MS=1000,MATCH_END_LP_MS=300;
+let endingPresentation=null;
+function clearEndingPresentation(){if(endingPresentation)clearTimeout(endingPresentation.timer);endingPresentation=null;$('matchEndingBanner')?.remove()}
+function endingPresentationPending(){return S.phase==='over'&&!!endingPresentation&&endingPresentation.match===S&&!endingPresentation.ready}
+function prepareEndingPresentation(){
+ if(S.phase!=='over'||!fxEnabled()||endingPresentation?.match===S)return;
+ clearEndingPresentation();
+ const state={match:S,epoch:fxGeneration,ready:false,stage:'fx',timer:null,dialogue:null};
+ endingPresentation=state;
+ const current=()=>endingPresentation===state&&state.match===S&&state.epoch===fxGeneration&&S.phase==='over'&&!$('gameScreen').hidden;
+ // In receiveRoom(), replay FX is queued immediately after showGame()/render().
+ // Wait one microtask so the actual replay queue is included as well.
+ queueMicrotask(()=>{if(!current())return;afterFx(()=>{if(!current())return;state.stage='lp';render();state.timer=setTimeout(()=>{if(!current())return;state.stage='result';render();state.timer=setTimeout(()=>{if(!current())return;state.ready=true;state.stage='complete';render();if(current()&&state.dialogue)state.dialogue()},MATCH_END_DWELL_MS)},MATCH_END_LP_MS)})});
+}
+function showEndingBanner(){
+ let banner=$('matchEndingBanner');
+ if(!endingPresentationPending()||endingPresentation.stage!=='result'){banner?.remove();return}
+ if(!banner){
+  banner=document.createElement('div');banner.id='matchEndingBanner';banner.setAttribute('role','status');banner.setAttribute('aria-live','polite');
+  $('board').parentElement.appendChild(banner);
+ }
+ const result=watching?(watchDraw?'DRAW':cpuLabel(S.winner)+' WINS'):S.winner===0?'YOU WIN':'YOU LOSE';
+ const local=watching?(watchDraw?defenseText('引き分け','Draw','平局'):cpuLabel(S.winner)+defenseText('の勝利！',' wins!','获胜！')):S.winner===0?defenseText('勝利！','Victory!','胜利！'):defenseText('敗北…','Defeat','失败');
+ banner.dataset.outcome=watchDraw?'draw':!watching&&S.winner===1?'lose':'win';
+ banner.innerHTML='<strong>'+result+'</strong><small>'+local+'</small>';
+}
+
 const fxEnabled=()=>typeof document.createElement==='function'&&typeof document.querySelector==='function';
 const fxBusy=()=>!!fxActive||fxQueue.length>0;
 const SUMMON_GLOW_MS=500,SUMMON_CARD_MS=1200,SUMMON_ARRIVAL_MS=220;
@@ -1972,7 +2044,7 @@ function movementPath(start,end,found){if(found.paths?.has(end))return found.pat
 function recordFx(event){if(onlineSession&&S.turn===0&&turnFx.length<80&&JSON.stringify(turnFx).length+JSON.stringify(event).length<18000)turnFx.push(event);if(fxEnabled()){fxQueue.push(event);playNextFx()} }
 function afterFx(fn){if(fxBusy())fxWaiters.push(fn);else fn()}
 function finishFxWaiters(){if(!fxBusy()){const pending=fxWaiters.splice(0);for(const fn of pending)fn()}}
-function clearFx(){fxWaiters=[];fxGeneration++;clearTimeout(fxTimer);fxTimer=null;fxQueue=[];fxActive=null;fxLayer?.remove();fxLayer=null;if(fxEnabled()){$('board')?.removeAttribute('aria-busy');document.querySelectorAll('.fx-moving').forEach(e=>e.classList.remove('fx-moving'))}}
+function clearFx(){clearEndingPresentation();fxWaiters=[];fxGeneration++;clearTimeout(fxTimer);fxTimer=null;fxQueue=[];fxActive=null;fxLayer?.remove();fxLayer=null;if(fxEnabled()){$('board')?.removeAttribute('aria-busy');document.querySelectorAll('.fx-moving').forEach(e=>e.classList.remove('fx-moving'))}}
 function fxVisibility(){if(!fxEnabled())return;document.querySelectorAll('.fx-moving').forEach(e=>e.classList.remove('fx-moving'));if(!fxActive||fxActive.kind==='skill-effect')return;let i=null;if(fxActive.kind==='summon'){const u=S.units.find(u=>u.uid===fxActive.uid&&u.p===fxActive.p);i=u?.pos??null}else if(!fxActive.replay){i=fxActive.kind==='move'?fxActive.to:fxActive.from}if(i!==null&&at(i)?.uid===fxActive.uid)$('board').querySelector('[data-cell="'+i+'"]')?.classList.add('fx-moving')}
 function fxPoint(i,arena){const el=$('board').querySelector('[data-cell="'+i+'"]');if(!el)return null;const b=el.getBoundingClientRect(),a=arena.getBoundingClientRect();return {x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2,w:b.width,h:b.height}}
 function fxActor(e,attack=false){if(typeof e.uid==='string'&&/^master[01]$/.test(e.uid))return coreArt(e.p);const u={...roster[e.id],p:e.p,uid:e.uid,facing:e.facing};if(attack)attackPoses.set(u,true);return directionalModelArt(u)||'<span class="fx-fallback">'+(roster[e.id]?.symbol||'◆')+'</span>'}
@@ -2130,7 +2202,7 @@ function moveFx(u,from,path,steps){recordFx({kind:'move',id:u.id,uid:u.uid,p:u.p
 function hitFx(u,i,target,dmg,ko){recordFx({kind:'hit',id:u.id,uid:u.uid,p:u.p,from:u.pos,to:i,target,dmg,ko,facing:unitFacing(u)})}
 function flipFx(e){if(e.kind==='skill-effect')return {...e,p:1-e.p,marks:e.marks.map(m=>({...m,pos:N-1-m.pos})),...(Number.isInteger(e.caster)?{caster:N-1-e.caster}:{})};return {...e,p:1-e.p,from:N-1-e.from,to:N-1-e.to,...(e.path?{path:e.path.map(i=>N-1-i)}:{}),...(e.cells?{cells:e.cells.map(i=>N-1-i)}:{}),facing:reverseFacing(e.facing)}}
 
-function reset(){campaignBattle=null;tourneyLive=null;tourneyOutcome=null;tourneyBonusPackKey=null;tourneyBonusBusy=false;campaignWinChecked=false;campaignBonus=[false,false];inspectMode=false;detailUnitId=null;closeSkillOptions();resetItemFeedback();resetPlayerAuto();clearDefense();usage.reset();clearFx();turnFx=[];rewardEligible=false;rewardGranted=null;onlineRewardConfirmed=false;rewardPackState='ready';cancelRoll();cancelDeployment();$('shapeDialog').hidden=true;draftDice=null;$('diceDialog').hidden=true;clearTimeout(timer);seq=0;S={board:Array(N).fill(-1),items:Array(N).fill(null),grave:[],players:[player(deck),player(presets[difficulty==='easy'?1:difficulty==='hard'&&deck.some(id=>roster[id].kind!=='normal')?6:difficulty==='hard'?2:0].ids)],units:[],turn:0,round:1,phase:'roll',rules:{...matchRules},rollsUsed:0,attacked:[],skillUsed:[],turnDeployments:[0,0],dice:deck.slice(0,3),result:[],options:[],normalOptions:[],upgradeOptions:[],triple:false,summon:null,shape:0,rotation:0,anchor:null,tapAnchor:null,selected:null,mode:'move',log:[],winner:null};addLog('対戦開始。ダイスを3個選択しよう。');render()}
+function reset(){closeUnitInfo();campaignBattle=null;tourneyLive=null;tourneyOutcome=null;tourneyBonusPackKey=null;tourneyBonusBusy=false;campaignWinChecked=false;campaignBonus=[false,false];inspectMode=false;detailUnitId=null;closeSkillOptions();resetItemFeedback();resetPlayerAuto();clearDefense();usage.reset();clearFx();turnFx=[];rewardEligible=false;rewardGranted=null;onlineRewardConfirmed=false;rewardPackState='ready';cancelRoll();cancelDeployment();$('shapeDialog').hidden=true;draftDice=null;$('diceDialog').hidden=true;clearTimeout(timer);seq=0;S={board:Array(N).fill(-1),items:Array(N).fill(null),grave:[],players:[player(deck),player(presets[difficulty==='easy'?1:difficulty==='hard'&&deck.some(id=>roster[id].kind!=='normal')?6:difficulty==='hard'?2:0].ids)],units:[],turn:0,round:1,phase:'roll',rules:{...matchRules},rollsUsed:0,attacked:[],skillUsed:[],turnDeployments:[0,0],dice:deck.slice(0,3),result:[],options:[],normalOptions:[],upgradeOptions:[],triple:false,summon:null,shape:0,rotation:0,anchor:null,tapAnchor:null,selected:null,mode:'move',log:[],winner:null};addLog('対戦開始。ダイスを3個選択しよう。');render()}
 function addLog(t){S.log.unshift(t);S.log=S.log.slice(0,50)}
 const at=i=>S.units.find(u=>u.pos===i);const own=(i,p)=>S.board[i]===p||i===masters[p];
 function coords(anchor,shape,rot){const[x,y]=xy(anchor);return shapes[shape].map(([a,b])=>{for(let k=0;k<rot;k++)[a,b]=[-b,a];return idx(x+a,y+b)})}
@@ -2584,7 +2656,7 @@ function createSkillEngine({state,ply,width=13,height=19,random=Math.random,item
   }
   return null;
  }
- return {tenNamesWinner,choices,areaTiles,perform,itemLockPos,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,guardPlan,guardOutcome,silenced,stopped,scale,hurt,dealt,remove,copied};
+ return {tenNamesWinner,choices,areaTiles,perform,itemLockPos,answerDefeat,regeneration,moveCost,moveBundle,effectiveAttack,effectiveDefense,adjustedDamage,guardPlan,guardOutcome,silenced,stopped,scale,hurt,dealt,remove,copied,cost,exchangeCost};
 }
 
 const unitSkills=Object.fromEntries(Object.entries(skillCatalog).map(([id])=>[id,skillForRules(Number(id),undefined)]));
@@ -2837,11 +2909,11 @@ function renderSkillButtons(sel,a){
  const copied=sel?.p===0?skillEngine().copied(sel):null;
  const btn=$('unitSkill'),cpy=$('unitCopiedSkill'),targeting=(pendingSkillChoice?.boardTap||pendingSkillChoice?.boardTarget||pendingSkillChoice?.fixedArea)&&pendingSkillChoice.uid===sel?.uid;
  btn.hidden=!a||k?.trigger!=='action';btn.disabled=targeting||onlineSkillSending||btn.hidden||!canUseSkill(sel)||defenseBlocked()||fxBusy();
- btn.textContent=k?.trigger==='action'?(k.op==='crestExchange'?'交換':displaySkillName(k)+'（'+names[k.type]+k.cost+'）'):'固有効果';
+ if(k?.trigger==='action'){const label=k.op==='crestExchange'?'交換':displaySkillName(k);btn.title=label;btn.innerHTML='<span class="skill-action-name">'+label+'</span><span class="skill-action-short">固有効果</span><span class="skill-action-cost">'+skillCostBadge(sel,k,false,true)+'</span>'}else btn.textContent='固有効果';
  const mine=sel?.p===0?skillEngine().itemLockPos(sel):-1;
  const lock=$('skillItemLock');lock.hidden=mine<0||!a;
  cpy.hidden=!a||copied?.trigger!=='action';cpy.disabled=targeting||onlineSkillSending||cpy.hidden||!canUseSkill(sel,true)||defenseBlocked()||fxBusy();
- cpy.textContent=copied?'コピー：'+displaySkillName(copied):'コピー効果';
+ if(copied){cpy.title='コピー：'+displaySkillName(copied);cpy.innerHTML='<span class="skill-action-name">コピー：'+displaySkillName(copied)+'</span><span class="skill-action-short">コピー効果</span><span class="skill-action-cost">'+skillCostBadge(sel,copied,true,true)+'</span>'}else cpy.textContent='コピー効果';
  if(!a||pendingSkillChoice?.uid!==sel?.uid||pendingSkillChoice?.boardTap&&!skillItemTapChoices(sel).length||pendingSkillChoice?.boardTarget&&!skillBoardTargets(sel).size)closeSkillOptions();
  const pick=pendingSkillChoice;
  if(pick?.boardTarget){
@@ -3498,10 +3570,60 @@ function cpuStep(side,goal=cpuGoalDistances(side),allowMirror=true){
 function cpuActions(){const goal=cpuGoalDistances(1);let guard=0;const epoch=fxGeneration;function finish(){if(epoch!==fxGeneration)return;if(S.winner!==null){render();return}S.turn=0;S.round++;S.phase='roll';beginTurn();S.selected=null;S.dice=fillDice(0,S.dice);addLog('ターン '+S.round+'：あなたの番');render()}
  const limit=difficulty==='easy'?3:100;function syncStep(){while(guard++<limit&&S.winner===null){if(!cpuStep(1,goal,guard<limit))break;if(localDefense){defenseContinue=syncStep;return}}finish()}if(!fxEnabled()){syncStep();return}function step(){if(epoch!==fxGeneration)return;if(fxBusy()){timer=setTimeout(step,pace(60));return}if(guard++>=limit||S.winner!==null){finish();return}const mark=cpuStep(1,goal,guard<limit);if(!mark){finish();return}render();if(localDefense){defenseContinue=step;return}timer=setTimeout(step,fxActive?fxDuration(fxActive)+pace(40):pace(120))}step()}
 function endTurn(){if(watching||deploymentBusy||fxBusy()||defenseBlocked())return;if(S.turn!==0||S.phase!=='action')return;S.turn=1;S.phase='cpu';if(!onlineSession)beginTurn();S.selected=null;render();if(onlineSession){submitOnline();return}timer=setTimeout(cpuTurn,pace(550))}
-let inspectMode=false,detailUnitId=null;
-function openUnitInfo(u){
- if(!u||defenseBlocked())return;
- detailUnitId=u.uid;render();
+let inspectMode=false,detailUnitId=null,unitInfoRef=null,unitInfoMarkup='';
+const unitInfoTranslations={"コピーした自動効果は発動しません":["Copied automatic effect does not activate.","复制的自动效果不会发动。"],"永続：毎ターンHPを10回復":["Passive: Heal 10 HP every turn.","永续：每回合恢复10点HP。"],"特殊マス：ランダムアイテム":["Special tile: Random item.","特殊格：随机道具。"],"白":["White","白骰"],"黒":["Black","黑骰"],"レアブラック":["Rare Black","稀有黑骰"],"アイテム専用":["Item","道具专用"],"通常攻撃：攻撃済み":["Basic attack: Used","普通攻击：已用"],"通常攻撃：未使用":["Basic attack: Unused","普通攻击：未用"],"移動不可":["Cannot move","无法移动"],"効果使用不可":["Cannot use effects","无法使用效果"],"コピー：":["Copied skill: ","复制技能："],"閉じる":["Close","关闭"],"ダンジョンマスター":["Dungeon Master","迷宫大师"],"コア":["Core","核心"],"ATK 10。移動不可。攻撃を受けるたびハート1個を失う。":["ATK 10. Cannot move. Lose 1 heart each time attacked.","攻击力10。无法移动。每次受到攻击失去1颗心。"],"攻撃を受けるたびハート1個を失う。":["Lose 1 heart each time attacked.","每次受到攻击失去1颗心。"],"召喚時：魔法クレスト +1":["On summon: +1 Magic Crest.","召唤时：魔法纹章+1。"],"召喚時：罠クレスト +1":["On summon: +1 Trap Crest.","召唤时：陷阱纹章+1。"],"召喚時：移動クレスト +1":["On summon: +1 Movement Crest.","召唤时：移动纹章+1。"],"召喚時：攻撃クレスト +1":["On summon: +1 Attack Crest.","召唤时：攻击纹章+1。"],"召喚時：防御クレスト +1":["On summon: +1 Defense Crest.","召唤时：防御纹章+1。"],"行動中：幻惑の灯火［罠1］（次の相手ターン、選んだ敵1体の移動・効果の必要クレスト＋1）":["Action: Bewitching Flame [Trap 1]. During the opponent’s next turn, a chosen enemy pays 1 extra crest to move or activate effects.","行动中：迷惑灯火［陷阱1］。对手下回合中，选择的1个敌方单位移动或发动效果所需纹章+1。"],"次の相手ターン、選んだ敵1体の移動・効果の必要クレスト＋1":["During the opponent’s next turn, a chosen enemy pays 1 extra crest to move or activate effects.","对手下回合中，选择的1个敌方单位移动或发动效果所需纹章+1。"],"幻惑の灯火":["Bewitching Flame","迷惑灯火"],"行動中：闇からの奇襲［罠1］（敵が隣接し、敵の移動クレストが1以上なら、敵の移動−2・自分の移動＋1）":["Action: Ambush from Darkness [Trap 1]. If an enemy is adjacent and has at least 1 Movement Crest, remove 2 enemy Movement Crests and gain 1 yourself.","行动中：暗夜奇袭［陷阱1］。若相邻敌方拥有至少1个移动纹章，其移动纹章-2，己方+1。"],"敵が隣接し、敵の移動クレストが1以上なら、敵の移動−2・自分の移動＋1":["If an enemy is adjacent and has at least 1 Movement Crest, remove 2 enemy Movement Crests and gain 1 yourself.","若相邻敌方拥有至少1个移动纹章，其移动纹章-2，己方+1。"],"闇からの奇襲":["Ambush from Darkness","暗夜奇袭"],"通常攻撃を受ける時：雪の城壁（通常攻撃を受ける時、防御クレストを任意の数だけ消費し、1個につき10ダメージ軽減。0ダメージになる分まで使用可能）":["When hit: Snow Rampart. Spend any number of Defense Crests to reduce normal attack damage by 10 each, down to 0.","受到普通攻击时：雪之城墙。任意消耗防御纹章，每个减少10点伤害，最多减至0。"],"通常攻撃を受ける時、防御クレストを任意の数だけ消費し、1個につき10ダメージ軽減。0ダメージになる分まで使用可能":["Spend any number of Defense Crests to reduce normal attack damage by 10 each, down to 0.","任意消耗防御纹章，每个减少10点伤害，最多减至0。"],"雪の城壁":["Snow Rampart","雪之城墙"],"行動中：クレスト交換［同種2個］（同じ種類のクレスト2個を消費し、異なる種類のクレスト1個を得る）":["Action: Crest Exchange [2 of one type]. Spend 2 crests of one type to gain 1 crest of a different type.","行动中：纹章交换［同类2］。消耗2个同类纹章，获得1个不同种类的纹章。"],"同じ種類のクレスト2個を消費し、異なる種類のクレスト1個を得る":["Spend 2 crests of one type to gain 1 crest of a different type.","消耗2个同类纹章，获得1个不同种类的纹章。"],"クレスト交換":["Crest Exchange","纹章交换"],"撃破された時：氷の呪縛［魔法2］（自身が倒された時、倒した敵を退場まで移動・効果使用不可にする）":["On Defeat: Ice Binding [Magic 2]. The enemy that defeats this unit cannot move or activate effects until it leaves the field.","被击败时：冰之束缚［魔法2］。击败此单位的敌人直至离场前无法移动或发动效果。"],"自身が倒された時、倒した敵を退場まで移動・効果使用不可にする":["The enemy that defeats this unit cannot move or activate effects until it leaves the field.","击败此单位的敌人直至离场前无法移动或发动效果。"],"氷の呪縛":["Ice Binding","冰之束缚"],"行動中：呪縛の魔法陣［魔法2］（選んだ敵1体は2ターン移動不可）":["Action: Binding Magic Circle [Magic 2]. A chosen enemy cannot move for 2 turns.","行动中：束缚魔法阵［魔法2］。选择的1个敌方单位2回合内无法移动。"],"選んだ敵1体は2ターン移動不可":["A chosen enemy cannot move for 2 turns.","选择的1个敌方单位2回合内无法移动。"],"呪縛の魔法陣":["Binding Magic Circle","束缚魔法阵"],"行動中：黒猫の爪［攻撃1］（自身の攻撃力＋5（永続））":["Action: Black Cat Claw [Attack 1]. This unit permanently gains 5 ATK.","行动中：黑猫之爪［攻击1］。自身攻击力永久+5。"],"自身の攻撃力＋5（永続）":["This unit permanently gains 5 ATK.","自身攻击力永久+5。"],"黒猫の爪":["Black Cat Claw","黑猫之爪"],"行動中：人形の操糸［罠1］（隣接する敵の攻撃力−5、自身の防御力＋5（永続））":["Action: Puppet Strings [Trap 1]. An adjacent enemy loses 5 ATK and this unit gains 5 DEF, permanently.","行动中：人偶操线［陷阱1］。相邻敌方攻击力-5，自身防御力+5（永久）。"],"隣接する敵の攻撃力−5、自身の防御力＋5（永続）":["An adjacent enemy loses 5 ATK and this unit gains 5 DEF, permanently.","相邻敌方攻击力-5，自身防御力+5（永久）。"],"人形の操糸":["Puppet Strings","人偶操线"],"行動中：狐火の幻惑［罠1］（召喚済みの自分または敵のスキルを今のターン得る。発動コストは通常どおり）":["Action: Foxfire Illusion [Trap 1]. Copy the skill of a summoned ally or enemy for this turn. Its normal activation cost applies.","行动中：狐火幻惑［陷阱1］。本回合获得已召唤的己方或敌方单位的技能，正常支付发动费用。"],"召喚済みの自分または敵のスキルを今のターン得る。発動コストは通常どおり":["Copy the skill of a summoned ally or enemy for this turn. Its normal activation cost applies.","本回合获得已召唤的己方或敌方单位的技能，正常支付发动费用。"],"狐火の幻惑":["Foxfire Illusion","狐火幻惑"],"行動中：仲間を呼ぶ［罠2］（次のターンまで、自身以外の味方は移動クレスト1個で2マス移動できる）":["Action: Call Friends [Trap 2]. Until the next turn, other allies can move 2 tiles per Movement Crest.","行动中：呼唤同伴［陷阱2］。直到下回合，其他己方单位每个移动纹章可移动2格。"],"次のターンまで、自身以外の味方は移動クレスト1個で2マス移動できる":["Until the next turn, other allies can move 2 tiles per Movement Crest.","直到下回合，其他己方单位每个移动纹章可移动2格。"],"仲間を呼ぶ":["Call Friends","呼唤同伴"],"永続：歓迎の踊り（縦横に数えて2マス以内にいる他のモンスター1体につき、自分の攻撃力＋10。敵・味方ともに数える）":["Passive: Welcome Dance. Gain 10 ATK for each other monster within 2 orthogonal steps, allies and enemies alike.","永续：欢迎之舞。纵横2格以内每有1个其他怪兽，自身攻击力+10，敌我均计入。"],"縦横に数えて2マス以内にいる他のモンスター1体につき、自分の攻撃力＋10。敵・味方ともに数える":["Gain 10 ATK for each other monster within 2 orthogonal steps, allies and enemies alike.","纵横2格以内每有1个其他怪兽，自身攻击力+10，敌我均计入。"],"歓迎の踊り":["Welcome Dance","欢迎之舞"],"行動中：喰鬼の一撃［攻撃3］（味方1体の攻撃力＋（場の味方数×5）（永続））":["Action: Ghoul Strike [Attack 3]. Choose an ally; it permanently gains ATK equal to 5 × number of allies on the field.","行动中：食鬼一击［攻击3］。选择1个己方单位，其攻击力永久增加场上己方单位数×5。"],"味方1体の攻撃力＋（場の味方数×5）（永続）":["Choose an ally; it permanently gains ATK equal to 5 × number of allies on the field.","选择1个己方单位，其攻击力永久增加场上己方单位数×5。"],"喰鬼の一撃":["Ghoul Strike","食鬼一击"],"行動中：うっかり力持ち［攻撃1］（自身を角に含む2×2マスを選び、自身以外のモンスターに10ダメージ）":["Action: Clumsy Strength [Attack 1]. Choose a 2×2 area with this unit at a corner. Deal 10 damage to every other monster in that area.","行动中：莽撞怪力［攻击1］。选择以自身为一角的2×2区域，对区域内其他怪兽造成10点伤害。"],"自身を角に含む2×2マスを選び、自身以外のモンスターに10ダメージ":["Choose a 2×2 area with this unit at a corner. Deal 10 damage to every other monster in that area.","选择以自身为一角的2×2区域，对区域内其他怪兽造成10点伤害。"],"うっかり力持ち":["Clumsy Strength","莽撞怪力"],"永続：吸血再生（相手モンスターにダメージを与えるたびHPを5回復）":["Passive: Vampire Regeneration. Heal 5 HP each time this unit damages an enemy monster.","永续：吸血再生。每次对敌方怪兽造成伤害时恢复5点HP。"],"相手モンスターにダメージを与えるたびHPを5回復":["Heal 5 HP each time this unit damages an enemy monster.","每次对敌方怪兽造成伤害时恢复5点HP。"],"吸血再生":["Vampire Regeneration","吸血再生"],"行動中：魅惑の奸計［魔法1］（上下左右の空いている通路マスに選んだアイテムを配置。前に置いたスキルのアイテムが残っている間は再設置不可）":["Action: Alluring Scheme [Magic 1]. Place a chosen item on an empty orthogonally adjacent path tile. Cannot place again while the previous skill item remains.","行动中：魅惑奸计［魔法1］。在上下左右空置的通路格放置指定道具。上次技能道具仍在时不可再次放置。"],"上下左右の空いている通路マスに選んだアイテムを配置。前に置いたスキルのアイテムが残っている間は再設置不可":["Place a chosen item on an empty orthogonally adjacent path tile. Cannot place again while the previous skill item remains.","在上下左右空置的通路格放置指定道具。上次技能道具仍在时不可再次放置。"],"魅惑の奸計":["Alluring Scheme","魅惑奸计"],"行動中：死神の鎌［罠1］（選んだ種類の相手クレストを−2）":["Action: Reaper’s Scythe [Trap 1]. Remove 2 opponent crests of the chosen type.","行动中：死神镰刀［陷阱1］。对手指定种类的纹章-2。"],"選んだ種類の相手クレストを−2":["Remove 2 opponent crests of the chosen type.","对手指定种类的纹章-2。"],"死神の鎌":["Reaper’s Scythe","死神镰刀"],"行動中：震月の咆哮［攻撃1］（罠クレストを任意の数消費し、周囲9×9マス以内の敵に消費数×2ダメージ）":["Action: Moonquake Roar [Attack 1]. Spend any number of Trap Crests; deal 2 damage per crest spent to enemies in the surrounding 9×9 area.","行动中：震月咆哮［攻击1］。任意消耗陷阱纹章，对周围9×9格内敌方造成消耗数×2点伤害。"],"罠クレストを任意の数消費し、周囲9×9マス以内の敵に消費数×2ダメージ":["Spend any number of Trap Crests; deal 2 damage per crest spent to enemies in the surrounding 9×9 area.","任意消耗陷阱纹章，对周围9×9格内敌方造成消耗数×2点伤害。"],"震月の咆哮":["Moonquake Roar","震月咆哮"],"行動中：雪原の漢道［防御2］（選んだ味方1体の被ダメージを、次のターンまで30軽減）":["Action: Snowfield Resolve [Defense 2]. Reduce damage taken by a chosen ally by 30 until the next turn.","行动中：雪原男道［防御2］。选择的1个己方单位直到下回合受到的伤害减少30。"],"選んだ味方1体の被ダメージを、次のターンまで30軽減":["Reduce damage taken by a chosen ally by 30 until the next turn.","选择的1个己方单位直到下回合受到的伤害减少30。"],"雪原の漢道":["Snowfield Resolve","雪原男道"],"行動中：突撃［移動1］（選んだ1方向に最大3マス直進。曲がる・駒を飛び越すことはできない）":["Action: Charge [Movement 1]. Move up to 3 tiles straight in a chosen direction. No turning or jumping over units.","行动中：突击［移动1］。沿选定方向直行最多3格，不可转弯或越过单位。"],"選んだ1方向に最大3マス直進。曲がる・駒を飛び越すことはできない":["Move up to 3 tiles straight in a chosen direction. No turning or jumping over units.","沿选定方向直行最多3格，不可转弯或越过单位。"],"突撃":["Charge","突击"],"行動中：夢魔の誘惑［魔法3］（隣接するモンスター1体に20ダメージ）":["Action: Dream Temptation [Magic 3]. Deal 20 damage to an adjacent monster.","行动中：梦魔诱惑［魔法3］。对相邻1个怪兽造成20点伤害。"],"隣接するモンスター1体に20ダメージ":["Deal 20 damage to an adjacent monster.","对相邻1个怪兽造成20点伤害。"],"夢魔の誘惑":["Dream Temptation","梦魔诱惑"],"行動中：妖精の悪戯［魔法1］（自身か隣接する味方1体のHPを10回復、または隣接する敵1体に10ダメージ）":["Action: Fairy Mischief [Magic 1]. Heal this unit or an adjacent ally by 10 HP, or deal 10 damage to an adjacent enemy.","行动中：妖精恶作剧［魔法1］。自身或相邻1个己方单位恢复10点HP，或对相邻1个敌方造成10点伤害。"],"自身か隣接する味方1体のHPを10回復、または隣接する敵1体に10ダメージ":["Heal this unit or an adjacent ally by 10 HP, or deal 10 damage to an adjacent enemy.","自身或相邻1个己方单位恢复10点HP，或对相邻1个敌方造成10点伤害。"],"妖精の悪戯":["Fairy Mischief","妖精恶作剧"],"行動中：死者の行進［防御1］（自分の移動クレスト＋2）":["Action: March of the Dead [Defense 1]. Gain 2 Movement Crests.","行动中：死者行进［防御1］。己方移动纹章+2。"],"自分の移動クレスト＋2":["Gain 2 Movement Crests.","己方移动纹章+2。"],"死者の行進":["March of the Dead","死者行进"],"行動中：誘惑の歌声［罠2］（次のターン、相手の全クレスト消費が2倍）":["Action: Siren Song [Trap 2]. Double all opponent crest costs next turn.","行动中：诱惑歌声［陷阱2］。下回合对手所有纹章消耗加倍。"],"次のターン、相手の全クレスト消費が2倍":["Double all opponent crest costs next turn.","下回合对手所有纹章消耗加倍。"],"誘惑の歌声":["Siren Song","诱惑歌声"],"相手の効果発動時：効果無効［防御2］（相手ターンに相手が行動効果を発動した時、防御クレスト2個を消費して自動で無効（各相手ターン1回））":["On enemy action effect: Effect Negation [Defense 2]. During the opponent’s turn, automatically spend 2 Defense Crests to negate an opponent action effect (once per opponent turn).","对手发动效果时：效果无效［防御2］。对手回合内，其发动行动效果时自动消耗2个防御纹章使之无效（每个对手回合1次）。"],"相手ターンに相手が行動効果を発動した時、防御クレスト2個を消費して自動で無効（各相手ターン1回）":["During the opponent’s turn, automatically spend 2 Defense Crests to negate an opponent action effect (once per opponent turn).","对手回合内，其发动行动效果时自动消耗2个防御纹章使之无效（每个对手回合1次）。"],"効果無効":["Effect Negation","效果无效"],"行動中：鬼火の花火［魔法1］（隣接する敵1体に5ダメージ）":["Action: Will-o’-the-Wisp Fireworks [Magic 1]. Deal 5 damage to one adjacent enemy.","行动中：鬼火烟花［魔法1］。对相邻1个敌方单位造成5点伤害。"],"隣接する敵1体に5ダメージ":["Deal 5 damage to one adjacent enemy.","对相邻1个敌方单位造成5点伤害。"],"鬼火の花火":["Will-o’-the-Wisp Fireworks","鬼火烟花"],"行動中：超突撃［移動2］（向きに関係なく、選んだ進行方向（上下左右）へ最大5マス直進。敵モンスターに当たって止まると20ダメージ）":["Action: Super Charge [Movement 2]. Move straight up to 5 tiles in a chosen cardinal direction regardless of facing. Deal 20 damage to an enemy monster that stops the charge.","行动中：超突击［移动2］。不受朝向限制，沿选定上下左右方向直行最多5格，撞到敌方怪兽而停止时造成20点伤害。"],"向きに関係なく、選んだ進行方向（上下左右）へ最大5マス直進。敵モンスターに当たって止まると20ダメージ":["Move straight up to 5 tiles in a chosen cardinal direction regardless of facing. Deal 20 damage to an enemy monster that stops the charge.","不受朝向限制，沿选定上下左右方向直行最多5格，撞到敌方怪兽而停止时造成20点伤害。"],"超突撃":["Super Charge","超突击"],"行動中：夢魔の蠱惑［魔法3］（隣接するモンスター1体に味方の数×20ダメージ（最大50））":["Action: Succubus Allure [Magic 3]. Deal 20 damage per ally to one adjacent monster, up to 50.","行动中：梦魔蛊惑［魔法3］。对相邻1个怪兽造成己方单位数×20点伤害（最多50）。"],"隣接するモンスター1体に味方の数×20ダメージ（最大50）":["Deal 20 damage per ally to one adjacent monster, up to 50.","对相邻1个怪兽造成己方单位数×20点伤害（最多50）。"],"夢魔の蠱惑":["Succubus Allure","梦魔蛊惑"],"行動中：九尾の幻惑［罠2］（召喚済みのスキルを今のターン得る。通常の発動コスト不要。消費数に比例する分は消費する）":["Action: Nine-Tailed Illusion [Trap 2]. Copy a summoned skill for this turn without its normal activation cost. Any variable crest cost still applies.","行动中：九尾幻惑［陷阱2］。本回合获得已召唤的技能，无需正常发动费用，但仍需支付与消耗数量成比例的费用。"],"召喚済みのスキルを今のターン得る。通常の発動コスト不要。消費数に比例する分は消費する":["Copy a summoned skill for this turn without its normal activation cost. Any variable crest cost still applies.","本回合获得已召唤的技能，无需正常发动费用，但仍需支付与消耗数量成比例的费用。"],"九尾の幻惑":["Nine-Tailed Illusion","九尾幻惑"],"永続：吸血蘇生（相手モンスターにダメージを与えるたびHPを10回復）":["Passive: Vampire Revival. Heal 10 HP each time this unit damages an enemy monster.","永续：吸血苏生。每次对敌方怪兽造成伤害时恢复10点HP。"],"相手モンスターにダメージを与えるたびHPを10回復":["Heal 10 HP each time this unit damages an enemy monster.","每次对敌方怪兽造成伤害时恢复10点HP。"],"吸血蘇生":["Vampire Revival","吸血苏生"],"永続：十の同盟（自分の場に名前の異なるモンスターが10体以上揃った時、勝利する（この駄天使も1体として数える））":["Passive: Alliance of Ten. Win when you control at least 10 monsters with different names, counting this Fallen Angel.","永续：十之同盟。己方场上有至少10个不同名称的怪兽时获胜（本堕天使也计为1个）。"],"自分の場に名前の異なるモンスターが10体以上揃った時、勝利する（この駄天使も1体として数える）":["Win when you control at least 10 monsters with different names, counting this Fallen Angel.","己方场上有至少10个不同名称的怪兽时获胜（本堕天使也计为1个）。"],"十の同盟":["Alliance of Ten","十之同盟"]};
+function unitInfoText(t){const l=document.documentElement?.lang??'ja';if(l==='ja')return t;return unitInfoTranslations[t]?.[l==='en'?0:1]??globalThis.GDDTranslateRewardName?.(t)??t}
+function skillCostBadge(u,k,isCopied=false,compact=false){
+ if(!u||!k||isCopied&&k.op==='negateActivation')return '';
+ const lg=document.documentElement?.lang??'ja',w=(ja,en,zh)=>lg==='en'?en:lg==='zh-CN'?zh:ja;
+ const esc=v=>String(v).replace(/[&<"']/g,x=>({'&':'&amp;','<':'&lt;','"':'&quot;',"'":'&#39;'}[x]));
+ const engine=skillEngine(),labels={move:w('移動','Movement','移动'),attack:w('攻撃','Attack','攻击'),def:w('防御','Defense','防御'),magic:w('魔法','Magic','魔法'),trap:w('罠','Trap','陷阱')};
+ const badge=(types,n,label)=>'<span class="skill-cost-badge" role="img" aria-label="'+esc(label)+'" data-cost="'+esc(n)+'">'+types.map(t=>crestIcon(t)).join('')+'<span aria-hidden="true">×'+esc(n)+'</span></span>';
+ if(k.op==='crestExchange'){const n=engine.exchangeCost(u);if(compact)return '<span class="skill-cost-badge" role="img" aria-label="'+esc(w('任意の同種クレスト'+n+'個',n+' crests of one chosen type','任意一种纹章 '+n+' 个'))+'">'+w('同種','One type','同类')+' ×'+n+'</span>';return '<span class="skill-cost-choice">'+w('同種','One type','同类')+'</span>'+badge(['move','attack','def','magic','trap'],n,w('任意の同種クレスト'+n+'個',n+' crests of one chosen type','任意一种纹章 '+n+' 个'))}
+ if(k.op==='frostGuard')return badge(['def'],w('任意','N','任意'),w('防御クレスト任意数（0から）','Any number of Defense Crests (from 0)','任意数量防御纹章（从0起）'));
+ if(!k.type||k.cost==null||!labels[k.type])return '';
+ const n=engine.cost(u,k,isCopied);
+ let out=badge([k.type],n,labels[k.type]+' ×'+n);
+ if(k.op==='roar')out+=badge(['trap'],'N',w('追加の罠クレスト数を選択','Choose additional Trap Crests','选择额外陷阱纹章数量'));
+ return out;
+}
+function unitInfoAbility(u,k,effect,e){
+ return effect.split(' ／ ').map((segment,i)=>{
+   let text=unitInfoText(segment);
+   if(i===1&&k?.op==='negateActivation')text=text.replace('防御クレスト2個を消費して','クレストを消費して').replace('spend 2 Defense Crests to negate','pay the cost to negate').replace('消耗2个防御纹章使之无效','支付所需纹章使之无效');
+   if(i===1&&k?.op==='crestExchange')text=text.replace('同じ種類のクレスト2個を消費し','同じ種類のクレストを消費し').replace('Spend 2 crests of one type','Spend crests of one type').replace('消耗2个同类纹章','消耗同类纹章');
+   let label=e(text);
+   if(i===1&&k){const badge=skillCostBadge(u,k);if(badge){const costPattern=/［[^］]+］|\[[^\]]+\]/;label=costPattern.test(label)?label.replace(costPattern,()=>badge):badge+' '+label}}
+   return label;
+ }).join(' / ');
+}
+function closeUnitInfo(){
+ const d=$('unitInfoDialog');unitInfoRef=null;detailUnitId=null;unitInfoMarkup='';
+ if(d.open)d.close();
+}
+function dismissUnitInfo(){const pos=unitInfoRef?.pos;closeUnitInfo();render();if(pos!=null)$('board').querySelector?.('[data-cell="'+pos+'"]')?.focus?.({preventScroll:true})}
+function updateUnitInfo(){
+ if(!unitInfoRef)return;
+ const d=$('unitInfoDialog'),{uid,pos}=unitInfoRef,u=uid!=null?S.units.find(v=>v.uid===uid):null;
+ if(defenseBlocked()||pendingSkillChoice||$('gameScreen').hidden||(uid!=null&&!u)){closeUnitInfo();return}
+ const e=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+ let title='',stats='',body='';
+ if(u){
+  title=unitInfoText(u.name);
+  stats=[['HP',u.hp+'/'+u.max],['ATK',statAtk(u)],['DEF',statDef(u)]].map(([k,v])=>'<div>'+k+' <strong>'+e(v)+'</strong></div>').join('');
+  const statuses=[u.p===S.turn?('通常攻撃：'+(attackSpent(u)?'攻撃済み':'未使用')):'',u.skillFrozen||skillEngine().stopped(u)?'移動不可':'',skillEngine().silenced(u)?'効果使用不可':''].filter(Boolean);
+  const copied=skillEngine().copied(u),effect=effectText(u);
+  body='<p class="unit-info-meta">Lv'+e(u.lv)+' · '+e(unitInfoText(typeLabel(u)))+'</p>'+(statuses.length?'<div class="unit-info-status">'+statuses.map(v=>'<span>'+e(unitInfoText(v))+'</span>').join('')+'</div>':'')+'<div class="unit-info-effects">'+(effect?'<p>'+unitInfoAbility(u,currentSkill(u.id),effect,e)+'</p>':'')+(copied?'<p><b>'+e(unitInfoText('コピー：'))+'</b>'+e(unitInfoText(displaySkillName(copied)))+skillCostBadge(u,copied,true)+(copied.op==='negateActivation'?' — '+e(unitInfoText('コピーした自動効果は発動しません')):'（'+e(unitInfoText(copied.desc))+'）')+'</p>':'')+'</div>';
+ }else if(itemAt(pos)!==null){title=unitInfoText(itemLabel(pos));body='<p>'+e(unitInfoText(itemDescription(pos)))+'</p>'}
+ else if(masters.includes(pos)){title=unitInfoText(tournamentCombat()?'ダンジョンマスター':'コア');body='<p>'+e(unitInfoText(tournamentCombat()?'ATK 10。移動不可。攻撃を受けるたびハート1個を失う。':'攻撃を受けるたびハート1個を失う。'))+'</p>'}
+ else{closeUnitInfo();return}
+ $('closeUnitInfo').textContent=unitInfoText('閉じる');const key=JSON.stringify([title,stats,body]);
+ if(key!==unitInfoMarkup){unitInfoMarkup=key;$('unitInfoTitle').textContent=title;$('unitInfoStats').innerHTML=stats;$('unitInfoBody').innerHTML=body}
+}
+function openUnitInfo(u,pos=u?.pos){
+ if(defenseBlocked()||(!u&&itemAt(pos)===null&&!masters.includes(pos)))return;
+ detailUnitId=u?.uid??null;unitInfoRef={uid:detailUnitId,pos};unitInfoMarkup='';render();
+ const d=$('unitInfoDialog');if(unitInfoRef&&!d.open)d.showModal?.();
 }
 function actCell(i){
  if(S.board[i]===TOURNEY_WALL||fxBusy()||defenseBlocked()||deploymentBusy||rollBusy)return;
@@ -3509,8 +3631,8 @@ function actCell(i){
  if(handleSkillBoardTarget(i))return;
  if(inspectMode){if(unit){inspectMode=false;openUnitInfo(unit)}return}
  if(playerAuto||watching||S.turn!==0||['roll','cpu','over','summon'].includes(S.phase)){if(unit)openUnitInfo(unit);if(unit||playerAuto)return}
-if(watching){if(!deploymentBusy&&!rollBusy){S.selected=at(i)?.uid??(itemAt(i)!==null?'item'+i:masters.includes(i)?'master'+masters.indexOf(i):null);render()}return}if(deploymentBusy||rollBusy)return;if(S.turn!==0||S.phase==='over'||S.phase==='cpu')return;if(S.phase==='summon'){if(S.anchor===i&&S.tapAnchor===i&&valid(coords(i,S.shape,S.rotation),0)){confirmSummon();return}S.anchor=i;S.tapAnchor=valid(coords(i,S.shape,S.rotation),0)?i:null;render();return}const u=at(i),sel=selectedCombatUnit();if(S.phase==='action'&&handleSkillItemTap(i))return;if(S.phase==='action'&&sel&&sel.p===0){if(attack(sel,i)){render();if(onlineSession&&S.winner!==null)submitOnline();return}if(itemRoom77()){const found=reachable(sel);if(found.has(i)){const path=movementPath(sel.pos,i,found).map(n=>onlineSession.seat===1?N-1-n:n);void sendItemRoomAction('item-move',{uid:sel.uid,path});return}}else if(moveTo(sel,i)){render();return}}
-if(u&&(u.p!==0||u.uid===S.selected)){openUnitInfo(u);return}detailUnitId=u?.uid??null;if(u)S.selected=u.uid;else if(itemAt(i)!==null)S.selected='item'+i;else if(masters.includes(i))S.selected='master'+masters.indexOf(i);else S.selected=null;render()}
+if(watching){if(!deploymentBusy&&!rollBusy){S.selected=itemAt(i)!==null?'item'+i:masters.includes(i)?'master'+masters.indexOf(i):null;if(S.selected!==null)openUnitInfo(unit,i);else render()}return}if(deploymentBusy||rollBusy)return;if(S.turn!==0||S.phase==='over'||S.phase==='cpu')return;if(S.phase==='summon'){if(S.anchor===i&&S.tapAnchor===i&&valid(coords(i,S.shape,S.rotation),0)){confirmSummon();return}S.anchor=i;S.tapAnchor=valid(coords(i,S.shape,S.rotation),0)?i:null;render();return}const u=at(i),sel=selectedCombatUnit();if(S.phase==='action'&&handleSkillItemTap(i))return;if(S.phase==='action'&&sel&&sel.p===0){if(attack(sel,i)){render();if(onlineSession&&S.winner!==null)submitOnline();return}if(itemRoom77()){const found=reachable(sel);if(found.has(i)){const path=movementPath(sel.pos,i,found).map(n=>onlineSession.seat===1?N-1-n:n);void sendItemRoomAction('item-move',{uid:sel.uid,path});return}}else if(moveTo(sel,i)){render();return}}
+if(u&&(u.p!==0||u.uid===S.selected)){openUnitInfo(u);return}if(u)S.selected=u.uid;else if(itemAt(i)!==null)S.selected='item'+i;else if(masters.includes(i))S.selected='master'+masters.indexOf(i);else S.selected=null;if(u||itemAt(i)!==null||masters.includes(i))openUnitInfo(u,i);else render()}
 function chooseShape(s){if(S.phase!=='summon'||deploymentBusy)return;S.tapAnchor=null;S.shape=s;S.rotation=0;pickLegalAnchor();$('shapeDialog').hidden=true;render()}
 function pickLegalAnchor(){if(S.anchor!==null&&valid(coords(S.anchor,S.shape,S.rotation),0))return;let best=null,score=Infinity;for(let i=0;i<N;i++)if(valid(coords(i,S.shape,S.rotation),0)){const n=S.anchor===null?dist(i,masters[1]):dist(i,S.anchor);if(n<score){best=i;score=n}}S.anchor=best}
 function mini(s,rot=0){s=s.map(([a,b])=>{for(let k=0;k<rot;k++)[a,b]=[-b,a];return[a,b]});let minX=Math.min(...s.map(p=>p[0])),maxX=Math.max(...s.map(p=>p[0])),minY=Math.min(...s.map(p=>p[1])),maxY=Math.max(...s.map(p=>p[1]));let z='';for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++)z+='<i class="'+(s.some(([a,b])=>a===x&&b===y)?'':'empty')+'" '+(x===0&&y===0?'style="background:#fff0bb;outline:1px solid #8f7546"':'')+'></i>';return '<span class="mini" style="grid-template-columns:repeat('+(maxX-minX+1)+',auto)">'+z+'</span>'}
@@ -3534,7 +3656,7 @@ function applyOfflineTenNamesWin(){
  S.winner=winner;S.winnerReason='tenNamesWin';S.phase='over';S.selected=null;
  addLog('勝利条件：駄天使の「十の同盟」');if(watching)watchEvent='勝利条件：駄天使の「十の同盟」';
 }
-function render(){applyOfflineTenNamesWin();campaignRecordWin();renderTournamentBonus();const controlPhase=S.phase+'|'+S.turn+'|'+watching;if(controlPhase!==lastControlPhase){lastControlPhase=controlPhase;const controls=$('control').parentElement;if(controls)controls.scrollTop=0}if(!$("gameScreen").hidden)usage.observe("current",S.phase==="over",watching?"watch":onlineSession?"online":"offline");const p=S.players[0],q=S.players[1],a=!watching&&S.phase==='action'&&S.turn===0,placing=!watching&&S.phase==='summon',rolling=!watching&&S.phase==='roll',sel=selectedCombatUnit();$('hp0').textContent='♥'.repeat(p.hp)+'♡'.repeat(3-p.hp);$('hp1').textContent='♥'.repeat(q.hp)+'♡'.repeat(3-q.hp);$('deckRemain0').textContent=deckRemaining(p);$('deckRemain1').textContent=deckRemaining(q);$('meCount').textContent='展開 '+p.summons+'/10';$('cpuCount').textContent='展開 '+q.summons+'/10';$('remain').textContent='· '+p.pool.length+'/15';$('status').textContent=S.winner!==null?(S.winner===0?'あなたの勝利！':(onlineSession?'相手の勝利':'CPUの勝利')):'TURN '+S.round+' · '+({roll:'ダイス選択',summon:'通路を展開',action:'あなたの手番',cpu:onlineSession?'相手の手番':'CPUの手番'}[S.phase]);
+function render(){applyOfflineTenNamesWin();prepareEndingPresentation();campaignRecordWin();renderTournamentBonus();const controlPhase=S.phase+'|'+S.turn+'|'+watching;if(controlPhase!==lastControlPhase){lastControlPhase=controlPhase;const controls=$('control').parentElement;if(controls)controls.scrollTop=0}if(!$("gameScreen").hidden)usage.observe("current",S.phase==="over",watching?"watch":onlineSession?"online":"offline");const p=S.players[0],q=S.players[1],a=!watching&&S.phase==='action'&&S.turn===0,placing=!watching&&S.phase==='summon',rolling=!watching&&S.phase==='roll',sel=selectedCombatUnit();$('hp0').textContent='♥'.repeat(p.hp)+'♡'.repeat(3-p.hp);$('hp1').textContent='♥'.repeat(q.hp)+'♡'.repeat(3-q.hp);$('deckRemain0').textContent=deckRemaining(p);$('deckRemain1').textContent=deckRemaining(q);$('meCount').textContent='展開 '+p.summons+'/10';$('cpuCount').textContent='展開 '+q.summons+'/10';$('remain').textContent='· '+p.pool.length+'/15';$('status').textContent=S.winner!==null?(S.winner===0?'あなたの勝利！':(onlineSession?'相手の勝利':'CPUの勝利')):'TURN '+S.round+' · '+({roll:'ダイス選択',summon:'通路を展開',action:'あなたの手番',cpu:onlineSession?'相手の手番':'CPUの手番'}[S.phase]);
 const preview=placing&&S.anchor!==null?coords(S.anchor,S.shape,S.rotation):[],previewItem=preview.length&&S.summon!==null?itemTile(S.summon,{a:S.anchor,c:preview}):null,ok=preview.length&&valid(preview,0),legal=new Set();if(placing)for(let i=0;i<N;i++)if(valid(coords(i,S.shape,S.rotation),0))legal.add(i);
 const itemTargets=new Set(a?skillItemTapChoices(sel).map(o=>o.pos):[]),skillTargets=a?skillBoardTargets(sel):new Map(),skillPreviewData=a?pendingSkillPreview(sel,skillTargets):{tiles:[],recipients:[]},skillPreview=new Set(skillPreviewData.tiles),skillPreviewUnits=new Set(skillPreviewData.recipients.map(v=>v.uid)),choosingSkill=!!pendingSkillChoice?.fixedArea||!!itemTargets.size||!!skillTargets.size,canMove=a&&!choosingSkill&&sel&&sel.p===0?reachable(sel):new Map(),canAttack=a&&!choosingSkill&&sel&&sel.p===0&&(sel.core?p.crest.attack>=actionCircle(sel):p.crest.attack)?targets(sel):[];
 $('board').innerHTML=S.board.map((v,i)=>{let u=at(i),m=masters.indexOf(i),it=itemAt(i),specialPreview=ok&&previewItem===i?roster[S.summon]?.kind==='item'?S.summon:-1:null,[x,y]=xy(i),cls=['cell',v===TOURNEY_WALL?'terrain-wall':v>=0?'p'+v:'',m>=0?'core'+m:'',legal.has(i)?'legal':'',preview.includes(i)?ok?'preview':'invalid':'',placing&&i===S.anchor?'anchor':'',placing&&ok&&i===S.tapAnchor?'confirm-anchor':'',itemTargets.has(i)?'skill-item-place':'',skillTargets.has(i)?'skill-unit-target':'',skillTargets.has(i)&&pendingSkillChoice?.picked===skillPickKey(skillTargets.get(i))?'skill-target-picked':'',canMove.has(i)?'reach':'',canAttack.includes(i)?'target':'',(u&&sel===u||sel?.core&&sel.pos===i)?'selected':'',u&&u.uid===detailUnitId?'unit-inspected':'',it!==null?'has-item':'',specialPreview!==null?'item-preview':'',skillPreview.has(i)?'skill-area-preview':'',watching&&watchMark?.from===i?'watch-from':'',watching&&watchMark?.to===i?(watchMark.hit?'watch-hit':'watch-to'):''].join(' ');return '<button class="'+cls+'" style="--col:'+(x+1)+';--row:'+(y+1)+';--land-col:'+(H-y)+';--land-row:'+(x+1)+'" data-cell="'+i+'"'+(v===TOURNEY_WALL?' aria-disabled="true"':'')+' title="'+(v===TOURNEY_WALL?tournamentWallLabel():u?u.name:'')+'" data-cost="'+(canMove.get(i)||'')+'" aria-label="'+(v===TOURNEY_WALL?tournamentWallLabel():u?(watching?cpuLabel(u.p):u.p?(onlineSession?'相手':'CPU'):'PLAYER')+' '+u.name+' HP '+u.hp+'/'+u.max:m>=0?(m===0?'自分':'相手')+'のコア':it!==null?itemLabel(i):'マス '+(i+1))+(itemTargets.has(i)?' アイテムの設置が可能':skillTargets.has(i)?pendingSkillChoice?.directUnit?' タップで効果発動':pendingSkillChoice?.picked===skillPickKey(skillTargets.get(i))?' 再タップで効果発動':' 効果の選択候補':skillPreview.has(i)?' 効果範囲':canMove.has(i)?' 移動コスト'+canMove.get(i):canAttack.includes(i)?' 攻撃可能':legal.has(i)?(placing&&ok&&i===S.tapAnchor?' もう一度タップで召喚':' 配置可能'):'')+'">'+(v>=0?pathTileArt(i):'')+skillTargetMarker(u,i,skillPreviewUnits)+(m>=0?'<span class="master">'+coreArt(m)+'</span>':u?unitModel(u):it!==null?'<span class="tile-item" title="'+itemDescription(i)+'">'+itemModel(itemVisible(i)?it:null)+'</span>':specialPreview!==null?'<span class="tile-item preview-item">'+itemModel(specialPreview===-1?null:specialPreview)+'</span>':'')+'</button>'}).join('');
@@ -3560,22 +3682,28 @@ $('actionPanel').hidden=!a;renderSkillButtons(sel?.core?null:sel,a);
 $('inspectBoard').hidden=!S.units.length||!!pendingSkillChoice;
 $('inspectBoard').setAttribute?.('aria-pressed',String(inspectMode));
 if(inspectMode)$('hint').textContent='調べたいモンスターをタップ';
-const inspected=S.units.find(u=>u.uid===detailUnitId),info=inspected??sel;
-if(!inspected)detailUnitId=null;
-const showUnitInfo=!!(info||typeof S.selected==='string')&&!pendingSkillChoice&&!defenseBlocked()&&S.winner===null;
-$('detail').hidden=!showUnitInfo;
-$('control').classList?.toggle('with-unit-detail',showUnitInfo);
-$('control').setAttribute?.('data-detail-phase',S.phase);
 $('end').disabled=!a||defenseBlocked();$('waitPanel').hidden=rolling||placing||a;$('waitMessage').textContent=S.winner!==null?(S.winner===0?'勝利！':'敗北…'):'相手の操作を待っています。';$('replay').hidden=S.winner===null;
-const detailHTML=info?.core?'<b>ダンジョンマスター</b>：ATK 10。移動不可。攻撃を受けるたびハート1個を失う。':info?'<b>'+info.name+'</b> · Lv'+info.lv+' · '+typeLabel(info)+'<span class="unit-stat-line"><span>HP '+info.hp+'/'+info.max+'</span><span>ATK '+statAtk(info)+'</span><span>DEF '+statDef(info)+'</span></span>'+(info.p===S.turn?'<div>通常攻撃：'+(attackSpent(info)?'攻撃済み':'未使用')+'</div>':'')+(effectText(info)?'<p>'+effectText(info)+'</p>':'')+((info.skillFrozen||skillEngine().stopped(info))?'<p class="unit-live-status">移動不可</p>':'')+(skillEngine().silenced(info)?'<p class="unit-live-status">効果使用不可</p>':'')+(skillEngine().copied(info)?'<p>コピー：'+displaySkillName(skillEngine().copied(info))+'（'+skillEngine().copied(info).desc+'）</p>':''):typeof S.selected==='string'&&S.selected.startsWith('item')&&itemAt(+S.selected.slice(4))!==null?'<b>'+itemLabel(+S.selected.slice(4))+'</b>：'+itemDescription(+S.selected.slice(4)):typeof S.selected==='string'?'<b>コア</b>：攻撃を受けるたびハート1個を失う。':'';
  if(tourneyLive&&S.winner!==null){
   $('waitMessage').textContent=tourneyOutcome==='champion'?'大会優勝！':tourneyOutcome==='lost'?'敗退。再戦方法を選んでください。':'勝ち抜き！ 次は'+tournamentRounds[tourneyLive.round+1];
   $('replay').textContent=tourneyOutcome==='advance'?'次の試合へ':tourneyOutcome==='lost'?'同じ相手と再戦':'大会選択へ';
  }else $('replay').textContent='もう一度対戦';
  $('tourneyRestartResult').hidden=!(tourneyLive&&tourneyOutcome==='lost'&&S.phase==='over');
-const detail=$('detail');if(detail.dataset?.unit!==String(info?.uid??S.selected))detail.scrollTop=0;if(detail.dataset)detail.dataset.unit=String(info?.uid??S.selected);if(globalThis.gddFitUnit)globalThis.gddFitUnit(detailHTML);else if(detail.innerHTML!==detailHTML)detail.innerHTML=detailHTML;
-const logs=S.log.map(t=>'<div>'+String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>').join('');$('log').innerHTML=logs;$('modalLog').innerHTML=logs;renderWatch();renderReward();fxVisibility();renderDefensePrompt();renderSkillReaction();renderPlayerAuto();if(onlineAttackWait){$('hint').textContent='相手の防御選択を待っています…';$('phaseTitle').textContent='防御選択待ち'}
+updateUnitInfo();
+const logs=S.log.map(t=>'<div>'+String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>').join('');$('log').innerHTML=logs;$('modalLog').innerHTML=logs;renderWatch();renderReward();fxVisibility();renderDefensePrompt();renderSkillReaction();renderPlayerAuto();if(endingPresentationPending()){
+ const text='…';
+ if(endingPresentation.stage!=='result'){$('status').textContent=text;$('phaseTitle').textContent=text;$('waitMessage').textContent=text;
+ // Keep the last heart visible while the strike is still being played.
+ if(endingPresentation.stage==='fx'){if(S.players[0].hp===0)$('hp0').textContent='♥♡♡';if(S.players[1].hp===0)$('hp1').textContent='♥♡♡';}
+ if(watching)$('watchEvent').textContent=text;
+ }
+ $('replay').hidden=true;$('tourneyRestartResult').hidden=true;$('watchAgain').hidden=true;
+ }
+ showEndingBanner();
+ if(onlineAttackWait){$('hint').textContent='相手の防御選択を待っています…';$('phaseTitle').textContent='防御選択待ち'}
 }
+$('closeUnitInfo').onclick=dismissUnitInfo;
+$('unitInfoDialog').onclose=()=>{if(unitInfoRef&&!$('unitInfoDialog').open)dismissUnitInfo()};
+$('unitInfoDialog').onclick=e=>{if(e.target===$('unitInfoDialog')){const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dismissUnitInfo()}};
 $('board').onclick=e=>{const b=e.target.closest('[data-cell]');if(b)actCell(+b.dataset.cell)};
 $('selectedDice').onclick=e=>{const b=e.target.closest('[data-slot]');if(b)openDice(+b.dataset.slot)};
 $('editDice').onclick=()=>openDice();$('diceSlots').onclick=e=>{const b=e.target.closest('[data-slot]');if(b){diceSlot=+b.dataset.slot;render()}};$('pool').onclick=e=>{const b=e.target.closest('[data-die]');if(b&&S.phase==='roll')chooseDie(+b.dataset.die)};$('applyDice').onclick=commitDice;$('closeDice').onclick=()=>{draftDice=null;$('diceDialog').hidden=true;render()};$('lowDice').onclick=()=>{if(diceLocked()||rollBusy||S.phase!=='roll'||S.turn!==0||!draftDice)return;draftDice=[...S.players[0].pool].sort((x,y)=>roster[x].lv-roster[y].lv).slice(0,3);diceSlot=0;render()};
@@ -3591,11 +3719,11 @@ $('mirrorShape').onclick=()=>{
 $('rotate').onclick=()=>{if(deploymentBusy)return;S.tapAnchor=null;S.rotation=(S.rotation+1)%4;pickLegalAnchor();render()};$('autoPlace').onclick=()=>{if(deploymentBusy)return;const v=bestPlace(0);if(v){S.tapAnchor=null;S.anchor=v.a;S.shape=v.s;S.rotation=v.r;render()}};function confirmSummon(){if(onlineItemSending||fxBusy()||deploymentBusy||rollBusy||S.turn!==0||S.phase!=='summon'||S.anchor===null||turnSummoned(0))return;const v={a:S.anchor,c:coords(S.anchor,S.shape,S.rotation)},id=S.summon;if(!S.options.includes(id)||!S.players[0].pool.includes(id)||!valid(v.c,0))return;S.tapAnchor=null;animateDeployment(0,id,v,()=>{if(summon(0,id,v)){if(S.summonUpgrade)addLog('あなた：レベルアップ召喚');render();afterFx(()=>{endSummon();if(itemRoom77())void sendItemRoomAction('item-sync')})}})}
 $('confirm').onclick=confirmSummon;$('skip').onclick=endSummon;$('frostGuardCount').onchange=renderDefensePrompt;$('defenseYes').onclick=()=>chooseDefense($('frostGuardPicker').hidden?true:Number($('frostGuardCount').value));$('defenseNo').onclick=()=>chooseDefense(false);$('unitSkill').onclick=()=>{const u=S.units.find(v=>v.uid===S.selected&&v.p===0);if(S.phase==='action'&&!defenseBlocked()&&!fxBusy()&&u)showSkillOptions(u)};$('end').onclick=endTurn;$('help').onclick=()=>$('rules').hidden=false;$('closeHelp').onclick=()=>$('rules').hidden=true;$('showLog').onclick=()=>$('logDialog').hidden=false;$('closeLog').onclick=()=>$('logDialog').hidden=true;$('restart').onclick=()=>{if(S.winner!==null||confirm('現在の対戦を終了してメニューへ戻りますか？'))returnToMenu()};$('replay').onclick=()=>{if(tourneyOutcome==='advance'&&tourneyLive){launchTournamentMatch(tourneyLive.id);return}if(tourneyOutcome==='lost'&&tourneyLive){retryTournament(tourneyLive.id);return}returnToMenu()};
 $('tourneyRestartResult').onclick=()=>{if(tourneyOutcome==='lost'&&tourneyLive)restartLostTournament(tourneyLive.id)};
-function screen(id){for(const x of ['titleScreen','starterScreen','modeScreen','campaignScreen','deckScreen','difficultyScreen','roomScreen','watchSetup','collectionScreen'])$(x).hidden=x!==id;$('setup').hidden=false;$('gameHeader').hidden=true;$('gameScreen').hidden=true; if(typeof $('setup').scrollTo==='function')$('setup').scrollTo(0,0)}
+function screen(id){closeUnitInfo();for(const x of ['titleScreen','starterScreen','modeScreen','campaignScreen','deckScreen','difficultyScreen','roomScreen','watchSetup','collectionScreen'])$(x).hidden=x!==id;$('setup').hidden=false;$('gameHeader').hidden=true;$('gameScreen').hidden=true; if(typeof $('setup').scrollTo==='function')$('setup').scrollTo(0,0)}
 function showGame(){ $('setup').hidden=true;$('gameHeader').hidden=false;$('gameScreen').hidden=false;$('playerName').textContent=watching?'CPU A':'PLAYER';$('opponentName').textContent=watching?'CPU B':onlineSession?'OPPONENT':(tourneyLive?'CPU · '+roster[tourneyLive.rows.at(-1)[1]].name+' / '+tournamentRounds[tourneyLive.round]:'CPU · '+({easy:'初級',normal:'中級',hard:'上級'}[difficulty]));render()}
-function returnToMenu(){const fromCampaign=campaignBattle!==null;campaignBattle=null;tourneyLive=null;tourneyOutcome=null;restoreCampaignDeck();inspectMode=false;detailUnitId=null;closeSkillOptions();resetItemFeedback();resetPlayerAuto();clearDefense();clearFx();turnFx=[];stopWatch();cancelRoll();cancelDeployment();clearTimeout(timer);stopOnline();for(const x of ['shapeDialog','diceDialog','logDialog','rules','summonListDialog'])$(x).hidden=true;fromCampaign?showCampaign():screen('modeScreen')}
+function returnToMenu(){closeUnitInfo();const fromCampaign=campaignBattle!==null;campaignBattle=null;tourneyLive=null;tourneyOutcome=null;restoreCampaignDeck();inspectMode=false;detailUnitId=null;closeSkillOptions();resetItemFeedback();resetPlayerAuto();clearDefense();clearFx();turnFx=[];stopWatch();cancelRoll();cancelDeployment();clearTimeout(timer);stopOnline();for(const x of ['shapeDialog','diceDialog','logDialog','rules','summonListDialog'])$(x).hidden=true;fromCampaign?showCampaign():screen('modeScreen')}
 const DECK_LIBRARY_KEY='gdd-deck-library-v1',DECK_SLOT_COUNT=5;
-let deckLibrary=null,deckSlot=0,deckPickSlot=-1,deckInspectSlot=-1;
+let deckLibrary=null,deckSlot=0,tourneyDeckSlot=null,deckPickSlot=-1,deckInspectSlot=-1;
 function savedDeckEntry(ids=deck,preset=activePreset,cap=deckLevel4Cap()){
  return {ids:[...ids],preset,cap};
 }
@@ -3627,15 +3755,26 @@ function applySavedDeck(i){
  deck=[...(d?.ids??[])];activePreset=d?.preset??-1;$('deckLevel4Cap').value=String(d?.cap??3);
 }
 function switchSavedDeck(i){
- if(campaignChoice!==null)return;
+ if(campaignChoice!==null){
+  const saved=Number.isInteger(i)&&deckLibrary?.[i];
+  if(!saved?.ids?.length)return;
+  tourneyDeckSlot=i;deck=[...saved.ids];activePreset=-1;$('deckLevel4Cap').value=String(saved.cap);
+  renderDeck();$('deckTabs').querySelector?.('[data-saved-deck="'+i+'"]')?.focus({preventScroll:true});return;
+ }
  if(!Number.isInteger(i)||i<0||i>=DECK_SLOT_COUNT||i===deckSlot)return;
  saveDeckLibrary();
  deckSlot=i;applySavedDeck(i);saveDeckLibrary();renderDeck();
  $('deckTabs').querySelector?.('[data-saved-deck="'+i+'"]')?.focus({preventScroll:true});
 }
 function renderSavedDeck(){
- $('deckTabs').hidden=campaignChoice!==null;
- $('deckTabs').innerHTML=Array.from({length:DECK_SLOT_COUNT},(_,i)=>'<button type="button" data-saved-deck="'+i+'" aria-pressed="'+(i===deckSlot)+'"><span>デッキ '+(i+1)+'</span><small>'+((i===deckSlot?deck:deckLibrary?.[i]?.ids)?.length??0)+'/15</small></button>').join('');
+ const tournament=campaignChoice!==null;
+ $('deckTabs').hidden=false;
+ $('deckTabs').setAttribute('aria-label',tournament?'登録デッキから選ぶ':'登録デッキ');
+ $('deckTabs').innerHTML=Array.from({length:DECK_SLOT_COUNT},(_,i)=>{
+  const size=((!tournament&&i===deckSlot?deck:deckLibrary?.[i]?.ids)?.length??0);
+  const selected=i===(tournament?tourneyDeckSlot:deckSlot);
+  return '<button type="button" data-saved-deck="'+i+'" aria-pressed="'+selected+'"'+(tournament&&!size?' disabled':'')+'><span>'+(tournament?'登録 ':'デッキ ')+(i+1)+'</span><small>'+size+'/15</small></button>';
+ }).join('');
  $('deckRows').innerHTML=Array.from({length:15},(_,i)=>{
   const d=roster[deck[i]],n=String(i+1).padStart(2,'0');
   if(!d)return '<li class="deck-slot-empty"><button type="button" data-slot="'+i+'"><span class="deck-slot-index">'+n+'</span><span class="deck-slot-plus">＋</span><span class="deck-slot-name">空き枠</span></button></li>';
@@ -3792,7 +3931,7 @@ function renderDeck(){
 $('deckLevel4Cap').onchange=()=>{saveDeckLibrary();renderDeck()};
 function restoreCampaignDeck(){
  if(campaignSaved){deck=campaignSaved.deck;activePreset=campaignSaved.preset;$('deckLevel4Cap').value=String(campaignSaved.cap);campaignSaved=null}
- campaignChoice=null;tourneyChoice=null;
+ campaignChoice=null;tourneyChoice=null;tourneyDeckSlot=null;
 }
 function showCampaign(){
  const cup=tournamentSave.cups;
@@ -3828,7 +3967,7 @@ function selectTournament(id){
  const item=tournamentAll[id];tourneyTab=item.tier;tourneyViewed=id;
  if(validTournamentRun(tournamentSave.runs[id],id)){if(tournamentSave.runs[id].lost){showCampaign();return true}return launchTournamentMatch(id)}
  restoreCampaignDeck();campaignSaved={deck:[...deck],preset:activePreset,cap:deckLevel4Cap()};campaignChoice=item.tier;tourneyChoice=id;gameMode='campaign';
- if(activePreset>=0)deck=[...campaignLoan(activePreset,item.tier)];
+ if(activePreset>=0)deck=[...campaignLoan(activePreset,item.tier)];else if(deck.length)tourneyDeckSlot=deckSlot;
  screen('deckScreen');renderDeck();return true;
 }
 function retryTournament(id){
@@ -3866,7 +4005,7 @@ $('tourneyTabs').onclick=e=>{const b=e.target.closest('[data-tourney-tier]');if(
 $('campaignStages').onclick=e=>{const b=e.target.closest('[data-cup]');if(b&&!b.disabled)selectTournament(Number(b.dataset.cup));};
 function selectMode(mode){restoreCampaignDeck();gameMode=mode;screen('deckScreen');renderDeck()}
 $('titleCollection').onclick=()=>{collectionView=null;$('collectionInfo').open=false;renderCollection();screen('collectionScreen');$('collectionTitle').focus({preventScroll:true})};$('collectionBack').onclick=backCollection;$('collectionGrid').onclick=e=>{const button=e.target.closest('[data-collection-group]');if(button){const key=button.dataset.collectionGroup;openCollectionGroup(key==='items'?key:Number(key));}};$('titleStart').onclick=openStarter;$('titleHelp').onclick=()=>$('rules').hidden=false;$('modeBack').onclick=()=>screen('titleScreen');$('offline').onclick=()=>selectMode('offline');$('online').onclick=()=>selectMode('online');$('deckBack').onclick=()=>{if(campaignChoice!==null){restoreCampaignDeck();showCampaign()}else screen('modeScreen')};$('difficultyBack').onclick=()=>{screen('deckScreen');renderDeck()};$('roomBack').onclick=()=>{stopOnline();screen('deckScreen');renderDeck()};
-$('presets').onclick=e=>{const b=e.target.closest('[data-preset]');if(!b)return;activePreset=+b.dataset.preset;deck=[...loanPresets()[activePreset].ids];saveDeckLibrary();renderDeck()};
+$('presets').onclick=e=>{const b=e.target.closest('[data-preset]');if(!b)return;tourneyDeckSlot=null;activePreset=+b.dataset.preset;deck=[...loanPresets()[activePreset].ids];saveDeckLibrary();renderDeck()};
 $('deckGrid').onclick=e=>{
  const b=e.target.closest('button[data-deck-step]');if(!b||b.disabled)return;
  const id=+b.dataset.deckGroup,step=+b.dataset.deckStep;
@@ -3953,7 +4092,7 @@ async function sendOnlineDefense(use){
  catch(err){if(stamp===onlineEpoch){defenseSending=false;$('defenseError').textContent='通信に失敗しました。もう一度選択してください。';renderDefensePrompt()}}
  finally{if(stamp===onlineEpoch)onlineBusy=false}
 }
-async function submitOnline(){if(!onlineSession||onlineBusy)return;const stamp=onlineEpoch,session=onlineSession,payload=pendingTurn||(pendingTurn={code:session.code,token:session.token,rev:session.rev,state:roomSnapshot()});onlineBusy=true;$('waitMessage').textContent='手番を送信中…';try{const d=await roomApi('turn',payload);if(stamp!==onlineEpoch)return;pendingTurn=null;if(d.rev!==payload.rev+1||d.state?.winnerReason==='tenNamesWin'){receiveRoom(d);return}session.rev=d.rev;if(S.winner===null){beginTurn();render()}onlineRewardConfirmed=d.state?.winner!==null&&d.state?.winner!==undefined;renderReward();$('waitMessage').textContent=S.winner!==null?(S.winner===0?'勝利！':'敗北…'):'相手の操作を待っています。'}catch(e){if(stamp!==onlineEpoch)return;$('waitMessage').textContent='送信に失敗。再試行中…';setTimeout(()=>{if(stamp===onlineEpoch)submitOnline()},1500)}finally{if(stamp===onlineEpoch)onlineBusy=false}}
+async function submitOnline(){if(!onlineSession||onlineBusy)return;const stamp=onlineEpoch,session=onlineSession,payload=pendingTurn||(pendingTurn={code:session.code,token:session.token,rev:session.rev,state:roomSnapshot()});onlineBusy=true;$('waitMessage').textContent='手番を送信中…';try{const d=await roomApi('turn',payload);if(stamp!==onlineEpoch)return;pendingTurn=null;if(d.rev!==payload.rev+1||d.state?.winnerReason==='tenNamesWin'){receiveRoom(d);return}session.rev=d.rev;if(S.winner===null){beginTurn();render()}onlineRewardConfirmed=d.state?.winner!==null&&d.state?.winner!==undefined;renderReward();$('waitMessage').textContent=endingPresentationPending()?'…':S.winner!==null?(S.winner===0?'勝利！':'敗北…'):'相手の操作を待っています。'}catch(e){if(stamp!==onlineEpoch)return;$('waitMessage').textContent='送信に失敗。再試行中…';setTimeout(()=>{if(stamp===onlineEpoch)submitOnline()},1500)}finally{if(stamp===onlineEpoch)onlineBusy=false}}
 $('createRoom').onclick=()=>enterRoom('create');$('joinRoom').onclick=()=>enterRoom('join');$('copyRoom').onclick=async()=>{try{await navigator.clipboard.writeText(onlineSession.code);$('roomStatus').textContent='コピーしました'}catch{$('roomStatus').textContent='表示されたコードを相手にお伝えください'}};
 
 function configureWatch(){
@@ -4019,7 +4158,7 @@ function renderWatch(){
  const over=S.phase==='over';$('status').textContent=over?(watchDraw?'引き分け':cpuLabel(S.winner)+'の勝利！'):'ROUND '+S.round+' · '+cpuLabel(S.turn)+(watchPaused?' · 一時停止':'の手番');
  $('phaseTitle').textContent=over?'観戦終了':'フルオート観戦';$('hint').textContent=over?'':cpuLabel(S.turn)+' · '+({easy:'初級',normal:'中級',hard:'上級'}[watchLevels[S.turn]]);
  $('watchEvent').textContent=watchEvent;$('watchPause').textContent=watchPaused?'再開':'一時停止';$('watchSpeed').textContent=speedLabel();$('watchPause').hidden=over;$('watchSpeed').hidden=over;$('watchAgain').hidden=!over;
- const chosen=S.units.find(u=>u.uid===S.selected),it=typeof S.selected==='string'&&S.selected.startsWith('item')?itemAt(+S.selected.slice(4)):null;$('watchDetail').hidden=!chosen&&it===null;if(chosen)$('watchDetail').innerHTML=modelArt(chosen,'model-detail')+cpuLabel(chosen.p)+' · '+chosen.name+' HP '+chosen.hp+'/'+chosen.max+' ATK '+chosen.atk+' DEF '+chosen.def+(chosen.effect?' · '+effectText(chosen):'');else if(it!==null){const n=+S.selected.slice(4);$('watchDetail').textContent=itemLabel(n)+'：'+itemDescription(n)}
+
 }
 $('spectate').onclick=configureWatch;$('watchBack').onclick=()=>screen('modeScreen');$('watchStart').onclick=startWatch;
 $('watchPause').onclick=()=>{if(!watching||S.phase==='over')return;watchPaused=!watchPaused;if(watchPaused){clearTimeout(watchTimer);watchTimer=null}else if(watchPending)watchSchedule(watchPending,watchPendingMs);render()};
@@ -4103,7 +4242,7 @@ window.GDDRewardPack=(()=>{let active=false;const cutinArtMap=/* GDD_CUTIN_ART_S
   const translatedAttributes=['title','aria-label','placeholder','alt'];
   function setText(node){
    const parent=node.parentElement;
-   if(!parent||parent.closest('.gdd-overlay, #gdd-locale, script, style, textarea,[contenteditable]'))return;
+   if(!parent||parent.closest('#unitInfoDialog, .gdd-overlay, #gdd-locale, script, style, textarea,[contenteditable]'))return;
    let v=origin.get(node);
    if(!v&&lang==='ja')return;
    if(!v||node.nodeValue!==v.display){v={value:node.nodeValue,display:node.nodeValue};origin.set(node,v)}
@@ -4112,7 +4251,7 @@ window.GDDRewardPack=(()=>{let active=false;const cutinArtMap=/* GDD_CUTIN_ART_S
    if(node.nodeValue!==next){v.display=next;node.nodeValue=next}
   }
   function setAttributes(el){
-   if(el.closest('.gdd-overlay, #gdd-locale, script, style,[contenteditable]'))return;
+   if(el.closest('#unitInfoDialog, .gdd-overlay, #gdd-locale, script, style,[contenteditable]'))return;
    let states=attributes.get(el);
    if(!states&&lang==='ja')return;
    if(!states){states={};attributes.set(el,states)}
@@ -4562,21 +4701,6 @@ body{height:100svh}
  });
  for(const [id,k,o] of partsFor) pager(by(id),k,o);
  pager(helpList,lang);
- const unit=by('detail'),unitList=make('div','fit-unit-part');
- let unitSource='';
- window.gddFitUnit=(markup)=>{
-   if(unitSource===markup&&unitList.isConnected)return;
-   unitSource=markup;
-   const temp=make('div');temp.innerHTML=markup;
-   const units=[];let header=make('div');
-   for(const n of [...temp.childNodes]){
-     if(n.nodeType===1&&['DIV','P'].includes(n.tagName))units.push(n);
-     else header.append(n);
-   }
-   unitList.replaceChildren(header,...units);request();
- };
- unit.append(unitList);
- pager(unitList,()=>unit.dataset.unit);
  for(const id of ['shapeDialog','diceDialog','summonListDialog','logDialog','rules'])by(id).firstElementChild.classList.add('fit-modal');
  let raf;
  function request(){if(!raf)raf=requestAnimationFrame(refresh)}
