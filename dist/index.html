@@ -903,21 +903,14 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 }
 </style>
 <style id="gdd-board-miniature-size">
-/* Board-only miniature display. Anchor stays at the original platform; no game geometry changes. */
+/* Equal miniature dimensions in every cell; reserve headroom around the whole board instead of shrinking edge sprites. */
 #gameScreen #board .model-unit>.model-art{transform:translateX(-50%) scale(1.8);transform-origin:50% 100%;pointer-events:none}
-#gameScreen .arena{overflow:visible;clip-path:inset(-4px -8px 0 -8px)}
-#gameScreen #board{--mini-board-ratio:.82}
-#gameScreen #board .cell[style*="--row:1;"]>.model-unit>.model-art{transform:translateX(-50%);height:min(208.8%,calc(100% + 8px + max(0px,(100cqh - min(100cqh,calc(100cqw / var(--mini-board-ratio))))/2) - max(3px,12%)));max-width:207%;width:auto}
+#gameScreen .arena{overflow:visible;clip-path:inset(0 -8px 0 -8px)}
+#gameScreen #board{--mini-board-ratio:.82;--mini-headroom:7cqh;--mini-side:8px;margin-top:var(--mini-headroom);width:min(calc(100cqw - var(--mini-side)*2),calc((100cqh - var(--mini-headroom))*var(--mini-board-ratio)));height:min(calc(100cqh - var(--mini-headroom)),calc((100cqw - var(--mini-side)*2)/var(--mini-board-ratio)))}
 @media(max-width:720px) and (orientation:portrait){#gameScreen #board{--mini-board-ratio:.92}}
-@media(max-height:580px) and (orientation:landscape){
- #gameScreen #board{--mini-board-ratio:1.55}
- #gameScreen #board .cell[style*="--row:1;"]>.model-unit>.model-art{transform:translateX(-50%) scale(1.8);transform-origin:50% 100%;pointer-events:none;height:116%;max-width:115%;width:auto}
- #gameScreen #board .cell[style$="--land-row:1"]>.model-unit>.model-art{transform:translateX(-50%);height:min(208.8%,calc(100% + 8px + max(0px,(100cqh - min(100cqh,calc(100cqw / var(--mini-board-ratio))))/2) - max(3px,12%)));max-width:207%;width:auto}
-}
-
+@media(max-height:580px) and (orientation:landscape){#gameScreen #board{--mini-board-ratio:1.55;--mini-headroom:10cqh}}
 #gameScreen #board .cell.reach::after{inset:0 0 auto auto;z-index:3;padding:0 1px}
 #gameScreen #board .model-unit .attack-spent{top:auto;bottom:3px;right:0}
-#matchEndingBanner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;z-index:80;pointer-events:none;background:rgba(7,9,20,.35);text-align:center;text-shadow:0 3px 7px #000;color:#ffe1a3}#matchEndingBanner strong{font-size:clamp(26px,9vmin,56px);letter-spacing:.06em;line-height:1.05}#matchEndingBanner small{font-size:clamp(13px,3.5vmin,20px);font-weight:bold;color:white}#matchEndingBanner[data-outcome=lose]{color:#d9deef}#matchEndingBanner[data-outcome=draw]{color:#e8d5ff}
 </style><style id="gdd-mode-portrait-fit">
 @media (orientation:portrait){#setup:has(#modeScreen:not([hidden])) .setup-shell{align-items:start}#setup:has(#modeScreen:not([hidden])) #modeScreen{margin-top:0}}
 @media (orientation:landscape) and (max-height:560px){#setup #modeScreen .fit-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -964,7 +957,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <path d="M106 288H326L360 301 394 288H614" stroke="url(#gddGold)" stroke-width="2"/>
 <path d="M360 287 367 294 360 301 353 294Z" fill="#f1d490"/>
 <g fill="#9d7bc4"><path d="M89 286 95 288 89 290 83 288Z"/><path d="M631 286 637 288 631 290 625 288Z"/></g>
-</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><div class="master-title-row"><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleDeckLibrary" class="secondary" type="button">デッキ登録</button></div><div class="master-title-row"><button id="titleHelp" class="secondary">遊び方</button><button id="titleMasterSkin" class="secondary" type="button">マスター着せ替え</button></div><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI-CHEST-SUMMONCARD-DETAIL2-MOBILITY-SUMMONSWITCH-MOBILITY-ALL" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI-CHEST-SUMMONCARD-DETAIL2-MOBILITY-SUMMONSWITCH-MOBILITY-ALL">v125.6</span></p></div>
+</svg></div><div class="gdd-en">GHOSTRICK DICE DUNGEON</div><h1>ゴーストリック・<br class="gdd-break">ダイス・ダンジョン</h1><p class="subtitle">ゴーストリックの夜会</p><p class="fan-work-notice"><span lang="ja">非公式の二次創作作品です</span><span lang="en">This is an unofficial fan-made game.</span><span lang="zh-CN">本游戏为非官方同人作品。</span></p><button id="titleStart" class="primary menu-primary">ゲームスタート</button><div class="master-title-row"><button id="titleCollection" class="secondary">ダイスコレクション</button><button id="titleDeckLibrary" class="secondary" type="button">デッキ登録</button></div><div class="master-title-row"><button id="titleHelp" class="secondary">遊び方</button><button id="titleMasterSkin" class="secondary" type="button">マスター着せ替え</button></div><p class="muted"><span>DICE TACTICS</span><span class="release-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI-CHEST-SUMMONCARD-DETAIL2-MOBILITY-SUMMONSWITCH-MOBILITY-ALL" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI-CHEST-SUMMONCARD-DETAIL2-MOBILITY-SUMMONSWITCH-MOBILITY-ALL">v126.0</span></p></div>
 <div id="starterScreen" class="menu-card starter-packs" hidden>
  <div class="menu-nav"><button id="starterBack" type="button">戻る</button><span>WELCOME PACKS</span></div>
  <h2 id="starterTitle" tabindex="-1">初回特典：15パック</h2>
@@ -989,7 +982,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <p class="tourney-brief">出目補助：表の1回戦ではプレイヤー、闇では相手CPU。召喚成功まで続きます。</p>
 <div id="tourneyRetryMenu" hidden><p id="tourneyRetryText"></p><button id="tourneySameMenu">同じ相手と再戦</button> <button id="tourneyRestartMenu">大会を最初から</button></div><details id="tourneyOverview" class="tourney-overview" hidden><summary>進行中の大会表</summary><div id="tourneyBracket"></div></details>
 </div>
-<div id="collectionScreen" hidden><div class="menu-nav"><button id="collectionBack">戻る</button><span>COLLECTION</span></div><div class="deck-head"><h2 id="collectionTitle" tabindex="-1">ダイスコレクション</h2><p id="collectionSummary"></p><details id="collectionInfo"><summary>入手方法・確率</summary><p>対戦が決着すると、ランダムに1個獲得。黒・レアブラックは希少なダイス。</p><div id="dropRates"></div></details></div><div id="collectionGrid"></div></div><div id="deckScreen" hidden><div class="menu-nav"><button id="deckBack">戻る</button><span>STEP 2 / 3 · DECK</span></div><div class="deck-head"><div class="menu-kicker">GHOSTRICK DICE</div><h2>ダイスデッキ編成</h2><p>所持ダイスから15個を選択。レアブラックはデッキに2個まで。構築済みデッキは対戦開始時に1個がランダムで黒に変化します。黒＝特殊能力、レアブラック＝特殊能力＋アイテムマス、アイテム専用＝通路とアイテムのみ。</p></div><div class="deck-config-row"><label class="level4-cap-choice" for="deckLevel4Cap"><span>レベル4の上限</span><select id="deckLevel4Cap"><option value="3">3個まで（標準）</option><option value="0">レベル4の制限なし</option></select></label><label class="level4-cap-choice" for="deckRefillPolicy"><span id="deckRefillLabel">ダイス補充</span><select id="deckRefillPolicy"></select></label></div><div id="presets" class="preset-row"></div><div id="deckTabs" role="group" aria-label="登録デッキ"></div><div class="deck-stock"><strong id="deckCount"></strong><small id="rareDeckCount"></small><small id="level4DeckCount" aria-live="polite"></small><button id="deckClear">全解除</button></div><ol id="deckRows" aria-label="編成中の15枠"></ol>
+<div id="collectionScreen" hidden><div class="menu-nav"><button id="collectionBack">戻る</button><span>COLLECTION</span></div><div class="deck-head"><h2 id="collectionTitle" tabindex="-1">ダイスコレクション</h2><p id="collectionSummary"></p><details id="collectionInfo"><summary>入手方法・確率</summary><p>対戦が決着すると、ランダムに1個獲得。黒・レアブラックは希少なダイス。</p><div id="dropRates"></div></details></div><div id="collectionGrid"></div></div><div id="deckScreen" hidden><div class="menu-nav"><button id="deckBack">戻る</button><span>STEP 2 / 3 · DECK</span></div><div class="deck-head"><div class="menu-kicker">GHOSTRICK DICE</div><h2>ダイスデッキ編成</h2><p>所持ダイスから15個を選択。レアブラックはデッキに2個まで。構築済みデッキは対戦開始時に1個がランダムで黒に変化します。黒＝特殊能力、レアブラック＝特殊能力＋アイテムマス、アイテム専用＝通路とアイテムのみ。</p></div><div class="deck-config-row"><label class="level4-cap-choice" for="deckLevel4Cap"><span>レベル4の上限</span><select id="deckLevel4Cap"><option value="3">3個まで（標準）</option><option value="0">レベル4の制限なし</option></select></label><label class="level4-cap-choice" for="deckRefillLevel"><span id="deckRefillLabel">ダイス補充傾向</span><select id="deckRefillLevel"></select></label><label class="level4-cap-choice" for="deckRefillPolicy"><span id="deckRefillCrestLabel">優先クレスト</span><select id="deckRefillPolicy"></select></label></div><div id="presets" class="preset-row"></div><div id="deckTabs" role="group" aria-label="登録デッキ"></div><div class="deck-stock"><strong id="deckCount"></strong><small id="rareDeckCount"></small><small id="level4DeckCount" aria-live="polite"></small><button id="deckClear">全解除</button></div><ol id="deckRows" aria-label="編成中の15枠"></ol>
 <dialog id="deckInventory" class="fit-options-dialog fit-modal">
 <div class="phase-title"><h2 id="deckInventoryTitle">所持ダイス</h2><button id="deckInventoryClose" type="button">閉じる</button></div>
 <p id="deckInventoryEmpty" hidden>入れ替え可能なダイスがありません</p><div id="deckGrid" class="deck-grid"></div></dialog>
@@ -1005,7 +998,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 </dialog><div class="deck-footer"><button id="deckAdd" type="button">ダイスを追加</button><p id="deckHint"></p><button id="deckNext" class="primary">デッキ決定</button></div></div>
 <div id="difficultyScreen" class="menu-card" hidden><div class="menu-nav"><button id="difficultyBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">CPU LEVEL</div><h2>CPUの強さ</h2><div class="watch-team"><div><label for="cpuDeck">相手のデッキタイプ</label><select id="cpuDeck"></select></div></div><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="offlineDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="offlineOpeningRolls"><span>先攻の初手</span><select id="offlineOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="offlineTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label><input type="checkbox" id="offlineMobility" checked> 飛行・地中ルール</label><label><input type="checkbox" id="offlineObstacles"> 障害物あり（毎試合ランダム）</label><label for="offlineDeployCap">展開上限<select id="offlineDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><button class="menu-choice" data-level="easy"><b>初級</b><small>ゆっくり攻める。召喚と進行の練習向け。</small></button><button class="menu-choice" data-level="normal"><b>中級</b><small>進軍と防衛を判断し、敵の侵入を阻止する。</small></button><button class="menu-choice" data-level="hard"><b>上級</b><small>より遠くの脅威を察知し、先回りしてコアを守る。</small></button><p>難易度によるLP・ダイス出目の補正はありません。</p></div>
 <div id="roomScreen" class="menu-card" hidden><div class="menu-nav"><button id="roomBack">戻る</button><span>STEP 3 / 3</span></div><div class="menu-kicker">ONLINE ROOM</div><h2>オンライン対戦</h2><div id="roomEntry"><fieldset class="advanced-rules"><legend>追加ルール（対戦設定）</legend><label><input type="checkbox" id="roomDouble" checked> ダブルダイス（同じダイスで2回ロール・召喚は1回まで）</label><label class="opening-roll-choice" for="roomOpeningRolls"><span>先攻の初手</span><select id="roomOpeningRolls"><option value="1" selected>1回（標準）</option><option value="2">2回</option></select></label><label><input type="checkbox" id="roomTriple" checked> トリプルクレスト（同Lvの召喚紋3個でレベルアップ召喚）</label><label><input type="checkbox" id="roomMobility" checked> 飛行・地中ルール（作成者の設定）</label><label><input type="checkbox" id="roomObstacles"> 障害物あり（作成者の設定）</label><label for="roomDeployCap">展開上限<select id="roomDeployCap"><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label></fieldset><p id="roomLevel4Summary" class="muted"></p><p class="muted">ルーム参加時は作成者の設定が適用されます。</p><button id="createRoom" class="primary menu-primary">ルームを作成</button><p>または相手のルームコードを入力</p><input id="joinCode" class="room-input" maxlength="8" placeholder="コード" autocomplete="off" aria-label="ルームコード"><button id="joinRoom" class="menu-primary">ルームに参加</button></div><div id="roomWaiting" hidden><p>相手が参加するまでお待ちください。</p><div id="roomCode" class="room-code"></div><button id="copyRoom" class="secondary">コードをコピー</button></div><p id="roomStatus" class="setup-error" role="status"></p><p class="muted">同じゲームにアクセスできる相手とのフレンド対戦。</p></div>
-</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI-CHEST-SUMMONCARD-DETAIL2-MOBILITY-SUMMONSWITCH-MOBILITY-ALL" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI-CHEST-SUMMONCARD-DETAIL2-MOBILITY-SUMMONSWITCH-MOBILITY-ALL">v125.6</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
+</div></section><header id="gameHeader"><span class="release-version match-version" data-release-version="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI-CHEST-SUMMONCARD-DETAIL2-MOBILITY-SUMMONSWITCH-MOBILITY-ALL" title="v108-ANGEL-6P-YETI-MASTERCOUNTER55-PACKUPGRADE-TOURNEYICONS-DECKPICKER-REWARDPOPUP-RARITYFILTER-NOVICECPU-BRACKETMOTION-CUPFINAL-WATCHFIT-LEVELFILTER-DECKREADY-UPPERBALANCE-BOARDSIZE-MODEFIT-UI-CHEST-SUMMONCARD-DETAIL2-MOBILITY-SUMMONSWITCH-MOBILITY-ALL">v126.0</span><div class="toolbar"><button id="cpuSpeed" hidden>速度：1倍</button><button id="playerAutoToggle" hidden aria-pressed="false">オート OFF</button><button id="help">遊び方</button><button id="restart">メニュー</button></div></header>
 <main class="layout" id="gameScreen">
 <div class="boardwrap">
 <div class="board-head"><div class="score cpu"><div class="score-meta"><b id="opponentName">CPU</b><span class="deck-remain" title="残りダイス数 / 総ダイス数"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.3" y="1.3" width="13.4" height="13.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor"><circle cx="4.7" cy="4.7" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.3" cy="11.3" r="1.2"/></g></svg><span id="deckRemain1" aria-label="残りダイス数"></span></span><small id="cpuCount"></small></div><span class="hearts" id="hp1"></span></div><div class="status" id="status" role="status" aria-live="polite"></div></div>
@@ -1123,7 +1116,7 @@ body{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}
 <h2 id="tourneySceneTitle"></h2>
 <section id="tourneySceneLines"><div id="tourneyScenePortrait" aria-hidden="true"></div><div class="tourney-speech"><strong id="tourneySceneSpeaker"></strong><p id="tourneySceneSpeech"></p></div></section>
 <section id="tourneySceneBracket" hidden><p id="tourneySceneSummary"></p><p id="tourneyScenePlayer"></p><p id="tourneySceneMatch"></p><svg id="tourneySceneSvg" viewBox="0 0 640 175" role="img"></svg></section>
-<footer><button id="tourneySceneNext" class="primary">次へ</button></footer>
+<footer class="tourney-scene-actions"><button id="tourneySceneEdit" hidden>デッキを編集</button><button id="tourneySceneNext" class="primary">次へ</button></footer>
 </dialog>
 <dialog id="rewardResultDialog" class="panel reward-result-dialog" aria-labelledby="rewardResultTitle">
  <div class="phase-title"><h2 id="rewardResultTitle">開封結果</h2><form method="dialog"><button id="rewardResultClose" type="submit" autofocus>閉じる</button></form></div>
@@ -1596,8 +1589,8 @@ function tournamentWallLayout(id,rng=Math.random){
  for(let i=0;i<N;i++){
   if(masters.includes(i)||masters.some(m=>dist(i,m)<3))continue;
   const y=xy(i)[1],dp=dist(i,masters[0]),de=dist(i,masters[1]);
-  if(y>=(H+1)/2&&dp<=7)player.push(i);
-  else if(y<(H-1)/2&&de>=5)enemy.push(i)
+  if(y>=(H+1)/2&&y<=H-6&&dp>=5&&dp<=10)player.push(i);
+  else if(y<(H-1)/2&&de>=6)enemy.push(i)
  }
  const shuffle=a=>{for(let j=a.length-1;j>0;j--){const k=Math.floor(rng()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
  geometryCache.length||candidates(0);
@@ -1610,12 +1603,16 @@ function tournamentWallLayout(id,rng=Math.random){
   const c=initial.map(vs=>vs.filter(v=>v.c.every(i=>!blocked.has(i))).length);
   return c[0]>=6&&c[1]>=6&&c[0]<=c[1]&&(tier===0||c[0]<c[1])
  };
+ const center=xy(masters[0])[0],inLane=i=>Math.abs(xy(i)[0]-center)<=3;
+ // All random choices stay in the seven central columns.
  for(let attempt=0;attempt<80;attempt++){
-  const walls=[...shuffle(player.slice()).slice(0,playerCount),...shuffle(enemy.slice()).slice(0,enemyCount)];
+  const selection=a=>shuffle(a.filter(inLane));
+  const walls=[...selection(player).slice(0,playerCount),...selection(enemy).slice(0,enemyCount)];
   if(walls.length===count&&safe(walls))return walls
  }
- // Known layout is only used if the guarded random search cannot find a suitable layout.
- const walls=TOURNAMENT_WALLS[id].map(([x,y])=>idx(x,y));return walls
+ // Rare fallback is a verified central layout, optionally mirrored; never revert to base-adjacent walls.
+ const fallback=[[150,177],[152,147,108],[146,160,84],[165,175,159,108],[178,138,164,98],[137,164,136,109,84],[174,135,165,177,134,61],[134,147,176,136,174,61],[138,174,152,162,137,87,55],[162,177,147,164,174,109,68],[176,175,163,137,147,164,81,100],[176,163,151,172,161,150,178,81,98],[176,162,136,137,134,164,146,175,177,61],[135,172,147,176,160,164,161,165,163,149,100],[175,177,135,148,152,161,172,173,174,162,98],[148,174,136,178,138,149,177,176,163,146,162,81],[149,152,177,137,138,165,164,159,176,173,175,162,113],[149,135,176,164,178,174,147,138,175,134,161,177,87,61]];
+ return rng()<.5?fallback[id].map(i=>idx(W-1-xy(i)[0],xy(i)[1])):fallback[id].slice()
 }
 function standardObstacleBoard(rng=Math.random){
  const board=Array(247).fill(-1),pairs=[];
@@ -1846,7 +1843,7 @@ function showTourneyDialogue(run,kind,next=null){
  $('tourneySceneSpeaker').textContent='';$('tourneySceneSpeaker').hidden=true;
  $('tourneySceneSpeech').textContent=tourneyCharacterLine(opponent,kind==='before'&&run.attempt?'retry':kind);
  $('tourneySceneLines').hidden=false;$('tourneySceneBracket').hidden=true;
- $('tourneySceneNext').textContent=kind==='before'?t.start:t.view;
+ $('tourneySceneNext').textContent=kind==='before'?t.start:t.view;$('tourneySceneEdit').hidden=kind!=='before';$('tourneySceneEdit').textContent=masterText('デッキを編集','Edit deck','编辑骰组');
  if(!d.open)d.showModal();$('tourneySceneNext').focus();
 }
 function showTourneyRise(run,kind,nextRow){
@@ -1892,7 +1889,7 @@ function nextTourneyScene(){
  $('gddTourneyScene').close();tourneyScene=null;
  const target=scene.kind==='before'?$('roll'):$('replay');if(!target.hidden)target.focus();
 }
-$('tourneySceneNext').onclick=nextTourneyScene;
+$('tourneySceneNext').onclick=nextTourneyScene;$('tourneySceneEdit').onclick=()=>openTournamentEdit(true);
 $('gddTourneyScene').oncancel=e=>{e.preventDefault();nextTourneyScene()};
 
 function campaignRecordWin(){
@@ -1981,11 +1978,14 @@ const ruleLimit=()=>S.rules?.doubleDice&&(!isOpeningFirstTurn()||S.rules.opening
 const rollsRemaining=()=>Math.max(0,ruleLimit()-(S.rollsUsed||0));
 const turnSummoned=side=>(S.turnDeployments?.[side]??0)>=1;
 function refillDiceSelection(pool,ids,policy,rng=Math.random){
- const n=Math.min(3,pool.length),out=[...new Set(ids)].filter(id=>pool.includes(id)).slice(0,n);
- while(out.length<n){let choices=pool.filter(id=>!out.includes(id));if(policy==='level'&&out.length){
+ const n=Math.min(3,pool.length),out=[...new Set(ids)].filter(id=>pool.includes(id)).slice(0,n),{level,crest}=refillParts(policy);
+ while(out.length<n){let choices=pool.filter(id=>!out.includes(id));if(level==='level'&&out.length){
    const distance=id=>out.reduce((sum,i)=>sum+Math.abs(roster[id].lv-roster[i].lv),0);const best=Math.min(...choices.map(distance));choices=choices.filter(id=>distance(id)===best)
-  }else if(refillOptions.includes(policy)&&policy!=='random'&&policy!=='level'){
-   const faces=id=>diceFaces(id).filter(f=>f===policy).length;const best=Math.max(...choices.map(faces));choices=choices.filter(id=>faces(id)===best)
+  }else if(/^lv[1-4]$/.test(level)){
+   const wanted=Number(level.slice(2)),distance=id=>Math.abs(roster[id].lv-wanted),best=Math.min(...choices.map(distance));choices=choices.filter(id=>distance(id)===best)
+  }
+  if(crest!=='random'){
+   const faces=id=>diceFaces(id).filter(f=>f===crest).length;const best=Math.max(...choices.map(faces));choices=choices.filter(id=>faces(id)===best)
   }
   out.push(choices[Math.floor(rng()*choices.length)])
  }
@@ -2208,14 +2208,20 @@ function coreArt(side,skinOverride){
  for(const [a,b] of Object.entries(palette))svg=svg.split(a).join(b);
  if(skin.face!=='classic'){
   const start=svg.indexOf('<path d="M20 32'),end=svg.indexOf('<path d="M12 17',start);
-  const eyes=skin.face==='grin'?'<path d="M20 36Q30 23 41 37M55 37Q66 23 76 36" fill="none" stroke="#242133" stroke-width="6" stroke-linecap="round"/><path d="M24 47Q48 70 72 47Q66 66 48 68Q31 66 24 47Z" fill="#221b2d" stroke="#121422" stroke-width="2"/><path d="M31 54Q48 64 65 54L61 61H35Z" fill="var(--core-light)"/>':'<path d="M21 36Q31 44 41 36M55 36Q65 44 75 36M40 57Q48 52 55 57" fill="none" stroke="#242133" stroke-width="5" stroke-linecap="round"/>';
+  const eyes=skin.face==='grin'?'<path d="M20 37 26 28 41 39 34 42 29 37 23 42ZM76 37 70 28 55 39 62 42 67 37 73 42ZM48 42 53 49 43 49Z" fill="#251724" stroke="#3e2028" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 36 27 32 37 39 34 39 29 35 25 39ZM73 36 69 32 59 39 62 39 67 35 71 39ZM48 44 51 48 45 48Z" fill="var(--core-light)"/><path d="M17 47 28 53 34 50 40 57 46 54 50 58 56 54 62 50 68 53 79 47Q75 66 55 68L41 68Q21 66 17 47Z" fill="#2a1721" stroke="#3a1c25" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 54 34 57 37 55 41 61 47 59 50 62 58 57 62 56 66 58 71 54Q65 65 48 65Q31 65 25 54Z" fill="var(--core-light)"/>':'<path d="M18 34 40 37 34 43 30 46 23 42ZM78 34 56 37 62 43 66 46 73 42ZM48 44 53 51 43 51Z" fill="#251724" stroke="#3e2028" stroke-width="3" stroke-linejoin="round"/><path d="M23 38 36 39 30 43ZM73 38 60 39 66 43ZM48 46 51 50 45 50Z" fill="var(--core-light)"/><path d="M28 57 36 53 42 56 49 53 56 56 62 53 68 57 62 62 54 60 48 64 42 60 34 62Z" fill="#2a1721" stroke="#3a1c25" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 57 42 58 48 57 55 59 62 57 59 60 54 59 48 61 42 59 37 60Z" fill="var(--core-light)"/>';
   if(start>=0&&end>start)svg=svg.slice(0,start)+eyes+svg.slice(end);
  }
- const edge=own?'#183d50':'#562337',fabric=own?'#315277':'#783858',trim=own?'#9ae8e9':'#ffc2a7';
- const cloth=skin.cloth==='cape'?'<path d="M25 57Q12 68 12 82L35 78 48 87 67 78 84 82Q83 66 71 57L60 63 36 63Z" fill="'+fabric+'" stroke="'+edge+'" stroke-width="2"/><path d="M17 80 34 72 48 83 66 72 80 80" fill="none" stroke="'+trim+'" stroke-width="2"/>':skin.cloth==='veil'?'<path d="M17 49Q12 59 11 79L23 75 34 81 35 64 22 59ZM79 49Q84 59 85 79L73 75 62 81 61 64 74 59Z" fill="#ececf7" stroke="'+edge+'" stroke-width="2"/><path d="M18 60 16 72M78 60 80 72" stroke="#a4abc7" stroke-width="2"/>':'';
- const scarf=skin.scarf==='none'?'':'<path d="M23 60Q45 71 73 59L74 67Q54 77 23 68Z" fill="'+(skin.scarf==='striped'?'#e8d286':fabric)+'" stroke="'+edge+'" stroke-width="2"/><path d="M61 67 78 75 73 88 60 82Z" fill="'+(skin.scarf==='striped'?'#e8d286':fabric)+'" stroke="'+edge+'" stroke-width="2"/>'+(skin.scarf==='striped'?'<path d="M33 65 33 72M48 68 48 75M64 65 64 73M64 78 75 83" stroke="'+fabric+'" stroke-width="4"/>':'<path d="M66 82 73 85" stroke="'+trim+'" stroke-width="2"/>');
- const hat=skin.hat==='witch'?'<path d="M20 26Q47 15 78 26L83 30Q49 37 14 31Z" fill="#26243f" stroke="#101322" stroke-width="2"/><path d="M30 24 44 5 55 0 62 20 70 26Z" fill="#392b64" stroke="#101322" stroke-width="2"/><path d="M33 22 37 16 66 21 70 26Z" fill="'+trim+'"/>':skin.hat==='tall'?'<path d="M16 26Q48 20 80 26L82 30Q48 34 14 30Z" fill="#23263e" stroke="#101322" stroke-width="2"/><rect x="29" y="3" width="38" height="23" rx="4" fill="#292640" stroke="#101322" stroke-width="2"/><path d="M30 19H66V25H30Z" fill="'+trim+'"/>':skin.hat==='crown'?'<path d="M25 9 37 17 48 4 59 17 71 9 67 28H29Z" fill="#f0c35f" stroke="#7e5427" stroke-width="3"/><path d="M30 22H66V28H30Z" fill="#ffe8a0"/><circle cx="48" cy="19" r="4" fill="'+(own?'#2fcfc4':'#ea5571')+'"/>':'';
- return svg.replace('</svg>',cloth+scarf+hat+'</svg>');
+ const edge='#201729',trim=own?'#9ae8e9':'#ffc2a7';
+ // Each accessory has its own fabric, fitted silhouette and shading. Team colours remain on the pumpkin.
+ const cloth=skin.cloth==='cape'?'<path d="M13 50Q8 60 6 79L18 80 33 72 38 66 29 63 20 57ZM83 50Q88 60 90 79L78 80 63 72 58 66 67 63 76 57Z" fill="#5b234f" stroke="#21152b" stroke-width="2" stroke-linejoin="round"/><path d="M13 55 10 75 19 76 31 70M83 55 86 75 77 76 65 70" fill="none" stroke="#a85a85" stroke-width="2"/><path d="M27 63Q48 76 69 63L66 70Q48 81 30 70Z" fill="#391a42" stroke="#201729" stroke-width="1.8"/><circle cx="48" cy="72" r="3.5" fill="#d7b974" stroke="#5e432d" stroke-width="1.5"/>':skin.cloth==='veil'?'<path d="M17 22Q7 31 5 53L10 76 22 72 28 79 36 72 27 64Q16 61 15 48Q14 35 23 25ZM79 22Q89 31 91 53L86 76 74 72 68 79 60 72 69 64Q80 61 81 48Q82 35 73 25Z" fill="#e4dfe9" stroke="#3b354c" stroke-width="2" stroke-linejoin="round"/><path d="M12 48 13 68M22 60 25 72M84 48 83 68M74 60 71 72" stroke="#aaa2ba" stroke-width="2" stroke-linecap="round"/>':'';
+ const scarf=skin.scarf==='none'?'':'<path d="M24 64Q46 75 72 64L73 70Q53 83 23 71Z" fill="'+(skin.scarf==='striped'?'#d7b773':'#963c3b')+'" stroke="'+edge+'" stroke-width="2"/><path d="M64 71 80 76 77 88 65 84 68 77Z" fill="'+(skin.scarf==='striped'?'#d7b773':'#963c3b')+'" stroke="'+edge+'" stroke-width="2"/>'+(skin.scarf==='striped'?'<path d="M32 68 31 74M46 72 45 78M61 70 61 77M67 77 79 80" stroke="#534171" stroke-width="4"/>':'<path d="M27 68Q47 78 70 68M67 82 77 85" fill="none" stroke="#e5967d" stroke-width="1.5"/>');
+ const hat=skin.hat==='witch'?'<path d="M13 21Q48 14 83 22L87 27Q48 31 9 27Z" fill="#28213d" stroke="#101322" stroke-width="2"/><path d="M26 23 37 5 48 2 62 6 54 10 70 23Z" fill="#4d3474" stroke="#101322" stroke-width="2" stroke-linejoin="round"/><path d="M29 20 33 14 65 16 70 23Z" fill="#925c43" stroke="#201729" stroke-width="1.2"/><rect x="44" y="16" width="9" height="6" rx="1" fill="#e0bc68" stroke="#5e432d" stroke-width="1.3"/>':skin.hat==='tall'?'<path d="M13 23Q48 16 83 23L86 27Q48 34 10 27Z" fill="#1b2538" stroke="#101322" stroke-width="2"/><path d="M27 23 29 3Q48 0 67 3L69 23Z" fill="#344961" stroke="#101322" stroke-width="2"/><path d="M31 5 31 17M65 5 66 21" stroke="#61788d" stroke-width="2"/><path d="M28 17Q48 20 68 17L69 23Q48 27 27 23Z" fill="#a34d57" stroke="#201729" stroke-width="1.3"/>':skin.hat==='crown'?'<path d="M18 9 34 15 48 3 62 15 78 9 70 26Q48 30 26 26Z" fill="#cf9d4d" stroke="#684326" stroke-width="2.8" stroke-linejoin="round"/><path d="M25 13 35 20 48 8 61 20 71 13 69 23Q48 27 27 23Z" fill="#f6d57d"/><path d="M26 23Q48 28 70 23L69 27Q48 31 27 27Z" fill="#b47737" stroke="#684326" stroke-width="1"/><path d="M48 13 53 18 48 24 43 18Z" fill="#9c334c" stroke="#69402f" stroke-width="1.3"/><circle cx="33" cy="21" r="2" fill="'+trim+'"/><circle cx="63" cy="21" r="2" fill="'+trim+'"/>':'';
+ // Integrate contact shadows into the fruit rather than floating accessories over it.
+ const hatShadow=skin.hat==='none'?'':'<path d="M18 24Q48 30 78 24L76 30Q48 36 20 30Z" fill="#101321" opacity=".32"/>';
+ const wrapShadow=skin.cloth==='none'?'':'<path d="M12 54Q17 65 30 67L31 70Q19 68 12 59ZM84 54Q79 65 66 67L65 70Q77 68 84 59Z" fill="#141321" opacity=".42"/>';
+ const scarfShadow=skin.scarf==='none'?'':'<path d="M24 63Q48 71 72 63L72 68Q48 77 24 68Z" fill="#13101d" opacity=".4"/>';
+ if(skin.hat!=='none')svg=svg.replace(/<path d="M42 14[^>]*\/>/,'');
+ return svg.replace('</svg>',wrapShadow+cloth+scarfShadow+scarf+hatShadow+hat+'</svg>');
 }
 function openMasterDresser(){
  const dlg=$('masterSkinDialog'),form=$('masterSkinForm'),draft=validMasterSkin(masterSkin);
@@ -2232,10 +2238,11 @@ function openMasterDresser(){
  $('masterSkinCancel').onclick=()=>dlg.close();dlg.showModal();
 }
 function refreshMasterDresserLabel(){$('titleMasterSkin').textContent=masterText('マスター着せ替え','Customize Master','大师装扮')}
+function defenderShieldArt(){return '<svg class="fx-defender-shield" viewBox="0 0 100 100" aria-hidden="true"><path class="shield-shell" d="M50 6 85 18 82 54Q79 79 50 94Q21 79 18 54L15 18Z" fill="#1b6372" fill-opacity=".4" stroke="#b7ffff" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 13 76 23 73 54Q70 73 50 84Q30 73 27 54L24 23Z" fill="none" stroke="#58e5f2" stroke-width="2"/><path d="M50 29 61 44 50 68 39 44Z" fill="#c7ffff" stroke="#5db9ff" stroke-width="1.8"/><path class="shield-sparks" d="M12 10 4 2M9 45 0 48M12 82 2 92M88 10 96 2M91 45 100 48M88 82 98 92" fill="none" stroke="#fff6c5" stroke-width="3" stroke-linecap="round"/></svg>'}
 function battleCutin(e,actor,target,damage){
- const attacker=fxActor({...e,facing:'right'},true),defender=e.target===null?'<span class="fx-duel-core">'+coreArt(1-e.p)+'</span>':fxActor({id:e.target,p:1-e.p,facing:'left'}),block=e.dmg===0,ko=e.ko&&e.target!==null,number=block?'GUARD':e.target===null?'LP −1':'−'+e.dmg;
+ const attacker=fxActor({...e,facing:'right'},true),defender=e.target===null?'<span class="fx-duel-core">'+coreArt(1-e.p)+'</span>':fxActor({id:e.target,p:1-e.p,facing:'left'}),block=e.dmg===0,guarded=e.guarded===true||block,partial=guarded&&!block,ko=e.ko&&e.target!==null,number=block?'GUARD':e.target===null?'LP −1':'−'+e.dmg;
  const [technique,motion,key]=attackProfile(e.id);
- return '<div class="fx-battle-shade"></div><section class="fx-duel" data-battle-closeup="true" data-motion="'+motion+'" data-attack-key="'+key+'"><div class="fx-duel-head">BATTLE · <b class="fx-attack-name">'+technique+'</b></div><div class="fx-duel-stage"><div class="fx-duelist fx-duel-attacker team'+e.p+'"><span class="fx-duel-role">'+masterTeamText(e.p)+' · '+masterText('攻撃','ATTACK','攻击')+'</span><div class="fx-duel-portrait"><div class="fx-duel-sprite">'+attacker+'</div></div><span class="fx-duel-name">'+actor+'</span></div><div class="fx-duel-vs">VS</div><div class="fx-duelist fx-duel-defender team'+(1-e.p)+'"><span class="fx-duel-role">'+masterTeamText(1-e.p)+' · '+masterText('防御','DEFEND','防御')+'</span><div class="fx-duel-portrait"><div class="fx-duel-sprite'+(ko?' fx-defeated':'')+'">'+defender+'</div><div class="fx-impact '+(block?'block':'')+'"></div><div class="fx-number '+(block?'block':'')+'">'+number+'</div></div><span class="fx-duel-name">'+target+'</span></div>'+signatureAttack(e)+'</div><div class="fx-duel-result '+(block?'block':'')+'">'+(block?'GUARD · ダメージなし':e.target===null?'コア '+damage:damage+(ko?'':' ダメージ'))+'</div></section>'
+ return '<div class="fx-battle-shade"></div><section class="fx-duel" data-battle-closeup="true" data-defense-reaction="'+(block?'guard':partial?'guard-hit':ko?'defeat':'hit')+'" data-motion="'+motion+'" data-attack-key="'+key+'"><div class="fx-duel-head">BATTLE · <b class="fx-attack-name">'+technique+'</b></div><div class="fx-duel-stage"><div class="fx-duelist fx-duel-attacker team'+e.p+'"><span class="fx-duel-role">'+masterTeamText(e.p)+' · '+masterText('攻撃','ATTACK','攻击')+'</span><div class="fx-duel-portrait"><div class="fx-duel-sprite">'+attacker+'</div></div><span class="fx-duel-name">'+actor+'</span></div><div class="fx-duel-vs">VS</div><div class="fx-duelist fx-duel-defender team'+(1-e.p)+'"><span class="fx-duel-role">'+masterTeamText(1-e.p)+' · '+masterText('防御','DEFEND','防御')+'</span><div class="fx-duel-portrait"><div class="fx-duel-sprite'+(ko?' fx-defeated':'')+'">'+defender+'</div>'+(guarded?defenderShieldArt():'')+'<div class="fx-impact '+(guarded?'block':'')+'"></div><div class="fx-number '+(block?'block':'')+'">'+number+'</div></div><span class="fx-duel-name">'+target+'</span></div>'+signatureAttack(e)+'</div><div class="fx-duel-result '+(block?'block':'')+'">'+(block?masterText('GUARD · ダメージなし','GUARD · No damage','防御 · 无伤害'):partial?masterText('GUARD · 残り '+e.dmg+' ダメージ','GUARD · '+e.dmg+' damage','防御 · 剩余 '+e.dmg+' 伤害'):e.target===null?'コア '+damage:damage+(ko?'':' ダメージ'))+'</div></section>'
 }
 function summonCutin(e,side){const d=roster[e.id],portrait='<div class="fx-summon-model">'+fxActor({...e,facing:'front'})+'</div>';return '<div class="fx-summon-shade"></div><section class="fx-summon-panel fx-summon-arrived" data-summon-id="'+d.id+'"><div class="fx-summon-head">'+side+' / モンスター召喚</div><div class="fx-summon-portrait"><div class="fx-summon-seal"></div>'+portrait+'</div><div class="fx-summon-name">'+d.name+'</div><div class="fx-summon-level"><span>Lv'+d.lv+' '+ '★'.repeat(d.lv)+'</span><span class="fx-summon-type '+d.kind+'">'+typeLabel(d)+'</span></div><div class="fx-summon-stats"><span>HP<b>'+d.hp+'</b></span><span>ATK<b>'+d.atk+'</b></span><span>DEF<b>'+d.def+'</b></span></div></section>'}
 function summonFx(u,v){recordFx({kind:'summon',id:u.id,uid:u.uid,p:u.p,from:u.pos,to:u.pos,facing:unitFacing(u),cells:[...v.c]})}
@@ -2301,7 +2308,7 @@ function playSkillEffect(e){
  return true;
 }
 function moveFx(u,from,path,steps){recordFx({kind:'move',id:u.id,uid:u.uid,p:u.p,from,to:u.pos,path,steps,warp:u.pos!==path.at(-1),facing:unitFacing(u)})}
-function hitFx(u,i,target,dmg,ko){recordFx({kind:'hit',id:u.id,uid:u.uid,p:u.p,from:u.pos,to:i,target,dmg,ko,facing:unitFacing(u)})}
+function hitFx(u,i,target,dmg,ko,guarded=false){recordFx({kind:'hit',id:u.id,uid:u.uid,p:u.p,from:u.pos,to:i,target,dmg,ko,guarded:!!guarded,facing:unitFacing(u)})}
 function flipFx(e){if(e.kind==='skill-effect')return {...e,p:1-e.p,marks:e.marks.map(m=>({...m,pos:N-1-m.pos})),...(Number.isInteger(e.caster)?{caster:N-1-e.caster}:{})};return {...e,p:1-e.p,from:N-1-e.from,to:N-1-e.to,...(e.path?{path:e.path.map(i=>N-1-i)}:{}),...(e.cells?{cells:e.cells.map(i=>N-1-i)}:{}),facing:reverseFacing(e.facing)}}
 
 function reset(){closeUnitInfo();campaignBattle=null;tourneyLive=null;tourneyOutcome=null;tourneyBonusPackKey=null;tourneyBonusBusy=false;campaignWinChecked=false;campaignBonus=[false,false];inspectMode=false;detailUnitId=null;closeSkillOptions();resetItemFeedback();resetPlayerAuto();clearDefense();usage.reset();clearFx();turnFx=[];rewardEligible=false;rewardGranted=null;onlineRewardConfirmed=false;rewardPackState='ready';cancelRoll();cancelDeployment();$('shapeDialog').hidden=true;draftDice=null;$('diceDialog').hidden=true;clearTimeout(timer);seq=0;S={board:matchRules.obstacles===true&&!onlineSession?standardObstacleBoard():Array(N).fill(-1),items:Array(N).fill(null),grave:[],players:[player(deck),player(presets[difficulty==='easy'?1:difficulty==='hard'&&deck.some(id=>roster[id].kind!=='normal')?6:difficulty==='hard'?2:0].ids)],units:[],turn:0,round:1,phase:'roll',rules:{...matchRules},rollsUsed:0,attacked:[],skillUsed:[],turnDeployments:[0,0],dice:deck.slice(0,3),result:[],options:[],normalOptions:[],upgradeOptions:[],triple:false,summon:null,shape:0,rotation:0,anchor:null,tapAnchor:null,selected:null,mode:'move',log:[],winner:null};addLog('対戦開始。ダイスを3個選択しよう。');render()}
@@ -3093,7 +3100,7 @@ function addLowRoadCloseup(layer,board,side,id,v,order,duration){
  const br=board.getBoundingClientRect(),w=Math.round(br.width),h=Math.round(br.height);
  if(w<150||h<145)return;
  const canvas=document.createElement('canvas'),ratio=Math.min(devicePixelRatio||1,2);
- canvas.className='low-road-closeup';canvas.width=w*ratio;canvas.height=h*ratio;
+ canvas.className='low-road-closeup';canvas.dataset.deployCamera=side===0?'bottom-right':'top-left';canvas.width=w*ratio;canvas.height=h*ratio;
  canvas.style.cssText='left:'+br.left+'px;top:'+br.top+'px;width:'+w+'px;height:'+h+'px';
  const ctx=canvas.getContext?.('2d');if(!ctx)return;
  // Measure the normal board's screen-space order; landscape is rotated, never inferred from logical axes.
@@ -3113,7 +3120,7 @@ function addLowRoadCloseup(layer,board,side,id,v,order,duration){
  const themes=[{base:'#174746',dark:'#092c32',light:'#68c7b6',edge:'#328e89',etch:'#94dfcb'},{base:'#65382f',dark:'#351d24',light:'#d78c6c',edge:'#a75b48',etch:'#f4b38b'}];
  let morph=0;
  const project=([x,y,z=0])=>{
-  const dx=x-centerX,dy=y-centerY,iso=[w*.5+(dx+dy)*sz,h*.48+(-dx+dy)*sz*.49-z*sz*.94];
+  const dx=x-centerX,dy=y-centerY,view=side===0?1:-1,iso=[w*.5+view*(dx-dy)*sz,h*.48+view*(dx+dy)*sz*.49-z*sz*.94];
   const flat=[cells[0].px+x*pitchX,cells[0].py+y*pitchY];
   return [iso[0]+(flat[0]-iso[0])*morph,iso[1]+(flat[1]-iso[1])*morph];
  };
@@ -3139,9 +3146,9 @@ function addLowRoadCloseup(layer,board,side,id,v,order,duration){
   };
   const ring=(s,z)=>corners.map(([x,y])=>pose(x*s,y*s,z));
   const bottom=ring(baseHalf,0),base=ring(baseHalf,baseZ),top=ring(topHalf,topZ);
-  for(let k=0;k<4;k++){const j=(k+1)%4;poly([bottom[k],bottom[j],base[j],base[k]],t.dark,t.edge,.6)}
+  const sideOrder=[0,1,2,3].sort((a,b)=>{const depth=k=>{const j=(k+1)%4;return (side===0?1:-1)*(bottom[k][0]+bottom[k][1]+bottom[j][0]+bottom[j][1])};return depth(a)-depth(b)});for(const k of sideOrder){const j=(k+1)%4;poly([bottom[k],bottom[j],base[j],base[k]],t.dark,t.edge,.6)}
   // Wide, flat top with short sloping edges (not a pyramid with a point).
-  for(let k=0;k<4;k++){const j=(k+1)%4;poly([base[k],base[j],top[j],top[k]],k%2?t.base:t.dark,t.light,.6)}
+  for(const k of sideOrder){const j=(k+1)%4;poly([base[k],base[j],top[j],top[k]],k%2?t.base:t.dark,t.light,.6)}
   poly(top,t.base,t.light,.85);
   poly(ring(topHalf*.92,topZ+.001),null,t.edge,.55);
   const sides=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -3169,11 +3176,14 @@ function addLowRoadCloseup(layer,board,side,id,v,order,duration){
  function cube(c,z){
   const h=.74,d=.38,map=(a,b,zz)=>[c.x+a,c.y+b,z+zz],gold='#f9efcf',edge='#d8c28e';
   const top=[map(-d,-d,h),map(d,-d,h),map(d,d,h),map(-d,d,h)];
-  const west=[map(-d,d,h),map(-d,-d,h),map(-d,-d,0),map(-d,d,0)];
-  const south=[map(d,d,h),map(-d,d,h),map(-d,d,0),map(d,d,0)];
+  const east=[map(d,-d,h),map(d,d,h),map(d,d,0),map(d,-d,0)];
+   const south=[map(d,d,h),map(-d,d,h),map(-d,d,0),map(d,d,0)];
+   const west=[map(-d,d,h),map(-d,-d,h),map(-d,-d,0),map(-d,d,0)];
+   const north=[map(-d,-d,h),map(d,-d,h),map(d,-d,0),map(-d,-d,0)];
+   const a=side===0?east:west,b=side===0?south:north;
   const kind=roster[id].kind,dark=kind==='black'||kind==='rare';
-  poly(west,dark?'#4d414c':'#a6a4aa',edge);imageFace(crests[1],west);
-  poly(south,dark?'#665764':'#d6cba9',edge);imageFace(crests[2],south);
+  poly(a,dark?'#4d414c':'#a6a4aa',edge);imageFace(crests[side===0?1:3],a);
+   poly(b,dark?'#665764':'#d6cba9',edge);imageFace(crests[side===0?2:4],b);
   poly(top,dark?'#a992a9':gold,edge);imageFace(crests[0],top);
  }
  const existing=cells.filter(c=>(c.state===0||c.state===1||c.master>=0)&&!placed.has(c.i));
@@ -3188,7 +3198,7 @@ function addLowRoadCloseup(layer,board,side,id,v,order,duration){
  }
  layer.appendChild(canvas);ctx.scale(ratio,ratio);
  const born=performance.now(),end=pace(duration),land=pace(DEPLOY_LAND_MS),faceTime=pace(DEPLOY_FACE_MS),settled=pace(order.at(-1).delay+DEPLOY_FACE_MS);
- const sortDepth=(a,b)=>(-a.x+a.y)-(-b.x+b.y);
+ const sortDepth=(a,b)=>(side===0?1:-1)*((a.x+a.y)-(b.x+b.y));
  function frame(now){
   if(!canvas.isConnected){markers.forEach(m=>m.holder.remove());return}
   const t=now-born,returnStart=Math.max(land,settled-faceTime*.25);
@@ -3446,7 +3456,7 @@ function attack(u,i){
 function resolveAttack(u,i,useDefense){const p=S.players[u.p],q=S.players[1-u.p];if(p.crest.attack<actionCircle(u)||!targets(u).includes(i))return false;p.crest.attack-=actionCircle(u);if(!S.attacked)S.attacked=[];S.attacked.push(u.uid);markAttack(u,i);if(i===masters[1-u.p]){q.hp--;hitFx(u,i,null,1,q.hp<=0);addLog((watching?cpuLabel(u.p)+'：':'')+u.name+'：相手コアへ攻撃！');if(q.hp<=0){S.winner=u.p;S.phase='over';addLog(watching?cpuLabel(u.p)+'の勝利！':u.p?'CPUの勝利':'あなたの勝利！')}return true}
  const e=at(i),power=attackPower(u,e),engine=skillEngine(),guard=engine.guardOutcome(e,power,useDefense)??engine.guardOutcome(e,power,false);
  if(guard.spent){q.crest.def-=guard.spent;addLog(e.name+'：防御クレストを'+guard.spent+'個消費')}
- const dmg=engine.hurt(u,e,guard.power);hitFx(u,i,e.id,dmg,e.hp<=0);addLog((watching?cpuLabel(u.p)+'：':'')+u.name+' → '+e.name+'：'+dmg+'ダメージ');if(e.hp<=0)settleSkillDefeats();return true
+ const dmg=engine.hurt(u,e,guard.power);hitFx(u,i,e.id,dmg,e.hp<=0,guard.spent>0);addLog((watching?cpuLabel(u.p)+'：':'')+u.name+' → '+e.name+'：'+dmg+'ダメージ');if(e.hp<=0)settleSkillDefeats();return true
 }
 function moveUnit(u,i){return moveTo(u,i)}
 // CPU planning ignores ownership of connected corridors, never movement restrictions.
@@ -3839,7 +3849,7 @@ $('end').disabled=!a||defenseBlocked();$('waitPanel').hidden=rolling||placing||a
   $('waitMessage').textContent=tourneyOutcome==='champion'?'大会優勝！':tourneyOutcome==='lost'?'敗退。再戦方法を選んでください。':'勝ち抜き！ 次は'+tournamentRounds[tourneyLive.round+1];
   $('replay').textContent=tourneyOutcome==='advance'?'次の試合へ':tourneyOutcome==='lost'?'同じ相手と再戦':'大会選択へ';
  }else $('replay').textContent='もう一度対戦';
- $('tourneyEditResult').hidden=!(tourneyLive&&tourneyOutcome==='advance'&&S.phase==='over');$('tourneyEditResult').disabled=rewardPackState==='opening';$('tourneyEditResult').textContent=masterText('デッキを編集','Edit deck','编辑骰组');$('tourneyRestartResult').hidden=!(tourneyLive&&tourneyOutcome==='lost'&&S.phase==='over');
+ $('tourneyEditResult').hidden=true;$('tourneyEditResult').disabled=rewardPackState==='opening';$('tourneyEditResult').textContent=masterText('デッキを編集','Edit deck','编辑骰组');$('tourneyRestartResult').hidden=!(tourneyLive&&tourneyOutcome==='lost'&&S.phase==='over');
 updateUnitInfo();
 const logs=S.log.map(t=>'<div>'+String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>').join('');$('log').innerHTML=logs;$('modalLog').innerHTML=logs;renderWatch();renderReward();fxVisibility();renderDefensePrompt();renderSkillReaction();renderPlayerAuto();if(endingPresentationPending()){
  const text='…';
@@ -3904,16 +3914,26 @@ function screen(id){closeUnitInfo();for(const x of ['titleScreen','starterScreen
 function showGame(){ $('setup').hidden=true;$('gameHeader').hidden=false;$('gameScreen').hidden=false;$('playerName').textContent=watching?'CPU A':'PLAYER';$('opponentName').textContent=watching?'CPU B':onlineSession?'OPPONENT':(tourneyLive?'CPU · '+roster[tourneyLive.rows.at(-1)[1]].name+' / '+tournamentRounds[tourneyLive.round]:'CPU · '+({easy:'初級',normal:'中級',hard:'上級'}[difficulty]));render()}
 function returnToMenu(){closeUnitInfo();const fromCampaign=campaignBattle!==null;campaignBattle=null;tourneyLive=null;tourneyOutcome=null;restoreCampaignDeck();inspectMode=false;detailUnitId=null;closeSkillOptions();resetItemFeedback();resetPlayerAuto();clearDefense();clearFx();turnFx=[];stopWatch();cancelRoll();cancelDeployment();clearTimeout(timer);stopOnline();for(const x of ['shapeDialog','diceDialog','logDialog','rules','summonListDialog'])$(x).hidden=true;fromCampaign?showCampaign():screen('modeScreen')}
 const DECK_LIBRARY_KEY='gdd-deck-library-v1',DECK_SLOT_COUNT=5;
-const refillOptions=['random','level','summon','attack','move','def','magic','trap'];
-const refillPolicy=value=>refillOptions.includes(value)?value:'random';
+const refillLevelOptions=['random','level','lv1','lv2','lv3','lv4'],refillCrestOptions=['random','summon','attack','move','def','magic','trap'];
+const refillOptions=[...refillLevelOptions,...refillCrestOptions.slice(1)];
+function refillParts(value){
+ const [a,b]=String(value||'').split('|');
+ return {level:refillLevelOptions.includes(a)?a:'random',crest:refillCrestOptions.includes(b)?b:refillCrestOptions.includes(a)?a:'random'}
+}
+function joinRefill(level,crest){return level==='random'?crest:crest==='random'?level:level+'|'+crest}
+const refillPolicy=value=>{const {level,crest}=refillParts(value);return joinRefill(level,crest)};
 let activeRefillPolicy='random';
 function renderRefillPolicy(){
- const select=$('deckRefillPolicy'),prev=refillPolicy(select.value),labels=[masterText('ランダム','Random','随机'),masterText('同レベル優先','Same level','同等级优先'),masterText('召喚優先','Summon first','召唤优先'),masterText('攻撃優先','Attack first','攻击优先'),masterText('移動優先','Move first','移动优先'),masterText('防御優先','Defense first','防御优先'),masterText('魔法優先','Magic first','魔法优先'),masterText('罠優先','Trap first','陷阱优先')];
- $('deckRefillLabel').textContent=masterText('ダイス補充','Refill dice','补充骰子');select.innerHTML=refillOptions.map((key,i)=>'<option value="'+key+'">'+labels[i]+'</option>').join('');select.value=prev
+ const select=$('deckRefillPolicy'),lv=$('deckRefillLevel'),prev=refillParts(joinRefill(lv.value||'random',select.value||'random'));
+ const labels=[masterText('指定なし','Any level','不限等级'),masterText('残りに合わせる','Match remaining','匹配剩余等级'),...([1,2,3,4].map(n=>masterText('Lv'+n+'優先','Lv'+n+' first','优先Lv'+n)))];
+ const crests=[masterText('指定なし','Any crest','不限纹章'),masterText('召喚優先','Summon first','召唤优先'),masterText('攻撃優先','Attack first','攻击优先'),masterText('移動優先','Move first','移动优先'),masterText('防御優先','Defense first','防御优先'),masterText('魔法優先','Magic first','魔法优先'),masterText('罠優先','Trap first','陷阱优先')];
+ $('deckRefillLabel').textContent=masterText('ダイス補充傾向','Dice refill preference','骰子补充倾向');$('deckRefillCrestLabel').textContent=masterText('優先クレスト','Preferred crest','优先纹章');lv.innerHTML=refillLevelOptions.map((key,i)=>'<option value="'+key+'">'+labels[i]+'</option>').join('');select.innerHTML=refillCrestOptions.map((key,i)=>'<option value="'+key+'">'+crests[i]+'</option>').join('');lv.value=prev.level;select.value=prev.crest;
+ lv.title=masterText('優先レベルがなければ近いレベルを補充します。','If unavailable, refill the closest level.','若指定等级不足，则补充最接近的等级。');
+ select.title=masterText('レベル候補の中から選んだクレストが多いものを補充します。','Among matching levels, prefer dice with more of this crest.','在匹配等级中，优先补充含更多该纹章的骰子。');
 }
 renderRefillPolicy();new MutationObserver(renderRefillPolicy).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-const deckRefill=()=>refillPolicy($('deckRefillPolicy').value);
-const setDeckRefill=value=>{$('deckRefillPolicy').value=refillPolicy(value)};
+const deckRefill=()=>refillPolicy(joinRefill($('deckRefillLevel').value,$('deckRefillPolicy').value));
+const setDeckRefill=value=>{const {level,crest}=refillParts(value);$('deckRefillLevel').value=level;$('deckRefillPolicy').value=crest};
 let deckLibrary=null,deckSlot=0,tourneyDeckSlot=null,deckPickSlot=-1,deckInspectSlot=-1;
 function savedDeckEntry(ids=deck,preset=activePreset,cap=deckLevel4Cap()){
  return {ids:[...ids],preset,cap,refill:deckRefill()};
@@ -4119,9 +4139,9 @@ function renderDeck(){
  const available=deckEditorGroups().filter(g=>(g.qty||g.loaned||g.equipped.length)&&(deckPickSlot<0||g.addId!==undefined&&mayAddDeckDie(g.d,deck.filter((_,i)=>i!==deckPickSlot))));
  $('deckInventoryEmpty').hidden=deckPickSlot<0||available.length>0;
  $('deckGrid').innerHTML=available.sort((a,b)=>isPresetDeck()?Number(!!b.equipped.length)-Number(!!a.equipped.length):0).map(deckGroupCard).join('');
- $('deckCount').textContent='編成 '+deck.length+' / 15';$('rareDeckCount').textContent='レアブラック '+rareCount(deck)+' / '+RARE_DECK_LIMIT;$('deckNext').disabled=!deckReady();const cap=deckLevel4Cap(),levels=level4Count(deck);$('level4DeckCount').textContent=cap?'Lv4 '+levels+' / '+cap:'Lv4 '+levels+'（制限なし）';$('level4DeckCount').classList.toggle('over',!withinLevel4Cap(deck,cap));$('deckHint').textContent=(deckUnavailableReason()||[])[0]|| (deck.length===15?(isPresetDeck()?'対戦開始時、1個がランダムなレアブラックと入れ替わります。':'編成完了'):deck.length<15?'あと '+(15-deck.length)+' 個選択':'15個まで選択できます');const reason=deckUnavailableReason();$('deckNext').textContent=reason?reason[1]:tourneyEdit?masterText('保存して戻る','Save and return','保存并返回'):'デッキ決定';if(tourneyEdit&&deckReady())$('deckHint').textContent=tourneyEdit.saveFailed?masterText('保存できませんでした','Save failed','保存失败'):masterText('大会デッキ自動保存済み','Tournament deck autosaved','大会骰组已自动保存');$('deckNext').title=reason?reason[0]:'';if(deckRegisterMode){$('deckNext').disabled=false;$('deckNext').textContent=masterText('保存して戻る','Save and return','保存并返回');$('deckNext').title='';$('deckHint').textContent=deckRegisterSaveOK?masterText('端末に自動保存・'+deck.length+'/15','Saved on device · '+deck.length+'/15','自动保存至设备 · '+deck.length+'/15'):masterText('保存できませんでした','Save failed','保存失败')}
+ $('deckCount').textContent='編成 '+deck.length+' / 15';$('rareDeckCount').textContent='レアブラック '+rareCount(deck)+' / '+RARE_DECK_LIMIT;$('deckNext').disabled=!deckReady();const cap=deckLevel4Cap(),levels=level4Count(deck);$('level4DeckCount').textContent=cap?'Lv4 '+levels+' / '+cap:'Lv4 '+levels+'（制限なし）';$('level4DeckCount').classList.toggle('over',!withinLevel4Cap(deck,cap));$('deckHint').textContent=(deckUnavailableReason()||[])[0]|| (deck.length===15?(isPresetDeck()?'対戦開始時、1個がランダムなレアブラックと入れ替わります。':'編成完了'):deck.length<15?'あと '+(15-deck.length)+' 個選択':'15個まで選択できます');const reason=deckUnavailableReason();$('deckNext').textContent=reason?reason[1]:tourneyEdit?masterText('保存','Save','保存'):'デッキ決定';if(tourneyEdit&&deckReady())$('deckHint').textContent=tourneyEdit.saveFailed?masterText('保存できませんでした','Save failed','保存失败'):masterText('大会デッキ自動保存済み','Tournament deck autosaved','大会骰组已自动保存');$('deckNext').title=reason?reason[0]:'';if(deckRegisterMode){$('deckNext').disabled=false;$('deckNext').textContent=masterText('保存','Save','保存');$('deckNext').title='';$('deckHint').textContent=deckRegisterSaveOK?masterText('端末に自動保存・'+deck.length+'/15','Saved on device · '+deck.length+'/15','自动保存至设备 · '+deck.length+'/15'):masterText('保存できませんでした','Save failed','保存失败')}
 }
-$('deckLevel4Cap').onchange=()=>{saveDeckLibrary();renderDeck()};$('deckRefillPolicy').onchange=()=>{saveDeckLibrary();renderDeck()};
+$('deckLevel4Cap').onchange=()=>{saveDeckLibrary();renderDeck()};$('deckRefillPolicy').onchange=$('deckRefillLevel').onchange=()=>{saveDeckLibrary();renderDeck()};
 function restoreCampaignDeck(){
  tourneyEdit=null;$('deckLevel4Cap').disabled=false;
  if(campaignSaved){deck=campaignSaved.deck;activePreset=campaignSaved.preset;$('deckLevel4Cap').value=String(campaignSaved.cap);setDeckRefill(campaignSaved.refill);campaignSaved=null}
@@ -4179,12 +4199,14 @@ function restartLostTournament(id){
 $('tourneySameMenu').onclick=()=>retryTournament(tourneyViewed);
 $('tourneyRestartMenu').onclick=()=>restartLostTournament(tourneyViewed);
 
-function openTournamentEdit(){
- if(tourneyEdit||S.phase!=='over'||tourneyOutcome!=='advance'||!tourneyLive||endingPresentationPending()||rewardPackState==='opening')return false;
+function openTournamentEdit(before=false){
+ before=before===true;
+ if(tourneyEdit||!tourneyLive)return false;
+ if(before){if(tourneyScene?.kind!=='before'||!$('gddTourneyScene').open||S.phase!=='roll'||S.rollsUsed!==0)return false;}else if(S.phase!=='over'||tourneyOutcome!=='advance'||endingPresentationPending()||rewardPackState==='opening')return false;
  const id=tourneyLive.id,run=tournamentSave.runs[id];if(!validTournamentRun(run,id)||run.lost)return false;
  const previous={deck:[...deck],preset:activePreset,cap:deckLevel4Cap(),refill:deckRefill(),campaignChoice,tourneyChoice,tourneyDeckSlot,gameMode};
  const loans=[...new Set([...(run.editLoans??[]),...run.ally])].filter(isActiveDie);
- tourneyEdit={id,cap:run.cap,loans,previous,saveFailed:false};
+ tourneyEdit={id,cap:run.cap,loans,previous,saveFailed:false,before};if(before){$('gddTourneyScene').close();tourneyScene=null;}
  campaignChoice=tournamentAll[id].tier;tourneyChoice=id;tourneyDeckSlot=null;gameMode='campaign';deck=[...run.ally];activePreset=-1;
  $('deckLevel4Cap').value=String(run.cap);setDeckRefill(run.refill);$('deckLevel4Cap').disabled=true;screen('deckScreen');renderDeck();return true;
 }
@@ -4200,9 +4222,10 @@ function saveTournamentEdit(){
 function finishTournamentEdit(requireValid){
  if(!tourneyEdit)return false;
  if(requireValid&&!saveTournamentEdit()){renderDeck();return false}
- const prior=tourneyEdit.previous;tourneyEdit=null;
+ const prior=tourneyEdit.previous,before=tourneyEdit.before,run=tournamentSave.runs[tourneyEdit.id];tourneyEdit=null;
  deck=prior.deck;activePreset=prior.preset;campaignChoice=prior.campaignChoice;tourneyChoice=prior.tourneyChoice;tourneyDeckSlot=prior.tourneyDeckSlot;gameMode=prior.gameMode;
  $('deckLevel4Cap').value=String(prior.cap);setDeckRefill(prior.refill);$('deckLevel4Cap').disabled=false;
+ if(before){tourneyLive=run;S.players[0]=player(run.ally);S.dice=run.ally.slice(0,3);activeRefillPolicy=refillPolicy(run.refill);showGame();showTourneyDialogue(run,'before');return true;}
  showGame();$('replay').focus?.({preventScroll:true});return true;
 }
 function startCampaign(){
@@ -4247,7 +4270,7 @@ $('deckGrid').onclick=e=>{
   next?.focus({preventScroll:true});
  }
 };
-$('deckClear').onclick=()=>{if(deck.length&&!confirm('このデッキを空にしますか？'))return;deck=[];activePreset=-1;saveDeckLibrary();renderDeck()};$('deckNext').onclick=()=>{if(deckRegisterMode){if(!saveDeckLibrary()){renderDeck();return}deckRegisterMode=false;screen('titleScreen');return}if(!deckReady())return;if(tourneyEdit){finishTournamentEdit(true);return}if(gameMode==='campaign'){startCampaign();return}saveDeckLibrary();try{localStorage.setItem('dice-deck-v12',JSON.stringify(deck))}catch{}if(gameMode==='offline'){configureCpuDeck();screen('difficultyScreen')}else{screen('roomScreen');$('roomEntry').hidden=false;$('roomWaiting').hidden=true;$('roomStatus').textContent='';$('roomLevel4Summary').textContent=deckLevel4Cap()===0?'作成ルーム：レベル4の制限なし':'作成ルーム：レベル4は各3個まで'}};
+$('deckClear').onclick=()=>{if(deck.length&&!confirm('このデッキを空にしますか？'))return;deck=[];activePreset=-1;saveDeckLibrary();renderDeck()};$('deckNext').onclick=()=>{if(deckRegisterMode){saveDeckLibrary();renderDeck();return}if(!deckReady())return;if(tourneyEdit){saveTournamentEdit();renderDeck();return}if(gameMode==='campaign'){startCampaign();return}saveDeckLibrary();try{localStorage.setItem('dice-deck-v12',JSON.stringify(deck))}catch{}if(gameMode==='offline'){configureCpuDeck();screen('difficultyScreen')}else{screen('roomScreen');$('roomEntry').hidden=false;$('roomWaiting').hidden=true;$('roomStatus').textContent='';$('roomLevel4Summary').textContent=deckLevel4Cap()===0?'作成ルーム：レベル4の制限なし':'作成ルーム：レベル4は各3個まで'}};
 $('difficultyScreen').onclick=e=>{const b=e.target.closest('[data-level]');if(!b)return;difficulty=b.dataset.level;matchRules=readRules('offline');reset();activeRefillPolicy=deckRefill();S.players[0]=player(materializeDeck(deck,isPresetDeck()));const chosen=presets[pickPreset($('cpuDeck').value??'random')];S.players[1]=player(materializeDeck(chosen.ids,true));addLog('相手のデッキタイプ：'+chosen.name);if(isPresetDeck())addLog('あなたのレアブラック：'+roster[S.players[0].pool.find(id=>roster[id].kind==='rare')].name);S.dice=S.players[0].pool.slice(0,3);rewardEligible=true;offlineCpuMatch=true;showGame()};
 let pollTimer=null,onlineBusy=false,onlineEpoch=0,pendingTurn=null;
 let onlineItemSending=false,lastItemSerial=0;
@@ -5204,4 +5227,18 @@ html[lang=en] #gameScreen #openSummonList .summon-picker-portrait,#gameScreen #o
 #deckScreen .deck-config-row label{min-width:0;margin:0;display:flex;align-items:center;gap:3px;flex-wrap:wrap}
 #deckScreen .deck-config-row select{min-width:0;max-width:100%;flex:1 1 80px}
 #deckScreen .deck-config-row span{font-size:clamp(10px,2.6vw,13px)}
-</style></body></html>
+</style><style>.tourney-scene-actions{display:flex;gap:8px;justify-content:center}.tourney-scene-actions button{flex:1;min-width:0}.tourney-scene-actions #tourneySceneEdit{border-color:#42d6ca;color:#9afff1;background:#173d43}.tourney-scene-actions button[hidden]{display:none!important}</style><style id="gdd-defense-reaction">
+.fx-defender-shield{position:absolute;z-index:3;inset:0 12% auto auto;width:86%;height:90%;pointer-events:none;filter:drop-shadow(0 0 6px #7cffff);animation:defenderShield var(--dur) ease both}
+.fx-defender-shield .shield-sparks{animation:defenderSparks var(--dur) ease both}
+.fx-duel[data-defense-reaction="guard"] .fx-duel-defender .fx-duel-sprite{animation:guardBrace var(--dur) ease both}
+.fx-duel[data-defense-reaction="guard-hit"] .fx-duel-defender .fx-duel-sprite{animation:guardRecoil var(--dur) ease both}
+.fx-duel[data-defense-reaction="guard-hit"] .fx-duel-defender .fx-duel-sprite.fx-defeated{animation:duelDefeat var(--dur) ease both}
+.fx-duel[data-defense-reaction="hit"] .fx-duel-defender .fx-duel-sprite{animation:damageRecoil var(--dur) ease-out both}
+.fx-duel[data-defense-reaction="guard-hit"] .fx-duel-result{color:#b5ffff}
+@keyframes defenderShield{0%,20%{opacity:0;translate:-8% 0}28%{opacity:1;translate:0 0}37%{opacity:1;translate:3% 0}55%{opacity:.9;translate:0 0}72%,100%{opacity:0}}
+@keyframes defenderSparks{0%,30%{opacity:0}37%{opacity:1}55%,100%{opacity:0}}
+@keyframes guardBrace{0%,28%{translate:0 0}36%{translate:3% 1%;filter:brightness(1.2)}47%,100%{translate:0 0}}
+@keyframes guardRecoil{0%,34%{translate:0 0}44%{translate:13% -2%;filter:brightness(1.6)}62%,100%{translate:0 0;filter:none}}
+@keyframes damageRecoil{0%,29%{translate:0 0;filter:none}36%{translate:18% -6%;filter:brightness(1.9)}46%{translate:11% -2%;filter:brightness(1.1)}70%,100%{translate:0 0;filter:none}}
+@media(prefers-reduced-motion:reduce){.fx-duel .fx-duel-defender .fx-duel-sprite{animation:none!important}.fx-defender-shield{animation:none!important;opacity:.85}}
+</style><style id="gdd-refill-combo">#deckScreen .deck-config-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#deckScreen .deck-config-row label{display:grid;grid-template-rows:auto minmax(28px,auto);gap:2px;align-items:center}#deckScreen .deck-config-row select{width:100%;min-width:0;font-size:clamp(10px,2.5vw,13px);padding:3px}#deckScreen .deck-config-row span{line-height:1.05}</style></body></html>

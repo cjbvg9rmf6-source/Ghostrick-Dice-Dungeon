@@ -590,7 +590,7 @@ function onlineHit(next,roster,u,e,use){
  next.attacked.push(u.uid);
  const dmg=engine.hurt(u,e,guard.power);
  u.facing=e.pos===u.pos+1?'right':e.pos===u.pos-1?'left':e.pos>u.pos?'front':'back';
- next.fx=[{kind:'hit',id:u.id,uid:u.uid,p:u.p,from:u.pos,to:e.pos,target:e.id,dmg,ko:e.hp<=0,facing:u.facing}];
+ next.fx=[{kind:'hit',id:u.id,uid:u.uid,p:u.p,from:u.pos,to:e.pos,target:e.id,dmg,ko:e.hp<=0,guarded:guard.spent>0,facing:u.facing}];
  delete next.pendingAttack;
  delete next.masters;
  return true;
@@ -658,7 +658,7 @@ function cleanState(s,roster,seat,old,mid=false){
    }
    fx.push({...base,...(cells?{cells}:{})});
   }
-  else if(e.kind==='hit'&&adjacent(e.from,e.to)&&(e.target===null?(e.to===(seat===0?6:240)&&e.dmg===1):Number.isSafeInteger(e.target)&&!!roster[e.target]&&!['item','retired'].includes(roster[e.target].kind)&&(skillState(old)?Number.isFinite(e.dmg)&&e.dmg>=0&&Number.isInteger(e.dmg*2):num(e.dmg,0,roster[e.id].atk+400)))&&typeof e.ko==='boolean')fx.push({...base,target:e.target,dmg:e.dmg,ko:e.ko});
+  else if(e.kind==='hit'&&adjacent(e.from,e.to)&&(e.target===null?(e.to===(seat===0?6:240)&&e.dmg===1):Number.isSafeInteger(e.target)&&!!roster[e.target]&&!['item','retired'].includes(roster[e.target].kind)&&(skillState(old)?Number.isFinite(e.dmg)&&e.dmg>=0&&Number.isInteger(e.dmg*2):num(e.dmg,0,roster[e.id].atk+400)))&&typeof e.ko==='boolean')fx.push({...base,target:e.target,dmg:e.dmg,ko:e.ko,guarded:e.guarded===true});
  }
  // Track normal attacks per UID across same-turn defense checkpoints.
  const prior=old.attacked??[],submitted=s.attacked??prior;
@@ -786,7 +786,7 @@ async function handleRoom(request,env,roster){
    const dmg=Math.max(0,u.atk-(input.use?e.def:0));e.hp-=dmg;
    const facing=e.pos===u.pos+1?'right':e.pos===u.pos-1?'left':e.pos>u.pos?'front':'back';
    u.facing=facing;const ko=e.hp<=0;if(ko){next.grave??=[];next.grave.push({id:e.id,uid:e.uid,p:e.p});next.units=next.units.filter(v=>v.uid!==e.uid)}
-   next.fx=[{kind:'hit',id:u.id,uid:u.uid,p:u.p,from:u.pos,to:e.pos,target:e.id,dmg,ko,facing}];
+   next.fx=[{kind:'hit',id:u.id,uid:u.uid,p:u.p,from:u.pos,to:e.pos,target:e.id,dmg,ko,guarded:!!input.use,facing}];
    delete next.pendingAttack;}
   }
   resolveTenNames(next,roster);
