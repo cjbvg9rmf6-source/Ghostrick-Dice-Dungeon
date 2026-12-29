@@ -496,3 +496,10 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 効果無効|Effect Negation|效果无效
 相手の効果発動時|When the opponent activates an effect|对手发动效果时
 相手ターンに相手が行動効果を発動した時、防御クレスト2個を消費して自動で無効（各相手ターン1回）|During the opponent’s turn, automatically spend 2 Defense Crests to negate their activated action skill (once per opponent turn).|对手回合中对手发动行动效果时，自动消耗2个防御纹章使其无效（每个对手回合一次）。
+次に振るダイス|Dice to roll|即将投掷的骰子
+振るダイスの数|Number of dice to roll|投掷骰子数量
+交換候補|Replacement candidates|替换候选
+上の交換先を選び、下をタップ|Choose a slot above, then tap a candidate|选择上方栏位，再点击下方骰子
+交換先|Replace slot|替换栏位
+振る|Roll|投掷
+振るダイスを確定|Confirm dice to roll|确认投掷骰子
