@@ -503,3 +503,6 @@ CPU同士の対戦。ダイスロールから決着まで自動進行。|Watch C
 交換先|Replace slot|替换栏位
 振る|Roll|投掷
 振るダイスを確定|Confirm dice to roll|确认投掷骰子
+障害物あり（毎試合ランダム）|Random obstacles each match|每局随机障碍物
+障害物あり（作成者の設定）|Random obstacles (host setting)|随机障碍物（房主设置）
+デッキ登録|Deck registration|骰组登记
